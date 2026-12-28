@@ -1,7 +1,7 @@
 {
-  "name": "RAIZE Fuel Tracker",
-  "short_name": "RAIZE Fuel",
-  "description": "Personal fuel log for your Toyota Raize.",
+  "name": "Fuel Tracker",
+  "short_name": "Fuel Log",
+  "description": "A personal fuel and vehicle expense tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -41,6 +41,15 @@
     .profile-card{display:flex;align-items:center;gap:14px}.avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:#22344a;border:1px solid #3a526d;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b8c9dc;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.profile-info{min-width:0;flex:1}.profile-name{font-size:18px;font-weight:800}.profile-car{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions button{flex:1}
     .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex:0 0 58px;border-radius:3px;border:2px solid var(--accent);font-size:23px}.profile-header .avatar img{width:100%;height:100%;object-fit:cover}.profile-header .profile-info{min-width:0;flex:1}.profile-header .profile-car{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 3px;overflow-wrap:anywhere}.profile-header .profile-name{font-size:24px;font-weight:850;letter-spacing:-.04em;line-height:1.12}.profile-header .profile-tagline{font-size:12px;color:var(--muted);margin-top:3px}.profile-header .profile-edit{display:none}.profile-head-wrap{display:flex;align-items:center;gap:8px;width:100%}.profile-head-wrap .profile-header{flex:1;min-width:0}.gear-btn{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:20px;display:grid;place-items:center}.hero{padding:13px 15px}.hero-value{font-size:29px}.add-fill{background:var(--accent);color:#092018;border-radius:10px;padding:8px 12px;font-size:12px;margin:0 0 0 auto}.hero-top{justify-content:space-between}.stat{padding:10px}.stat-value{font-size:17px}.expense-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.expense-head select{width:auto;max-width:120px;padding:5px 7px;font-size:11px;border-radius:9px}.backup-alert{display:none;border:1px solid #b58b38;background:#3a2d13;color:#f8e5b5;padding:12px;border-radius:12px;margin-top:10px;font-size:12px}.backup-alert.show{display:block}.settings-group{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.settings-row .secondary{white-space:nowrap}.settings-hint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:7px}
     .update-status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}.update-panel{display:none;border:1px solid #4a775f;background:linear-gradient(135deg,#183629,#142a2a);border-radius:16px;padding:14px;margin-top:18px}.update-panel.show{display:block}.update-title{font-weight:800;color:#baf2d2}.update-message{font-size:12px;color:#c2d7ce;margin:5px 0 12px;line-height:1.45}
+
+    .profile-head-wrap{gap:12px}.profile-head-wrap .profile-header{flex:1;min-width:0}
+    .menu-btn{width:42px;height:42px;flex:0 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;border-radius:10px;color:var(--text);padding:8px}
+    .menu-btn span{display:block;width:23px;height:2.5px;border-radius:3px;background:var(--text)}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:20;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+    .drawer-backdrop.show{opacity:1;visibility:visible}
+    .nav-drawer{position:fixed;z-index:21;left:0;top:0;bottom:0;width:min(82vw,310px);background:var(--panel);border-right:1px solid var(--line);box-shadow:12px 0 35px #0005;transform:translateX(-105%);transition:transform .24s ease;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
+    .nav-drawer.open{transform:translateX(0)}.drawer-head{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;color:var(--text)}
+    .drawer-close{font-size:28px;line-height:1;background:transparent;color:var(--muted);padding:5px 8px}.drawer-nav{padding:10px 0}.drawer-item{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:15px 20px;background:transparent;color:var(--text);font-size:15px;border-bottom:1px solid var(--line)}.drawer-item:active,.drawer-item.active{background:var(--panel2)}.drawer-icon{width:24px;text-align:center;font-size:20px;color:var(--muted)}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
   </style>
 </head>
@@ -48,11 +57,11 @@
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
-      <button type="button" class="profile-header" id="headerProfileBtn" aria-label="View personal profile">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></button>
+      <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
         <div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
-      </button>
-      <button type="button" class="gear-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
+      </div>
     </div>
   </header>
 
@@ -67,7 +76,7 @@
     <div class="stat"><div class="expense-head"><div class="stat-label">Total fuel expenses</div><select id="distanceRange" aria-label="Expense and graph date range"><option value="month">This Month</option><option value="year">This Year</option><option value="all" selected>All Time</option></select></div><div class="stat-value" id="monthTotal">₱0.00</div><div class="muted" id="monthCount" style="margin-top:4px">0 refills</div></div>
   </section>
 
-  <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted">Matches expense filter</span></div>
+  <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted" id="graphRangeLabel">All Time</span></div>
   <section class="panel chart-panel">
     <div class="chart-summary" id="distanceSummary">Add at least two fuel entries to see your distance history.</div>
     <div class="chart-scroll"><svg id="distanceChart" viewBox="0 0 680 270" role="img" aria-label="Distance travelled between consecutive fuel entries"></svg></div>
@@ -78,19 +87,24 @@
     <summary><span>Fuel history</span><span class="history-summary-right"><span class="muted" id="recordCount">0 records</span><span class="history-chevron" aria-hidden="true">▼</span></span></summary>
     <section class="panel" id="history"><div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div></section>
   </details>
-  <div class="section-head"><h2>Data & backup</h2></div>
-  <div class="panel">
-    <div class="muted" style="margin-bottom:12px">Your records are saved in this browser on this device. Export a CSV backup regularly.</div>
-    <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div>
-  </div>
   <section class="backup-alert" id="backupAlert" role="status" aria-live="polite">A scheduled CSV backup is ready. <button type="button" class="secondary" id="downloadScheduledBackup" style="margin-top:8px;width:100%">Download Backup</button></section>
   <section class="update-panel" id="updatePanel" role="status" aria-live="polite">
     <div class="update-title">↻ A new app update is available</div>
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p><div class="app-version" id="appVersion">RAIZE Fuel Tracker · Version 1.4.7</div>
+  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p><div class="app-version" id="appVersion">Fuel Tracker · Version 1.4.9</div>
 </div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<aside class="nav-drawer" id="navDrawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="drawer-head"><strong>Fuel Tracker</strong><button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button></div>
+  <nav class="drawer-nav">
+    <button type="button" class="drawer-item active" id="navHome"><span class="drawer-icon">⌂</span><span>Home</span></button>
+    <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon">♙</span><span>Account</span></button>
+    <button type="button" class="drawer-item" id="navSettings"><span class="drawer-icon">⚙</span><span>Settings</span></button>
+  </nav>
+</aside>
 
 <div class="overlay" id="settingsOverlay">
   <section class="sheet" aria-label="Settings">
@@ -100,6 +114,8 @@
     <div class="settings-group"><label for="backupSchedule" style="margin-top:0">Automatic CSV backup schedule</label><select id="backupSchedule"><option value="manual">Manual only</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
       <div class="settings-hint">When a scheduled backup is due, the app prepares the CSV and shows a download prompt the next time the app is open. Browsers do not allow silent file saving in the background.</div>
       <button type="button" class="secondary" id="manualBackupBtn" style="width:100%;margin-top:10px">Download CSV Backup Now</button>
+      <button type="button" class="secondary" id="exportBtn" style="width:100%;margin-top:8px">Export Fuel History CSV</button>
+      <button type="button" class="secondary" id="installBtn" style="display:none;width:100%;margin-top:8px">Install app</button>
       <div class="settings-hint" id="backupStatus">No scheduled backup configured.</div>
     </div>
   </section>
@@ -108,7 +124,7 @@
   <form class="sheet" id="profileForm">
     <div class="sheet-head"><h2>Edit personal profile</h2><button type="button" class="secondary" id="profileCloseBtn">Close</button></div>
     <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
-    <label for="vehicleDetails">Car brand and type</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Raize 1.5G CVT">
+    <label for="vehicleDetails">Car brand and type</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Corolla, Honda City, Yamaha NMAX">
     <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
     <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
     <div class="muted" style="margin-top:7px">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
@@ -135,7 +151,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.4.7';
+const APP_VERSION='1.4.9';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -185,7 +201,8 @@ function render(){
   const now=new Date(), range=$('distanceRange')?.value||'all';
   const filtered=entries.filter(e=>{const d=new Date(e.date);if(range==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();if(range==='year')return d.getFullYear()===now.getFullYear();return true});
   $('monthTotal').textContent=money(filtered.reduce((s,e)=>s+e.liters*e.price,0));
-  const periodLabel=range==='month'?'this month':range==='year'?'this year':'all time';
+  const periodLabel=range==='month'?'This Month':range==='year'?'This Year':'All Time';
+  $('graphRangeLabel').textContent=periodLabel;
   $('monthCount').textContent=`${filtered.length} refill${filtered.length===1?'':'s'} · ${periodLabel}`;
   const all=sorted(), last=all[all.length-1];
   $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
@@ -231,11 +248,16 @@ $('fuelForm').onsubmit=ev=>{
 window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(e)openForm(e)};
 window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.filter(x=>x.id!==id);save()}};
 
-$('settingsBtn').onclick=()=>{$('settingsOverlay').classList.add('show')};
+function openDrawer(){$('navDrawer').classList.add('open');$('drawerBackdrop').classList.add('show');$('navDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop').classList.remove('show');$('navDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function openAccount(){ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; $('profileOverlay').classList.add('show'); }
+$('menuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
+$('navHome').onclick=()=>{closeDrawer();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
+$('navAccount').onclick=()=>{closeDrawer();openAccount();$('navHome').classList.remove('active');$('navAccount').classList.add('active');$('navSettings').classList.remove('active')};
+$('navSettings').onclick=()=>{closeDrawer();$('settingsOverlay').classList.add('show');$('navHome').classList.remove('active');$('navAccount').classList.remove('active');$('navSettings').classList.add('active')};
 $('settingsCloseBtn').onclick=()=>{$('settingsOverlay').classList.remove('show')};
-$('openProfileSettings').onclick=()=>{$('settingsOverlay').classList.remove('show');$('headerProfileBtn').click()};
+$('openProfileSettings').onclick=()=>{$('settingsOverlay').classList.remove('show');openAccount()};
 $('manualBackupBtn').addEventListener('click',()=>{if(entries.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
-$('headerProfileBtn').onclick=()=>{ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; $('profileOverlay').classList.add('show'); };
 function closeProfile(){$('profileOverlay').classList.remove('show')}
 $('profileCloseBtn').onclick=closeProfile;$('profileCancelBtn').onclick=closeProfile;
 $('profileForm').onsubmit=async ev=>{
@@ -254,7 +276,7 @@ function createCsvBlob(){
  const rows=[cols.join(','),...sorted().map(e=>[e.date,e.station,e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),e.fuelType,e.refillType].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))];
  return new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
 }
-function downloadCsv(filename='raize-fuel-log.csv'){
+function downloadCsv(filename='fuel-log.csv'){
  if(!entries.length){alert('There are no records to export yet.');return false}
  const blob=createCsvBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;
 }
@@ -266,9 +288,9 @@ function saveBackupSettings(){localStorage.setItem(BACKUP_SETTINGS_KEY,JSON.stri
 function intervalDue(){if(!backupSettings.lastBackupAt)return false;const elapsed=Date.now()-backupSettings.lastBackupAt;if(backupSettings.schedule==='daily')return elapsed>=86400000;if(backupSettings.schedule==='weekly')return elapsed>=7*86400000;if(backupSettings.schedule==='monthly'){const last=new Date(backupSettings.lastBackupAt),now=new Date();return now.getMonth()!==last.getMonth()||now.getFullYear()!==last.getFullYear()}return false}
 function renderBackupStatus(){const labels={manual:'Manual only',daily:'Daily',weekly:'Weekly',monthly:'Monthly'};$('backupStatus').textContent=`Schedule: ${labels[backupSettings.schedule]||'Manual only'}. ${backupSettings.lastBackupAt?'Last downloaded: '+new Date(backupSettings.lastBackupAt).toLocaleString('en-PH'): 'No backup downloaded yet.'}`}
 function checkScheduledBackup(){if(backupSettings.schedule==='manual'||!entries.length)return;if(!backupSettings.lastBackupAt){backupSettings.lastBackupAt=Date.now();saveBackupSettings();return}if(intervalDue())$('backupAlert').classList.add('show')}
-function completeScheduledBackup(){const ok=downloadCsv('raize-fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');if(ok){backupSettings.lastBackupAt=Date.now();saveBackupSettings();$('backupAlert').classList.remove('show')}}
+function completeScheduledBackup(){const ok=downloadCsv('fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');if(ok){backupSettings.lastBackupAt=Date.now();saveBackupSettings();$('backupAlert').classList.remove('show')}}
 $('downloadScheduledBackup').onclick=completeScheduledBackup;
-$('manualBackupBtn').onclick=()=>downloadCsv('raize-fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');
+$('manualBackupBtn').onclick=()=>downloadCsv('fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');
 $('backupSchedule').value=backupSettings.schedule||'manual';$('backupSchedule').addEventListener('change',()=>{backupSettings.schedule=$('backupSchedule').value;backupSettings.lastBackupAt=backupSettings.schedule==='manual'?0:Date.now();saveBackupSettings();checkScheduledBackup()});
 renderBackupStatus();checkScheduledBackup();setInterval(checkScheduledBackup,15*60*1000);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
@@ -301,7 +323,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.7',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.9',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
