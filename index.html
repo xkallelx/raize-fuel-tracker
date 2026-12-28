@@ -27,7 +27,7 @@
     .tabs{display:flex;gap:8px}.tabs button{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}.install{display:none}
     .chart-panel{overflow:hidden}.chart-summary{font-size:12px;color:var(--muted);margin-bottom:8px}.chart-scroll{width:100%;overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:520px;height:auto}.chart-foot{font-size:11px;line-height:1.45;margin-top:7px}.chart-grid{stroke:#29384e;stroke-width:1}.chart-axis{fill:#9eacc0;font-size:11px}.chart-line{fill:none;stroke:#f5bd32;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#distanceFill);opacity:.22}.chart-dot{fill:#f5bd32;stroke:#302710;stroke-width:2}.chart-empty{fill:#9eacc0;font-size:13px}
     .profile-card{display:flex;align-items:center;gap:14px}.avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:#22344a;border:1px solid #3a526d;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b8c9dc;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.profile-info{min-width:0;flex:1}.profile-name{font-size:18px;font-weight:800}.profile-car{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions button{flex:1}
-    .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:13px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex-basis:58px}.profile-header .profile-name{font-size:19px}.profile-header .profile-car{font-size:13px}.profile-header .profile-edit{margin-left:auto;flex:0 0 auto;border:1px solid #36516a;border-radius:99px;padding:8px 11px;color:#b8c9dc;font-size:11px;font-weight:650}
+    .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex:0 0 58px;border-radius:3px;border:2px solid var(--accent);font-size:23px}.profile-header .avatar img{width:100%;height:100%;object-fit:cover}.profile-header .profile-info{min-width:0;flex:1}.profile-header .profile-car{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 3px;overflow-wrap:anywhere}.profile-header .profile-name{font-size:23px;font-weight:850;letter-spacing:-.04em;line-height:1.12}.profile-header .profile-tagline{font-size:12px;color:var(--muted);margin-top:3px}.profile-header .profile-edit{display:none}
     .update-status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}.update-panel{display:none;border:1px solid #4a775f;background:linear-gradient(135deg,#183629,#142a2a);border-radius:16px;padding:14px;margin-top:18px}.update-panel.show{display:block}.update-title{font-weight:800;color:#baf2d2}.update-message{font-size:12px;color:#c2d7ce;margin:5px 0 12px;line-height:1.45}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
   </style>
@@ -37,8 +37,7 @@
   <header>
     <button type="button" class="profile-header" id="headerProfileBtn" aria-label="Edit personal profile">
       <div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div>
-      <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-car" id="profileCarDisplay">Add your vehicle details</div></div>
-      <span class="profile-edit">Edit profile</span>
+      <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
     </button>
   </header>
 
@@ -107,7 +106,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.4.3';
+const APP_VERSION='1.4.4';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -121,7 +120,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
 function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));renderProfile()}
-function renderProfile(){const name=profile.name||'Set your profile name',car=profile.vehicle||'Add your vehicle details',plate=profile.plateNumber?` · Plate: ${profile.plateNumber}`:'',avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=car+plate;avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
+function renderProfile(){const name=profile.name||'Your name',vehicle=profile.vehicle||'Car brand · Model',plate=profile.plateNumber?` · ${profile.plateNumber}`:' · Plate no.';const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=vehicle+plate;avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
 function money(n){return '₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
 function sorted(){return [...entries].sort((a,b)=>new Date(a.date)-new Date(b.date))}
@@ -252,7 +251,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.3',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.4',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;

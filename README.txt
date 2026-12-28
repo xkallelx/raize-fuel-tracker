@@ -1,4 +1,4 @@
-RAIZE Fuel Tracker v1.4.3
+RAIZE Fuel Tracker v1.4.4
 
 Update improvements:
 - The app checks for updates automatically when opened, when it returns to the foreground, when the device comes online, and every six hours while open.
@@ -13,3 +13,5 @@ To publish:
 4. Reopen the app with an internet connection. It will check for updates automatically.
 
 Keep the files at the repository root. Do not upload the ZIP itself. Fuel records and profile continue using the existing localStorage keys.
+
+Version 1.4.4: Updated top profile header to show a square profile photo, vehicle/model/plate line, and account name in the existing dashboard typography.
