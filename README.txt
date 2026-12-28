@@ -1,16 +1,15 @@
-RAIZE Fuel Tracker v1.4.2
+RAIZE Fuel Tracker v1.4.3
 
-What's updated:
-- Latest Fuel Economy now occupies the large dashboard card.
-- Total Fuel Expenses is now shown in the smaller dashboard tile beside Latest Odometer.
-- Added an optional Plate Number field to the local vehicle profile.
-- Existing fuel records and profile storage keys are preserved.
-- Service worker cache updated to v1.4.2.
+Update improvements:
+- The app checks for updates automatically when opened, when it returns to the foreground, when the device comes online, and every six hours while open.
+- The update notice and Update Now button remain hidden when no update is available.
+- When a newer service worker is downloaded and waiting, an update notice appears. Tap Update Now to activate it and reload the app.
+- Service-worker registration uses updateViaCache:none and a versioned script URL to reduce stale worker-script caching.
 
 To publish:
 1. Extract this ZIP.
-2. Upload and replace the six app files in the root of your GitHub Pages repository.
+2. Upload and replace all six files in the root of your GitHub Pages repository.
 3. Commit directly to main.
-4. Open the app and use Check for Updates, or reopen the app after GitHub Pages publishes.
+4. Reopen the app with an internet connection. It will check for updates automatically.
 
-Do not upload the ZIP itself. Upload the extracted files, preserving the root-level structure.
+Keep the files at the repository root. Do not upload the ZIP itself. Fuel records and profile continue using the existing localStorage keys.

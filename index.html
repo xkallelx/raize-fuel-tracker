@@ -28,7 +28,7 @@
     .chart-panel{overflow:hidden}.chart-summary{font-size:12px;color:var(--muted);margin-bottom:8px}.chart-scroll{width:100%;overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:520px;height:auto}.chart-foot{font-size:11px;line-height:1.45;margin-top:7px}.chart-grid{stroke:#29384e;stroke-width:1}.chart-axis{fill:#9eacc0;font-size:11px}.chart-line{fill:none;stroke:#f5bd32;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#distanceFill);opacity:.22}.chart-dot{fill:#f5bd32;stroke:#302710;stroke-width:2}.chart-empty{fill:#9eacc0;font-size:13px}
     .profile-card{display:flex;align-items:center;gap:14px}.avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:#22344a;border:1px solid #3a526d;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b8c9dc;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.profile-info{min-width:0;flex:1}.profile-name{font-size:18px;font-weight:800}.profile-car{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions button{flex:1}
     .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:13px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex-basis:58px}.profile-header .profile-name{font-size:19px}.profile-header .profile-car{font-size:13px}.profile-header .profile-edit{margin-left:auto;flex:0 0 auto;border:1px solid #36516a;border-radius:99px;padding:8px 11px;color:#b8c9dc;font-size:11px;font-weight:650}
-    .update-status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px;line-height:1.4}
+    .update-status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}.update-panel{display:none;border:1px solid #4a775f;background:linear-gradient(135deg,#183629,#142a2a);border-radius:16px;padding:14px;margin-top:18px}.update-panel.show{display:block}.update-title{font-weight:800;color:#baf2d2}.update-message{font-size:12px;color:#c2d7ce;margin:5px 0 12px;line-height:1.45}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
   </style>
 </head>
@@ -68,11 +68,10 @@
     <div class="muted" style="margin-bottom:12px">Your records are saved in this browser on this device. Export a CSV backup regularly.</div>
     <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div>
   </div>
-  <div class="section-head"><h2>App updates</h2><span class="muted">Version 1.4.2</span></div>
-  <section class="panel">
-    <div class="muted">Manually check GitHub Pages for a newer app version and apply it when available.</div>
-    <button class="secondary" id="checkUpdatesBtn" style="width:100%;margin-top:12px">↻ Check for Updates</button>
-    <div class="update-status" id="updateStatus" aria-live="polite"></div>
+  <section class="update-panel" id="updatePanel" role="status" aria-live="polite">
+    <div class="update-title">↻ A new app update is available</div>
+    <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
+    <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
   <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p>
 </div>
@@ -108,7 +107,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.4.2';
+const APP_VERSION='1.4.3';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -225,28 +224,57 @@ $('exportBtn').onclick=()=>{
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
 $('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none'};
-let swRegistration=null, updateReloading=false;
+let swRegistration=null, updateReloading=false, updateCheckTimer=null;
+const updatePanel=$('updatePanel'), applyUpdateBtn=$('applyUpdateBtn'), updateMessage=$('updateMessage');
+function showUpdateAvailable(){
+ if(!swRegistration||!swRegistration.waiting)return;
+ updateMessage.textContent=`Version ${APP_VERSION} is installed. A newer version is ready to apply.`;
+ updatePanel.classList.add('show');
+}
+async function checkForAppUpdate(){
+ if(!('serviceWorker'in navigator)||!navigator.onLine)return;
+ try{
+  const reg=swRegistration||await navigator.serviceWorker.getRegistration('./');
+  if(!reg)return;
+  swRegistration=reg;
+  if(reg.waiting){showUpdateAvailable();return}
+  await reg.update();
+  if(reg.waiting){showUpdateAvailable();return}
+  if(reg.installing){
+   const worker=reg.installing;
+   worker.addEventListener('statechange',()=>{
+    if(worker.state==='installed'&&navigator.serviceWorker.controller){showUpdateAvailable()}
+   });
+  }
+ }catch(err){/* Retry on the next scheduled check or when the app returns online. */}
+}
 if('serviceWorker'in navigator){
- window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{swRegistration=reg;}).catch(()=>{$('updateStatus').textContent='App update service is unavailable right now.'})});
+ window.addEventListener('load',async()=>{
+  try{
+   // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.3',{updateViaCache:'none'});
+   if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
+   swRegistration.addEventListener('updatefound',()=>{
+    const worker=swRegistration.installing;
+    if(!worker)return;
+    worker.addEventListener('statechange',()=>{
+     if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdateAvailable();
+    });
+   });
+   await checkForAppUpdate();
+   if(updateCheckTimer)clearInterval(updateCheckTimer);
+   updateCheckTimer=setInterval(checkForAppUpdate,6*60*60*1000);
+  }catch(err){/* The app remains usable; update checks retry when online. */}
+ });
+ window.addEventListener('online',checkForAppUpdate);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForAppUpdate()});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateReloading)return;updateReloading=true;window.location.reload()});
 }
-$('checkUpdatesBtn').onclick=async()=>{
- const btn=$('checkUpdatesBtn'),status=$('updateStatus');
- if(!('serviceWorker'in navigator)){status.textContent='This browser does not support app updates.';return}
- btn.disabled=true;btn.textContent='Checking…';status.textContent='Checking GitHub Pages for updates…';
- try{
-  const reg=swRegistration||await navigator.serviceWorker.getRegistration('./')||await navigator.serviceWorker.register('./sw.js');swRegistration=reg;
-  await reg.update();
-  if(reg.waiting){status.textContent='Update found. Applying it now…';reg.waiting.postMessage({type:'SKIP_WAITING'});return}
-  if(reg.installing){
-   status.textContent='A new version is downloading…';
-   await new Promise(resolve=>{const worker=reg.installing; if(!worker){resolve();return}worker.addEventListener('statechange',()=>{if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant')resolve()})});
-   if(reg.waiting){status.textContent='Update found. Applying it now…';reg.waiting.postMessage({type:'SKIP_WAITING'});return}
-   if(navigator.serviceWorker.controller&&reg.active&&reg.active.scriptURL){status.textContent='Update check complete. Reloading if needed…';}
-  }
-  status.textContent='You are using the latest available version.';
- }catch(err){status.textContent='Could not check for updates. Check your internet connection and try again.'}
- finally{btn.disabled=false;btn.textContent='↻ Check for Updates'}
+applyUpdateBtn.onclick=()=>{
+ const waiting=swRegistration&&swRegistration.waiting;
+ if(!waiting)return;
+ applyUpdateBtn.disabled=true;applyUpdateBtn.textContent='Installing update…';
+ waiting.postMessage({type:'SKIP_WAITING'});
 };
 renderProfile();render();
 </script>
