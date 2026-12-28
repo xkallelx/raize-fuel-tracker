@@ -77,6 +77,23 @@
     .account-page-content{padding:8px 20px 28px;background:var(--panel)}.account-intro{font-size:13px;color:var(--muted);padding:14px 0 4px}.account-page-content label{color:var(--muted)}.account-page-content input{background:var(--bg);border-color:var(--line);color:var(--text)}
     :root[data-theme="light"] .settings-page-content{background:#f3f4f5;color:#222}:root[data-theme="light"] .settings-list-row{border-bottom-color:#d4d4d4}:root[data-theme="light"] .settings-copy small,:root[data-theme="light"] .settings-description{color:#666}:root[data-theme="light"] .settings-value{color:#333}:root[data-theme="light"] .settings-control-row select{background:#fff;color:#222;border-color:#ccc}:root[data-theme="light"] .settings-action-btn{background:#fff;color:#222;border-color:#ccc}:root[data-theme="light"] .settings-version{color:#666;border-top-color:#ddd}
     @media(min-width:600px){.app-subpage{max-width:none}.subpage-content{width:100%}}
+
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.profile-head-wrap #menuBtn{display:none}
+.bottom-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -5px 18px #0002}
+.bottom-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:var(--muted);font-size:10px;font-weight:600;padding:3px}
+.bottom-nav .bottom-icon{font-size:22px;line-height:1.1;color:var(--text)}
+.bottom-nav button:active{background:var(--panel2);border-radius:10px}
+.qr-page-content{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 20px 34px;text-align:center}
+.qr-empty{width:100%;max-width:360px;padding:28px 18px;border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
+.qr-empty-icon{font-size:48px;margin-bottom:10px}
+.qr-empty p,.qr-help{font-size:13px;color:var(--muted);line-height:1.5}
+.qr-preview{display:none;width:100%;max-width:420px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 4px 18px #0002}
+.qr-preview img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}
+.qr-actions{display:flex;gap:9px;width:100%;max-width:420px}
+.qr-actions button{flex:1;min-height:44px}
+@media(min-width:600px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,720px);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:14px 14px 0 0}}
+
   </style>
 </head>
 <body>
@@ -87,7 +104,6 @@
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
       </div>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -119,7 +135,7 @@
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.1</div>
+  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.3</div>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -151,7 +167,7 @@
       <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
     <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
-    <div class="settings-version">Fuel Tracker · Version 1.5.2</div>
+    <div class="settings-version">Fuel Tracker · Version 1.5.3</div>
     <div class="settings-footer"><button type="button" class="secondary" id="settingsBackBtn">Back to Home</button><button type="button" class="primary" id="settingsSaveBtn">Save Settings</button></div>
   </div>
 </section>
@@ -172,6 +188,13 @@
     </form>
   </div>
 </section>
+<section class="app-subpage" id="qrPage" aria-label="Shell Asia Card QR code" aria-hidden="true">
+<div class="subpage-topbar"><button type="button" class="subpage-menu" id="qrPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button><span>Shell Asia Card</span></div>
+<div class="subpage-content qr-page-content">
+<div id="qrEmptyState" class="qr-empty"><div class="qr-empty-icon">▦</div><strong>No QR code saved yet</strong><p>Add a clear photo or screenshot of your Shell Asia Card QR code. It will be saved on this device for quick access.</p><button type="button" class="primary" id="addQrBtn">＋ Save QR Code</button></div>
+<div id="qrSavedState" style="display:none;width:100%;align-items:center;flex-direction:column;gap:12px"><div class="qr-preview" id="qrPreview"><img id="savedQrImage" alt="Saved Shell Asia Card QR code"></div><strong>Shell Asia Card QR Code</strong><div class="qr-actions"><button type="button" class="secondary" id="replaceQrBtn">Replace QR Code</button><button type="button" class="secondary" id="removeQrBtn">Remove</button></div><div class="qr-help">Keep your QR code visible when presenting it at a Shell station.</div></div>
+<input id="qrFileInput" type="file" accept="image/*" hidden></div></section>
+
 <div class="overlay" id="overlay">
   <form class="sheet" id="fuelForm">
     <div class="sheet-head"><h2 id="formTitle">New fuel entry</h2><button type="button" class="secondary" id="closeBtn">Close</button></div>
@@ -191,8 +214,14 @@
     <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save entry</button></div>
   </form>
 </div>
+<nav class="bottom-nav" aria-label="Quick navigation">
+<button type="button" id="menuBtn" aria-label="Open menu"><span class="bottom-icon">☰</span><span>Menu</span></button>
+<button type="button" id="bottomAccountBtn" aria-label="Open account"><span class="bottom-icon">♙</span><span>Account</span></button>
+<button type="button" id="bottomQrBtn" aria-label="Open Shell Asia Card QR code"><span class="bottom-icon">▦</span><span>Shell Card</span></button>
+<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">⌖</span><span>Maps</span></button></nav>
+
 <script>
-const APP_VERSION='1.5.2';
+const APP_VERSION='1.5.3';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -294,6 +323,20 @@ function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop
 function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(page=>{page.classList.remove('open');page.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
 function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage')}
 function openAccount(){ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; showSubpage('accountPage'); }
+
+const SHELL_QR_KEY='fuelTrackerShellAsiaQrV1';
+let shellQr=localStorage.getItem(SHELL_QR_KEY)||'';
+function renderShellQr(){const has=!!shellQr;$('qrEmptyState').style.display=has?'none':'block';$('qrSavedState').style.display=has?'flex':'none';if(has){$('savedQrImage').src=shellQr;$('qrPreview').style.display='block'}else{$('savedQrImage').removeAttribute('src');$('qrPreview').style.display='none'}}
+function openQrPage(){renderShellQr();showSubpage('qrPage')}
+function resizeShellQr(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.92))};img.src=reader.result};reader.readAsDataURL(file)})}
+async function saveShellQrFile(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}try{shellQr=await resizeShellQr(file);localStorage.setItem(SHELL_QR_KEY,shellQr);renderShellQr()}catch(err){alert('Could not save the QR code. Please choose a smaller image or try another one.')}finally{$('qrFileInput').value=''}}
+function chooseQrFile(){$('qrFileInput').click()}
+$('addQrBtn').onclick=chooseQrFile;$('replaceQrBtn').onclick=chooseQrFile;
+$('qrFileInput').addEventListener('change',ev=>saveShellQrFile(ev.target.files[0]));
+$('removeQrBtn').onclick=()=>{if(confirm('Remove the saved Shell Asia Card QR code from this device?')){localStorage.removeItem(SHELL_QR_KEY);shellQr='';renderShellQr()}};
+$('bottomAccountBtn').onclick=openAccount;$('bottomQrBtn').onclick=openQrPage;$('qrPageMenuBtn').onclick=openDrawer;
+$('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps','_blank','noopener');
+
 $('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
 $('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
 $('navAccount').onclick=()=>{openAccount()};
@@ -369,7 +412,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.2',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.3',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -394,7 +437,7 @@ applyUpdateBtn.onclick=()=>{
  waiting.postMessage({type:'SKIP_WAITING'});
 };
 $('distanceRange').addEventListener('change',render);
-renderProfile();render();
+renderProfile();render();renderShellQr();
 // Appearance preference: system follows the device's color scheme.
 const THEME_KEY='raizeFuelThemeV1';
 function applyTheme(mode){const actual=mode==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=actual==='light'?'#eaf0f7':'#101827';}
