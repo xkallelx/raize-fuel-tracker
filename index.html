@@ -51,17 +51,36 @@
     .nav-drawer.open{transform:translateX(0)}.drawer-head{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;color:var(--text)}
     .drawer-close{font-size:28px;line-height:1;background:transparent;color:var(--muted);padding:5px 8px}.drawer-nav{padding:10px 0}.drawer-item{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:15px 20px;background:transparent;color:var(--text);font-size:15px;border-bottom:1px solid var(--line)}.drawer-item:active,.drawer-item.active{background:var(--panel2)}.drawer-icon{width:24px;text-align:center;font-size:20px;color:var(--muted)}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
+
+    /* v1.5.1: full-page sliding Account and Settings views */
+    .profile-head-wrap{display:flex;align-items:center;gap:10px;width:100%}.profile-head-wrap .profile-header{order:1;flex:1;min-width:0}.profile-head-wrap #menuBtn{order:2;margin-left:auto;margin-right:0;align-self:center;border:1px solid var(--line);background:var(--panel2);border-radius:10px}
+    .app-subpage{position:fixed;inset:0;z-index:18;background:var(--bg);color:var(--text);transform:translateX(-102%);transition:transform .24s ease;visibility:hidden;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+    .app-subpage.open{transform:translateX(0);visibility:visible}
+    .subpage-topbar{height:56px;min-height:56px;background:#329da5;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;font-size:18px;font-weight:500;box-shadow:0 2px 5px #0002}.subpage-topbar>span{order:1}.subpage-topbar .subpage-menu{order:2;margin-left:auto}
+    .subpage-menu{width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;padding:4px}
+    .subpage-menu span{width:20px;height:2px;border-radius:2px;background:#fff;display:block}
+    .subpage-content{overflow-y:auto;overscroll-behavior:contain;flex:1;padding-bottom:calc(24px + env(safe-area-inset-bottom));background:var(--panel)}
+    .settings-page-content{background:#2c2c2c;color:#f4f4f4}
+    .settings-list-row{min-height:74px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #454545}
+    .settings-copy{min-width:0;display:flex;flex-direction:column;gap:5px}.settings-copy strong{font-size:15px;font-weight:600}.settings-copy small{font-size:11px;color:#bdbdbd;line-height:1.35}.settings-value{font-size:14px;color:#e4e4e4;white-space:nowrap}
+    .settings-control-row select{width:auto;min-width:116px;max-width:48%;padding:8px 9px;font-size:13px;border-radius:5px;background:#383838;border:1px solid #555;color:#fff}
+    .settings-description{font-size:11px;color:#bdbdbd;line-height:1.5;padding:12px 22px}
+    .settings-actions{padding:0 18px 12px;display:grid;gap:9px}.settings-action-btn{width:100%;padding:13px 14px;text-align:left;border-radius:5px;background:#3a3a3a;border:1px solid #555;color:#f5f5f5;font-size:14px}
+    .settings-version{padding:16px 22px 24px;text-align:center;color:#aaa;font-size:11px;border-top:1px solid #454545}
+    .account-page-content{padding:8px 20px 28px;background:var(--panel)}.account-intro{font-size:13px;color:var(--muted);padding:14px 0 4px}.account-page-content label{color:var(--muted)}.account-page-content input{background:var(--bg);border-color:var(--line);color:var(--text)}
+    :root[data-theme="light"] .settings-page-content{background:#f3f4f5;color:#222}:root[data-theme="light"] .settings-list-row{border-bottom-color:#d4d4d4}:root[data-theme="light"] .settings-copy small,:root[data-theme="light"] .settings-description{color:#666}:root[data-theme="light"] .settings-value{color:#333}:root[data-theme="light"] .settings-control-row select{background:#fff;color:#222;border-color:#ccc}:root[data-theme="light"] .settings-action-btn{background:#fff;color:#222;border-color:#ccc}:root[data-theme="light"] .settings-version{color:#666;border-top-color:#ddd}
+    @media(min-width:600px){.app-subpage{max-width:none}.subpage-content{width:100%}}
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></button>
       <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
         <div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
       </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -93,7 +112,7 @@
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p><div class="app-version" id="appVersion">Fuel Tracker · Version 1.4.9</div>
+  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.1</div>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -106,31 +125,45 @@
   </nav>
 </aside>
 
-<div class="overlay" id="settingsOverlay">
-  <section class="sheet" aria-label="Settings">
-    <div class="sheet-head"><h2>Settings</h2><button type="button" class="secondary" id="settingsCloseBtn">Close</button></div>
-    <div class="settings-row"><div><strong>Personal profile</strong><div class="settings-hint">Edit your name, vehicle, plate number and picture.</div></div><button type="button" class="secondary" id="openProfileSettings">Edit Profile</button></div>
-    <div class="settings-group"><label for="themeSelect" style="margin-top:0">Appearance</label><select id="themeSelect"><option value="system">Follow phone theme</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
-    <div class="settings-group"><label for="backupSchedule" style="margin-top:0">Automatic CSV backup schedule</label><select id="backupSchedule"><option value="manual">Manual only</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
-      <div class="settings-hint">When a scheduled backup is due, the app prepares the CSV and shows a download prompt the next time the app is open. Browsers do not allow silent file saving in the background.</div>
-      <button type="button" class="secondary" id="manualBackupBtn" style="width:100%;margin-top:10px">Download CSV Backup Now</button>
-      <button type="button" class="secondary" id="exportBtn" style="width:100%;margin-top:8px">Export Fuel History CSV</button>
-      <button type="button" class="secondary" id="installBtn" style="display:none;width:100%;margin-top:8px">Install app</button>
-      <div class="settings-hint" id="backupStatus">No scheduled backup configured.</div>
+<section class="app-subpage" id="settingsPage" aria-label="Settings" aria-hidden="true">
+  <div class="subpage-topbar">
+    <button type="button" class="subpage-menu" id="settingsPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+    <span>Settings</span>
+  </div>
+  <div class="subpage-content settings-page-content">
+    <div class="settings-list-row"><div class="settings-copy"><strong>Distance</strong><small>Kilometers</small></div><span class="settings-value">Kilometers</span></div>
+    <div class="settings-list-row"><div class="settings-copy"><strong>Volume</strong><small>Liters</small></div><span class="settings-value">Liter</span></div>
+    <div class="settings-list-row"><div class="settings-copy"><strong>Consumption</strong><small>Fuel economy display</small></div><span class="settings-value">km/L</span></div>
+    <div class="settings-list-row"><div class="settings-copy"><strong>Currency</strong><small>Fuel expense display</small></div><span class="settings-value">PHP (₱)</span></div>
+    <div class="settings-list-row settings-control-row"><div class="settings-copy"><strong>Theme</strong><small>Choose how Fuel Tracker looks</small></div><select id="themeSelect" aria-label="Theme"><option value="system">Follow phone theme</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+    <div class="settings-list-row settings-control-row"><div class="settings-copy"><strong>Automatic CSV backup</strong><small>Choose how often to prepare a backup</small></div><select id="backupSchedule" aria-label="Automatic CSV backup schedule"><option value="manual">Manual</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+    <div class="settings-description" id="backupStatus">No scheduled backup configured.</div>
+    <div class="settings-actions">
+      <button type="button" class="settings-action-btn" id="manualBackupBtn">Download CSV Backup Now</button>
+      <button type="button" class="settings-action-btn" id="exportBtn">Export Fuel History CSV</button>
+      <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
-  </section>
-</div>
-<div class="overlay" id="profileOverlay">
-  <form class="sheet" id="profileForm">
-    <div class="sheet-head"><h2>Edit personal profile</h2><button type="button" class="secondary" id="profileCloseBtn">Close</button></div>
-    <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
-    <label for="vehicleDetails">Car brand and type</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Corolla, Honda City, Yamaha NMAX">
-    <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
-    <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
-    <div class="muted" style="margin-top:7px">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
-    <div class="form-actions"><button type="button" class="secondary" id="profileCancelBtn">Cancel</button><button type="submit" class="primary">Save profile</button></div>
-  </form>
-</div>
+    <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
+    <div class="settings-version">Fuel Tracker · Version 1.5.1</div>
+  </div>
+</section>
+<section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
+  <div class="subpage-topbar">
+    <button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+    <span>Account</span>
+  </div>
+  <div class="subpage-content account-page-content">
+    <form id="profileForm">
+      <div class="account-intro">Update your display name and vehicle information.</div>
+      <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
+      <label for="vehicleDetails">Vehicle brand and model</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Corolla, Honda City, Yamaha NMAX">
+      <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
+      <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
+      <div class="settings-description">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
+      <div class="form-actions"><button type="submit" class="primary">Save Account</button></div>
+    </form>
+  </div>
+</section>
 <div class="overlay" id="overlay">
   <form class="sheet" id="fuelForm">
     <div class="sheet-head"><h2 id="formTitle">New fuel entry</h2><button type="button" class="secondary" id="closeBtn">Close</button></div>
@@ -151,7 +184,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.4.9';
+const APP_VERSION='1.5.1';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -249,17 +282,17 @@ window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(e)openForm(e)};
 window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.filter(x=>x.id!==id);save()}};
 
 function openDrawer(){$('navDrawer').classList.add('open');$('drawerBackdrop').classList.add('show');$('navDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop').classList.remove('show');$('navDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
-function openAccount(){ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; $('profileOverlay').classList.add('show'); }
-$('menuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
-$('navHome').onclick=()=>{closeDrawer();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
-$('navAccount').onclick=()=>{closeDrawer();openAccount();$('navHome').classList.remove('active');$('navAccount').classList.add('active');$('navSettings').classList.remove('active')};
-$('navSettings').onclick=()=>{closeDrawer();$('settingsOverlay').classList.add('show');$('navHome').classList.remove('active');$('navAccount').classList.remove('active');$('navSettings').classList.add('active')};
-$('settingsCloseBtn').onclick=()=>{$('settingsOverlay').classList.remove('show')};
-$('openProfileSettings').onclick=()=>{$('settingsOverlay').classList.remove('show');openAccount()};
+function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop').classList.remove('show');$('navDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=document.querySelector('.app-subpage.open')?'hidden':''}
+function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(page=>{page.classList.remove('open');page.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
+function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage')}
+function openAccount(){ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; showSubpage('accountPage'); }
+$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
+$('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
+$('navAccount').onclick=()=>{openAccount()};
+$('navSettings').onclick=()=>{showSubpage('settingsPage')};
 $('manualBackupBtn').addEventListener('click',()=>{if(entries.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
-function closeProfile(){$('profileOverlay').classList.remove('show')}
-$('profileCloseBtn').onclick=closeProfile;$('profileCancelBtn').onclick=closeProfile;
+function closeProfile(){closeSubpages()}
+
 $('profileForm').onsubmit=async ev=>{
  ev.preventDefault();
  profile.name=$('accountName').value.trim();profile.vehicle=$('vehicleDetails').value.trim();profile.plateNumber=$('plateNumber').value.trim();
@@ -323,7 +356,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.9',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.1',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
