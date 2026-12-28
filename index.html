@@ -43,14 +43,14 @@
   </header>
 
   <section class="hero">
-    <div class="hero-top"><div class="hero-label">Total fuel expenses</div><div class="pill" id="monthLabel">This month</div></div>
-    <div class="hero-value" id="monthTotal">₱0.00</div>
-    <div class="hero-note" id="monthCount">0 refills recorded this month</div>
+    <div class="hero-top"><div class="hero-label">Latest fuel economy</div><div class="pill">km/L</div></div>
+    <div class="hero-value" id="latestEconomy">— km/L</div>
+    <div class="hero-note" id="economyNote">Calculated after a subsequent full-tank refill</div>
   </section>
 
   <section class="stats">
     <div class="stat"><div class="stat-label">Latest odometer</div><div class="stat-value" id="latestOdo">— km</div></div>
-    <div class="stat"><div class="stat-label">Latest fuel economy</div><div class="stat-value" id="latestEconomy">— km/L</div></div>
+    <div class="stat"><div class="stat-label">Total fuel expenses <span class="pill" id="monthLabel" style="float:right;padding:3px 7px">This month</span></div><div class="stat-value" id="monthTotal">₱0.00</div><div class="muted" id="monthCount" style="margin-top:4px">0 refills this month</div></div>
   </section>
 
   <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted">Kilometers</span></div>
@@ -68,7 +68,7 @@
     <div class="muted" style="margin-bottom:12px">Your records are saved in this browser on this device. Export a CSV backup regularly.</div>
     <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div>
   </div>
-  <div class="section-head"><h2>App updates</h2><span class="muted">Version 1.4</span></div>
+  <div class="section-head"><h2>App updates</h2><span class="muted">Version 1.4.2</span></div>
   <section class="panel">
     <div class="muted">Manually check GitHub Pages for a newer app version and apply it when available.</div>
     <button class="secondary" id="checkUpdatesBtn" style="width:100%;margin-top:12px">↻ Check for Updates</button>
@@ -82,6 +82,7 @@
     <div class="sheet-head"><h2>Edit personal profile</h2><button type="button" class="secondary" id="profileCloseBtn">Close</button></div>
     <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
     <label for="vehicleDetails">Car brand and type</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Raize 1.5G CVT">
+    <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
     <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
     <div class="muted" style="margin-top:7px">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
     <div class="form-actions"><button type="button" class="secondary" id="profileCancelBtn">Cancel</button><button type="submit" class="primary">Save profile</button></div>
@@ -107,6 +108,7 @@
   </form>
 </div>
 <script>
+const APP_VERSION='1.4.2';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -120,7 +122,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
 function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));renderProfile()}
-function renderProfile(){const name=profile.name||'Set your profile name',car=profile.vehicle||'Add your vehicle details',avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=car;avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
+function renderProfile(){const name=profile.name||'Set your profile name',car=profile.vehicle||'Add your vehicle details',plate=profile.plateNumber?` · Plate: ${profile.plateNumber}`:'',avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=car+plate;avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
 function money(n){return '₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
 function sorted(){return [...entries].sort((a,b)=>new Date(a.date)-new Date(b.date))}
@@ -161,6 +163,7 @@ function render(){
   $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
   const econ=last?economyFor(last):null;
   $('latestEconomy').textContent=econ?econ.toFixed(2)+' km/L':'— km/L';
+  $('economyNote').textContent=econ?'Based on the latest full-tank refill':'Calculated after a subsequent full-tank refill';
   $('recordCount').textContent=`${entries.length} record${entries.length===1?'':'s'}`;
   renderDistanceChart(all);
   const hist=$('history');
@@ -199,12 +202,12 @@ $('fuelForm').onsubmit=ev=>{
 };
 window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(e)openForm(e)};
 window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.filter(x=>x.id!==id);save()}};
-$('headerProfileBtn').onclick=()=>{ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('profilePhoto').value=''; $('profileOverlay').classList.add('show'); };
+$('headerProfileBtn').onclick=()=>{ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; $('profileOverlay').classList.add('show'); };
 function closeProfile(){$('profileOverlay').classList.remove('show')}
 $('profileCloseBtn').onclick=closeProfile;$('profileCancelBtn').onclick=closeProfile;
 $('profileForm').onsubmit=async ev=>{
  ev.preventDefault();
- profile.name=$('accountName').value.trim();profile.vehicle=$('vehicleDetails').value.trim();
+ profile.name=$('accountName').value.trim();profile.vehicle=$('vehicleDetails').value.trim();profile.plateNumber=$('plateNumber').value.trim();
  const file=$('profilePhoto').files[0];
  if(file){
   if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}
