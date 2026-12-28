@@ -1,17 +1,7 @@
-RAIZE Fuel Tracker v1.4.4
+RAIZE Fuel Tracker v1.4.6
 
-Update improvements:
-- The app checks for updates automatically when opened, when it returns to the foreground, when the device comes online, and every six hours while open.
-- The update notice and Update Now button remain hidden when no update is available.
-- When a newer service worker is downloaded and waiting, an update notice appears. Tap Update Now to activate it and reload the app.
-- Service-worker registration uses updateViaCache:none and a versioned script URL to reduce stale worker-script caching.
+Upload all six files in this folder to the root of your GitHub Pages repository, replacing the existing files. Commit to main.
 
-To publish:
-1. Extract this ZIP.
-2. Upload and replace all six files in the root of your GitHub Pages repository.
-3. Commit directly to main.
-4. Reopen the app with an internet connection. It will check for updates automatically.
+New in v1.4.6: compact dashboard layout with Add Fill-Up inside the fuel economy card; distance chart filters for This Month, This Year and All Time; Light, Dark and Follow Phone Theme appearance settings; app version shown at the bottom.
 
-Keep the files at the repository root. Do not upload the ZIP itself. Fuel records and profile continue using the existing localStorage keys.
-
-Version 1.4.4: Updated top profile header to show a square profile photo, vehicle/model/plate line, and account name in the existing dashboard typography.
+Fuel entries and profile remain in browser local storage. Export CSV before major changes as a precaution.

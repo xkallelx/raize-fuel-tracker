@@ -10,25 +10,36 @@
   <link rel="icon" href="icon-192.png">
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384e;--text:#f4f7fb;--muted:#9eacc0;--accent:#66d9a5;--danger:#ff7777}
+    :root[data-theme="light"]{color-scheme:light;--bg:#f3f6fa;--panel:#ffffff;--panel2:#edf2f7;--line:#d7e0ea;--text:#182334;--muted:#65758a;--accent:#159b69;--danger:#c83f4b}
+    :root[data-theme="light"] body{background:linear-gradient(180deg,#eaf0f7 0,#f5f7fa 320px)}
+    :root[data-theme="light"] .hero{background:linear-gradient(135deg,#e2edf7,#f5f8fb 75%);border-color:#cfdae6}
+    :root[data-theme="light"] .hero-label,:root[data-theme="light"] .hero-note{color:#53677d}
+    :root[data-theme="light"] .pill{border-color:#c6d3e1;color:#53677d}
+    :root[data-theme="light"] .sheet{background:#fff}
+    :root[data-theme="light"] input,:root[data-theme="light"] select{background:#f8fafc;color:#182334;border-color:#cbd6e2}
+    :root[data-theme="light"] .profile-header{border-bottom-color:#d7e0ea}
+    :root[data-theme="light"] .update-panel{background:#e8f6ee;border-color:#a8d7bb}
+    :root[data-theme="light"] .update-title{color:#176b43}
+    :root[data-theme="light"] .update-message{color:#355c49}
     *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#101b2d 0,#0b1220 320px);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
     .wrap{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
     header{padding:26px 2px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
     .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}.brand{font-size:25px;font-weight:850;letter-spacing:-.04em;margin-top:3px}.sub{font-size:13px;color:var(--muted);margin-top:3px}
     .pill{border:1px solid #36516a;border-radius:99px;padding:7px 10px;color:#b8c9dc;font-size:11px;white-space:nowrap}
-    .hero{background:linear-gradient(135deg,#1c3448,#17263a 70%);border:1px solid #30465d;border-radius:22px;padding:20px;margin-bottom:14px}
-    .hero-top{display:flex;justify-content:space-between;align-items:center}.hero-label{color:#b8c9dc;font-size:13px}.hero-value{font-size:34px;font-weight:850;letter-spacing:-.04em;margin-top:7px}.hero-note{font-size:12px;color:#a8b9cc;margin-top:3px}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:20px;font-weight:750;margin-top:6px}
-    button{font:inherit;cursor:pointer;border:0}.primary{background:var(--accent);color:#092018;font-weight:800;border-radius:14px;padding:15px 18px;width:100%;font-size:16px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650}.danger{color:var(--danger);background:transparent;border:1px solid #623c49;border-radius:10px;padding:8px 10px}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+    .hero{background:linear-gradient(135deg,#1c3448,#17263a 70%);border:1px solid #30465d;border-radius:19px;padding:15px 17px;margin-bottom:10px}
+    .hero-top{display:flex;justify-content:space-between;align-items:center}.hero-label{color:#b8c9dc;font-size:13px}.hero-value{font-size:31px;font-weight:850;letter-spacing:-.04em;margin-top:5px}.hero-note{font-size:12px;color:#a8b9cc;margin-top:3px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:18px;font-weight:750;margin-top:5px}
+    button{font:inherit;cursor:pointer;border:0}.primary{background:var(--accent);color:#092018;font-weight:800;border-radius:14px;padding:15px 18px;width:100%;font-size:16px}.add-fill{background:transparent;color:#e4a3a3;font-size:12px;font-weight:750;padding:7px 10px;margin-left:auto;margin-right:8px}.app-version{text-align:center;color:var(--muted);font-size:11px;padding:2px 0 8px}.hero-top{gap:8px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650}.danger{color:var(--danger);background:transparent;border:1px solid #623c49;border-radius:10px;padding:8px 10px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 8px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
     .entry{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0;padding-bottom:0}.entry-title{font-weight:750}.entry-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.entry-price{text-align:right;font-weight:800;white-space:nowrap}.entry-actions{display:flex;gap:7px;justify-content:flex-start;align-items:center;margin-top:8px}
     .empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
     .history-details{margin-top:22px}.history-details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px;font-size:17px;font-weight:750}.history-details>summary::-webkit-details-marker{display:none}.history-summary-right{display:flex;align-items:center;gap:10px}.history-chevron{color:var(--muted);font-size:14px;transition:transform .18s}.history-details[open] .history-chevron{transform:rotate(180deg)}.history-details .panel{margin-bottom:0}
     .overlay{position:fixed;inset:0;background:#050a12d9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.overlay.show{display:flex}.sheet{width:min(100%,680px);max-height:94vh;overflow:auto;background:#111c2c;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet h2{font-size:20px;margin:0}
     label{display:block;font-size:12px;color:#bdc9d8;margin:13px 0 6px}input,select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #34465e;background:#0b1422;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions button{flex:1}
     .tabs{display:flex;gap:8px}.tabs button{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}.install{display:none}
-    .chart-panel{overflow:hidden}.chart-summary{font-size:12px;color:var(--muted);margin-bottom:8px}.chart-scroll{width:100%;overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:520px;height:auto}.chart-foot{font-size:11px;line-height:1.45;margin-top:7px}.chart-grid{stroke:#29384e;stroke-width:1}.chart-axis{fill:#9eacc0;font-size:11px}.chart-line{fill:none;stroke:#f5bd32;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#distanceFill);opacity:.22}.chart-dot{fill:#f5bd32;stroke:#302710;stroke-width:2}.chart-empty{fill:#9eacc0;font-size:13px}
+    .chart-panel{overflow:hidden;padding:12px}.chart-panel .chart-scroll svg{max-height:220px}.chart-summary{font-size:12px;color:var(--muted);margin-bottom:8px}.chart-scroll{width:100%;overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:520px;height:auto}.chart-foot{font-size:11px;line-height:1.45;margin-top:7px}.chart-grid{stroke:#29384e;stroke-width:1}.chart-axis{fill:#9eacc0;font-size:11px}.chart-line{fill:none;stroke:#f5bd32;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#distanceFill);opacity:.22}.chart-dot{fill:#f5bd32;stroke:#302710;stroke-width:2}.chart-empty{fill:#9eacc0;font-size:13px}
     .profile-card{display:flex;align-items:center;gap:14px}.avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:#22344a;border:1px solid #3a526d;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b8c9dc;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.profile-info{min-width:0;flex:1}.profile-name{font-size:18px;font-weight:800}.profile-car{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions button{flex:1}
-    .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex:0 0 58px;border-radius:3px;border:2px solid var(--accent);font-size:23px}.profile-header .avatar img{width:100%;height:100%;object-fit:cover}.profile-header .profile-info{min-width:0;flex:1}.profile-header .profile-car{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 3px;overflow-wrap:anywhere}.profile-header .profile-name{font-size:23px;font-weight:850;letter-spacing:-.04em;line-height:1.12}.profile-header .profile-tagline{font-size:12px;color:var(--muted);margin-top:3px}.profile-header .profile-edit{display:none}
+    .profile-header{width:100%;padding:8px 0 16px;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);border-bottom:1px solid #26364b;border-radius:0}.profile-header .avatar{width:58px;height:58px;flex:0 0 58px;border-radius:3px;border:2px solid var(--accent);font-size:23px}.profile-header .avatar img{width:100%;height:100%;object-fit:cover}.profile-header .profile-info{min-width:0;flex:1}.profile-header .profile-car{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 3px;overflow-wrap:anywhere}.profile-header .profile-name{font-size:24px;font-weight:850;letter-spacing:-.04em;line-height:1.12}.profile-header .profile-tagline{font-size:12px;color:var(--muted);margin-top:3px}.profile-header .profile-edit{display:none}
     .update-status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.4}.update-panel{display:none;border:1px solid #4a775f;background:linear-gradient(135deg,#183629,#142a2a);border-radius:16px;padding:14px;margin-top:18px}.update-panel.show{display:block}.update-title{font-weight:800;color:#baf2d2}.update-message{font-size:12px;color:#c2d7ce;margin:5px 0 12px;line-height:1.45}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
   </style>
@@ -43,7 +54,7 @@
   </header>
 
   <section class="hero">
-    <div class="hero-top"><div class="hero-label">Latest fuel economy</div><div class="pill">km/L</div></div>
+    <div class="hero-top"><div class="hero-label">Latest fuel economy</div><button type="button" class="add-fill" id="startBtn">Add Fill-Up</button><div class="pill">km/L</div></div>
     <div class="hero-value" id="latestEconomy">— km/L</div>
     <div class="hero-note" id="economyNote">Calculated after a subsequent full-tank refill</div>
   </section>
@@ -53,14 +64,13 @@
     <div class="stat"><div class="stat-label">Total fuel expenses <span class="pill" id="monthLabel" style="float:right;padding:3px 7px">This month</span></div><div class="stat-value" id="monthTotal">₱0.00</div><div class="muted" id="monthCount" style="margin-top:4px">0 refills this month</div></div>
   </section>
 
-  <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted">Kilometers</span></div>
+  <div class="section-head"><h2>Distance Between Fill-Ups</h2><select id="distanceRange" aria-label="Distance graph date range" style="width:auto;min-width:125px;padding:7px 9px;font-size:12px"><option value="month">This Month</option><option value="year">This Year</option><option value="all" selected>All Time</option></select></div>
   <section class="panel chart-panel">
     <div class="chart-summary" id="distanceSummary">Add at least two fuel entries to see your distance history.</div>
     <div class="chart-scroll"><svg id="distanceChart" viewBox="0 0 680 270" role="img" aria-label="Distance travelled between consecutive fuel entries"></svg></div>
     <div class="chart-foot muted">Each point shows the odometer difference from the previous recorded fill-up, whether full or partial.</div>
   </section>
 
-  <button class="primary" id="startBtn">＋  Start fuel entry</button>
   <details class="history-details" id="historyDetails">
     <summary><span>Fuel history</span><span class="history-summary-right"><span class="muted" id="recordCount">0 records</span><span class="history-chevron" aria-hidden="true">▼</span></span></summary>
     <section class="panel" id="history"><div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div></section>
@@ -68,14 +78,14 @@
   <div class="section-head"><h2>Data & backup</h2></div>
   <div class="panel">
     <div class="muted" style="margin-bottom:12px">Your records are saved in this browser on this device. Export a CSV backup regularly.</div>
-    <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div>
+    <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div><label for="themeSelect" style="margin-top:16px">Appearance</label><select id="themeSelect"><option value="system">Follow phone theme</option><option value="dark">Dark</option><option value="light">Light</option></select>
   </div>
   <section class="update-panel" id="updatePanel" role="status" aria-live="polite">
     <div class="update-title">↻ A new app update is available</div>
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p>
+  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p><div class="app-version" id="appVersion">RAIZE Fuel Tracker · Version 1.4.6</div>
 </div>
 
 <div class="overlay" id="profileOverlay">
@@ -109,7 +119,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.4.5';
+const APP_VERSION='1.4.6';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -139,8 +149,9 @@ function economyFor(entry){
 }
 function renderDistanceChart(all){
   const svg=$('distanceChart'), summary=$('distanceSummary');
-  const points=all.slice(1).map((e,i)=>({date:e.date,km:Number(e.odo)-Number(all[i].odo),from:Number(all[i].odo),to:Number(e.odo)})).filter(p=>Number.isFinite(p.km)&&p.km>0);
-  if(!points.length){svg.innerHTML='<text x="340" y="135" text-anchor="middle" class="chart-empty">Distance history will appear after your second entry.</text>';summary.textContent='No distance intervals available yet.';return}
+  const range=$('distanceRange')?.value||'all', now=new Date();
+  const points=all.slice(1).map((e,i)=>({date:e.date,km:Number(e.odo)-Number(all[i].odo),from:Number(all[i].odo),to:Number(e.odo)})).filter(p=>{if(!Number.isFinite(p.km)||p.km<=0)return false;const d=new Date(p.date);if(range==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();if(range==='year')return d.getFullYear()===now.getFullYear();return true});
+  if(!points.length){svg.innerHTML='<text x="340" y="135" text-anchor="middle" class="chart-empty">Distance history will appear after your second entry.</text>';summary.textContent=all.length<2?'No distance intervals available yet.':'No distance intervals in this period.';return}
   const W=680,H=270,L=48,R=16,T=18,B=48,plotW=W-L-R,plotH=H-T-B;
   const max=Math.max(...points.map(p=>p.km));
   const step=Math.max(50,Math.ceil((max*1.12)/4/50)*50), yMax=step*4;
@@ -254,7 +265,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.4',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.4.6',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -278,7 +289,13 @@ applyUpdateBtn.onclick=()=>{
  applyUpdateBtn.disabled=true;applyUpdateBtn.textContent='Installing update…';
  waiting.postMessage({type:'SKIP_WAITING'});
 };
+$('distanceRange').addEventListener('change',()=>renderDistanceChart(sorted()));
 renderProfile();render();
+// Appearance preference: system follows the device's color scheme.
+const THEME_KEY='raizeFuelThemeV1';
+function applyTheme(mode){const actual=mode==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=actual==='light'?'#eaf0f7':'#101827';}
+const themeSelect=$('themeSelect');themeSelect.value=localStorage.getItem(THEME_KEY)||'system';applyTheme(themeSelect.value);themeSelect.addEventListener('change',()=>{localStorage.setItem(THEME_KEY,themeSelect.value);applyTheme(themeSelect.value)});
+if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: light)');mq.addEventListener?.('change',()=>{if((localStorage.getItem(THEME_KEY)||'system')==='system')applyTheme('system')})}
 </script>
 </body>
 </html>
