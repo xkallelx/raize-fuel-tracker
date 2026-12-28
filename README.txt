@@ -32,3 +32,6 @@ FUEL PRODUCTS
 
 
 Version 1.3: Added a Distance Between Fill-Ups chart to the dashboard. Each plotted distance is the odometer difference between consecutive fuel entries.
+
+
+Version 1.4: Added a local personal profile (display name, vehicle details and optional profile photo) and a manual Check for Updates button. Profile information and the resized profile photo are stored in local browser storage on this device only. No login, password, cloud sync or server-side account is used. The update button asks the browser to check the hosted service worker and applies an available update.
