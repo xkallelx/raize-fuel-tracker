@@ -29,3 +29,6 @@ FUEL ECONOMY
 FUEL PRODUCTS
 - Shell, Caltex and Petron have station-specific fuel product choices.
 - Other stations allow a manually entered fuel product name.
+
+
+Version 1.3: Added a Distance Between Fill-Ups chart to the dashboard. Each plotted distance is the odometer difference between consecutive fuel entries.

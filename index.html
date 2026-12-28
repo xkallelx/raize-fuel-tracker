@@ -25,6 +25,7 @@
     .overlay{position:fixed;inset:0;background:#050a12d9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.overlay.show{display:flex}.sheet{width:min(100%,680px);max-height:94vh;overflow:auto;background:#111c2c;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet h2{font-size:20px;margin:0}
     label{display:block;font-size:12px;color:#bdc9d8;margin:13px 0 6px}input,select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #34465e;background:#0b1422;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions button{flex:1}
     .tabs{display:flex;gap:8px}.tabs button{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}.install{display:none}
+    .chart-panel{overflow:hidden}.chart-summary{font-size:12px;color:var(--muted);margin-bottom:8px}.chart-scroll{width:100%;overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:520px;height:auto}.chart-foot{font-size:11px;line-height:1.45;margin-top:7px}.chart-grid{stroke:#29384e;stroke-width:1}.chart-axis{fill:#9eacc0;font-size:11px}.chart-line{fill:none;stroke:#f5bd32;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#distanceFill);opacity:.22}.chart-dot{fill:#f5bd32;stroke:#302710;stroke-width:2}.chart-empty{fill:#9eacc0;font-size:13px}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
   </style>
 </head>
@@ -44,6 +45,13 @@
   <section class="stats">
     <div class="stat"><div class="stat-label">Latest odometer</div><div class="stat-value" id="latestOdo">— km</div></div>
     <div class="stat"><div class="stat-label">Latest fuel economy</div><div class="stat-value" id="latestEconomy">— km/L</div></div>
+  </section>
+
+  <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted">Kilometers</span></div>
+  <section class="panel chart-panel">
+    <div class="chart-summary" id="distanceSummary">Add at least two fuel entries to see your distance history.</div>
+    <div class="chart-scroll"><svg id="distanceChart" viewBox="0 0 680 270" role="img" aria-label="Distance travelled between consecutive fuel entries"></svg></div>
+    <div class="chart-foot muted">Each point shows the odometer difference from the previous recorded fill-up, whether full or partial.</div>
   </section>
 
   <button class="primary" id="startBtn">＋  Start fuel entry</button>
@@ -79,9 +87,9 @@
 <script>
 const KEY='raizeFuelEntriesV1';
 const FUEL_PRODUCTS={
-  Shell:['Shell FuelSave','Shell V-Power','Shell FuelSave Diesel','Shell V-Power Diesel'],
-  Caltex:['Caltex Silver','Caltex Platinum','Caltex Diesel','Caltex Power Diesel'],
-  Petron:['Petron Xtra Advance','Petron Blaze 100','Petron Turbo Diesel','Petron Diesel Max']
+  Shell:['Shell FuelSave Gasoline','Shell V-Power Gasoline','Shell FuelSave Diesel','Shell V-Power Diesel'],
+  Caltex:['Caltex Silver with Techron','Caltex Platinum with Techron','Caltex Diesel with Techron','Caltex Power Diesel with Techron'],
+  Petron:['Petron Xtra Advance Gasoline','Petron Blaze 100 Gasoline','Petron Turbo Diesel','Petron Diesel Max']
 };
 let entries=load(), deferredPrompt=null;
 const $=id=>document.getElementById(id);
@@ -100,6 +108,23 @@ function economyFor(entry){
   const distance=Number(entry.odo)-Number(all[prev].odo);
   return liters>0&&distance>0?distance/liters:null;
 }
+function renderDistanceChart(all){
+  const svg=$('distanceChart'), summary=$('distanceSummary');
+  const points=all.slice(1).map((e,i)=>({date:e.date,km:Number(e.odo)-Number(all[i].odo),from:Number(all[i].odo),to:Number(e.odo)})).filter(p=>Number.isFinite(p.km)&&p.km>0);
+  if(!points.length){svg.innerHTML='<text x="340" y="135" text-anchor="middle" class="chart-empty">Distance history will appear after your second entry.</text>';summary.textContent='No distance intervals available yet.';return}
+  const W=680,H=270,L=48,R=16,T=18,B=48,plotW=W-L-R,plotH=H-T-B;
+  const max=Math.max(...points.map(p=>p.km));
+  const step=Math.max(50,Math.ceil((max*1.12)/4/50)*50), yMax=step*4;
+  const x=i=>points.length===1?L+plotW/2:L+i*plotW/(points.length-1), y=v=>T+plotH-(v/yMax)*plotH;
+  let s='<defs><linearGradient id="distanceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5bd32"/><stop offset="1" stop-color="#f5bd32" stop-opacity="0"/></linearGradient></defs>';
+  for(let n=0;n<=4;n++){const val=n*step, yy=y(val);s+=`<line class="chart-grid" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text class="chart-axis" x="${L-8}" y="${yy+4}" text-anchor="end">${val}</text>`}
+  const coords=points.map((p,i)=>[x(i),y(p.km)]), line=coords.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
+  s+=`<path class="chart-area" d="${line} L ${coords[coords.length-1][0]},${T+plotH} L ${coords[0][0]},${T+plotH} Z"/><path class="chart-line" d="${line}"/>`;
+  coords.forEach((p,i)=>{const d=new Date(points[i].date),label=d.toLocaleDateString('en-PH',{day:'numeric',month:'short'});s+=`<circle class="chart-dot" cx="${p[0]}" cy="${p[1]}" r="5"><title>${label}: ${points[i].km.toLocaleString('en-PH')} km (${points[i].from.toLocaleString('en-PH')} to ${points[i].to.toLocaleString('en-PH')} km)</title></circle>`;if(points.length<=10||i===0||i===points.length-1||i%Math.ceil(points.length/8)===0)s+=`<text class="chart-axis" x="${p[0]}" y="${H-20}" text-anchor="middle">${label}</text>`});
+  svg.innerHTML=s;
+  const avg=points.reduce((a,p)=>a+p.km,0)/points.length;
+  summary.textContent=`${points.length} distance interval${points.length===1?'':'s'} · Average ${avg.toFixed(0)} km · Longest ${max.toLocaleString('en-PH')} km`;
+}
 function render(){
   const now=new Date(), month=now.getMonth(),year=now.getFullYear();
   const monthly=entries.filter(e=>{const d=new Date(e.date);return d.getMonth()===month&&d.getFullYear()===year});
@@ -111,6 +136,7 @@ function render(){
   const econ=last?economyFor(last):null;
   $('latestEconomy').textContent=econ?econ.toFixed(2)+' km/L':'— km/L';
   $('recordCount').textContent=`${entries.length} record${entries.length===1?'':'s'}`;
+  renderDistanceChart(all);
   const hist=$('history');
   if(!all.length){hist.innerHTML='<div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div>';return}
   hist.innerHTML=all.slice().reverse().map(e=>{
