@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Personal fuel log for your Toyota Raize.">
+  <title>RAIZE Fuel Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384e;--text:#f4f7fb;--muted:#9eacc0;--accent:#66d9a5;--danger:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#101b2d 0,#0b1220 320px);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    .wrap{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+    header{padding:26px 2px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}.brand{font-size:25px;font-weight:850;letter-spacing:-.04em;margin-top:3px}.sub{font-size:13px;color:var(--muted);margin-top:3px}
+    .pill{border:1px solid #36516a;border-radius:99px;padding:7px 10px;color:#b8c9dc;font-size:11px;white-space:nowrap}
+    .hero{background:linear-gradient(135deg,#1c3448,#17263a 70%);border:1px solid #30465d;border-radius:22px;padding:20px;margin-bottom:14px}
+    .hero-top{display:flex;justify-content:space-between;align-items:center}.hero-label{color:#b8c9dc;font-size:13px}.hero-value{font-size:34px;font-weight:850;letter-spacing:-.04em;margin-top:7px}.hero-note{font-size:12px;color:#a8b9cc;margin-top:3px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:20px;font-weight:750;margin-top:6px}
+    button{font:inherit;cursor:pointer;border:0}.primary{background:var(--accent);color:#092018;font-weight:800;border-radius:14px;padding:15px 18px;width:100%;font-size:16px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:650}.danger{color:var(--danger);background:transparent;border:1px solid #623c49;border-radius:10px;padding:8px 10px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+    .entry{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0;padding-bottom:0}.entry-title{font-weight:750}.entry-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.entry-price{text-align:right;font-weight:800;white-space:nowrap}.entry-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:8px}
+    .empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:13px}
+    .overlay{position:fixed;inset:0;background:#050a12d9;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.overlay.show{display:flex}.sheet{width:min(100%,680px);max-height:94vh;overflow:auto;background:#111c2c;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet h2{font-size:20px;margin:0}
+    label{display:block;font-size:12px;color:#bdc9d8;margin:13px 0 6px}input,select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid #34465e;background:#0b1422;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:9px;margin-top:18px}.form-actions button{flex:1}
+    .tabs{display:flex;gap:8px}.tabs button{flex:1}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}.install{display:none}
+    @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="eyebrow">TOYOTA RAIZE • PERSONAL LOG</div><div class="brand">Fuel Tracker</div><div class="sub">Your refuels, costs and fuel economy.</div></div>
+    <div class="pill">RAIZE 1.2L G CVT</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top"><div class="hero-label">Total fuel expenses</div><div class="pill" id="monthLabel">This month</div></div>
+    <div class="hero-value" id="monthTotal">₱0.00</div>
+    <div class="hero-note" id="monthCount">0 refills recorded this month</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="stat-label">Latest odometer</div><div class="stat-value" id="latestOdo">— km</div></div>
+    <div class="stat"><div class="stat-label">Latest fuel economy</div><div class="stat-value" id="latestEconomy">— km/L</div></div>
+  </section>
+
+  <button class="primary" id="startBtn">＋  Start fuel entry</button>
+  <div class="section-head"><h2>Fuel history</h2><span class="muted" id="recordCount">0 records</span></div>
+  <section class="panel" id="history"><div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div></section>
+  <div class="section-head"><h2>Data & backup</h2></div>
+  <div class="panel">
+    <div class="muted" style="margin-bottom:12px">Your records are saved in this browser on this device. Export a CSV backup regularly.</div>
+    <div class="tabs"><button class="secondary" id="exportBtn">Export CSV</button><button class="secondary" id="installBtn" style="display:none">Install app</button></div>
+  </div>
+  <p class="notice">Offline-ready after the first visit when installed. Clearing browser data may erase records, so keep a CSV backup. This app is independent of ChatGPT.</p>
+</div>
+
+<div class="overlay" id="overlay">
+  <form class="sheet" id="fuelForm">
+    <div class="sheet-head"><h2 id="formTitle">New fuel entry</h2><button type="button" class="secondary" id="closeBtn">Close</button></div>
+    <input type="hidden" id="editId">
+    <label for="station">Gas station</label>
+    <select id="station" required><option value="">Choose station</option><option>Shell</option><option>Caltex</option><option>Petron</option><option>Other</option></select>
+    <label for="odo">Odometer (km)</label><input id="odo" type="number" min="0" step="1" placeholder="e.g. 13000" required>
+    <div class="grid2">
+      <div><label for="liters">Liters</label><input id="liters" type="number" min="0.01" step="0.01" placeholder="e.g. 5" required></div>
+      <div><label for="price">Price per liter (₱)</label><input id="price" type="number" min="0.01" step="0.01" placeholder="e.g. 62.50" required></div>
+    </div>
+    <div class="grid2">
+      <div><label for="fuelType">Fuel type</label><select id="fuelType" required><option value="">Choose</option><option>Regular</option><option>Premium</option><option>Diesel</option><option>Other</option></select></div>
+      <div><label for="refillType">Refill type</label><select id="refillType" required><option value="">Choose</option><option>Full tank</option><option>Partial</option></select></div>
+    </div>
+    <label for="date">Date and time</label><input id="date" type="datetime-local" required>
+    <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save entry</button></div>
+  </form>
+</div>
+<script>
+const KEY='raizeFuelEntriesV1';
+let entries=load(), deferredPrompt=null;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function money(n){return '₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
+function sorted(){return [...entries].sort((a,b)=>new Date(a.date)-new Date(b.date))}
+function economyFor(entry){
+  if(entry.refillType!=='Full tank') return null;
+  const all=sorted(), idx=all.findIndex(x=>x.id===entry.id);
+  let prev=-1; for(let i=idx-1;i>=0;i--){if(all[i].refillType==='Full tank'){prev=i;break}}
+  if(prev<0)return null;
+  const segment=all.slice(prev+1,idx+1);
+  const liters=segment.reduce((s,x)=>s+Number(x.liters),0);
+  const distance=Number(entry.odo)-Number(all[prev].odo);
+  return liters>0&&distance>0?distance/liters:null;
+}
+function render(){
+  const now=new Date(), month=now.getMonth(),year=now.getFullYear();
+  const monthly=entries.filter(e=>{const d=new Date(e.date);return d.getMonth()===month&&d.getFullYear()===year});
+  $('monthTotal').textContent=money(monthly.reduce((s,e)=>s+e.liters*e.price,0));
+  $('monthCount').textContent=`${monthly.length} refill${monthly.length===1?'':'s'} recorded this month`;
+  $('monthLabel').textContent=now.toLocaleDateString('en-PH',{month:'short',year:'numeric'});
+  const all=sorted(), last=all[all.length-1];
+  $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
+  const econ=last?economyFor(last):null;
+  $('latestEconomy').textContent=econ?econ.toFixed(2)+' km/L':'— km/L';
+  $('recordCount').textContent=`${entries.length} record${entries.length===1?'':'s'}`;
+  const hist=$('history');
+  if(!all.length){hist.innerHTML='<div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div>';return}
+  hist.innerHTML=all.slice().reverse().map(e=>{
+    const total=e.liters*e.price, km=economyFor(e);
+    return `<div class="entry"><div><div class="entry-title">${esc(e.station)} · ${esc(e.fuelType)}</div><div class="entry-meta">${fmtDate(e.date)}<br>${Number(e.odo).toLocaleString('en-PH')} km · ${Number(e.liters).toFixed(2)} L · ${esc(e.refillType)}${km?`<br>Fuel economy: ${km.toFixed(2)} km/L`:''}</div><div class="entry-actions"><button class="secondary" onclick="editEntry('${e.id}')">Edit</button><button class="danger" onclick="deleteEntry('${e.id}')">Delete</button></div></div><div class="entry-price">${money(total)}<div class="entry-meta">${money(e.price)}/L</div></div></div>`
+  }).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function localDateValue(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function openForm(e=null){
+  $('fuelForm').reset();$('editId').value=e?.id||'';$('formTitle').textContent=e?'Edit fuel entry':'New fuel entry';
+  $('station').value=e?.station||'';$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
+  $('fuelType').value=e?.fuelType||'';$('refillType').value=e?.refillType||'';$('date').value=e?.date||localDateValue();
+  $('overlay').classList.add('show');
+}
+function closeForm(){$('overlay').classList.remove('show')}
+$('startBtn').onclick=()=>openForm();$('closeBtn').onclick=closeForm;$('cancelBtn').onclick=closeForm;
+$('fuelForm').onsubmit=ev=>{
+ ev.preventDefault();
+ const id=$('editId').value||crypto.randomUUID();
+ const e={id,station:$('station').value,odo:Number($('odo').value),liters:Number($('liters').value),price:Number($('price').value),fuelType:$('fuelType').value,refillType:$('refillType').value,date:new Date($('date').value).toISOString()};
+ if(!Number.isFinite(e.odo)||e.liters<=0||e.price<=0){alert('Please check the odometer, liters and price.');return}
+ const i=entries.findIndex(x=>x.id===id);if(i>=0)entries[i]=e;else entries.push(e);
+ save();closeForm();
+};
+window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(e)openForm(e)};
+window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.filter(x=>x.id!==id);save()}};
+$('exportBtn').onclick=()=>{
+ if(!entries.length){alert('There are no records to export yet.');return}
+ const cols=['date','station','odometer_km','liters','price_per_liter_php','total_php','fuel_type','refill_type'];
+ const rows=[cols.join(','),...sorted().map(e=>[e.date,e.station,e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),e.fuelType,e.refillType].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))];
+ const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='raize-fuel-log.csv';a.click();URL.revokeObjectURL(url);
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block'});
+$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none'};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body>
+</html>
