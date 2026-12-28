@@ -50,6 +50,13 @@
     .nav-drawer{position:fixed;z-index:21;left:0;top:0;bottom:0;width:min(82vw,310px);background:var(--panel);border-right:1px solid var(--line);box-shadow:12px 0 35px #0005;transform:translateX(-105%);transition:transform .24s ease;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column}
     .nav-drawer.open{transform:translateX(0)}.drawer-head{height:66px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;color:var(--text)}
     .drawer-close{font-size:28px;line-height:1;background:transparent;color:var(--muted);padding:5px 8px}.drawer-nav{padding:10px 0}.drawer-item{width:100%;display:flex;align-items:center;gap:15px;text-align:left;padding:15px 20px;background:transparent;color:var(--text);font-size:15px;border-bottom:1px solid var(--line)}.drawer-item:active,.drawer-item.active{background:var(--panel2)}.drawer-icon{width:24px;text-align:center;font-size:20px;color:var(--muted)}
+    .avatar-edit-wrap{position:relative;flex:0 0 58px;width:58px;height:58px}
+    .avatar-edit-wrap .avatar{width:58px;height:58px}
+    .avatar-pencil{position:absolute;right:-7px;bottom:-6px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--accent);color:#092018;border:2px solid var(--bg);font-size:14px;font-weight:900;line-height:1;z-index:2}
+    .settings-footer{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -5px 18px #0002}
+    .settings-footer button{flex:1;min-height:44px}
+    .settings-footer .primary{width:auto;padding:10px 14px;font-size:14px}
+    .settings-footer .secondary{font-size:14px}
     @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:22px}.wrap{padding-left:22px;padding-right:22px}}
 
     /* v1.5.1: full-page sliding Account and Settings views */
@@ -77,7 +84,7 @@
   <header>
     <div class="profile-head-wrap">
       <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
-        <div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div>
+        <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
       </div>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" title="Menu"><span></span><span></span><span></span></button>
@@ -144,7 +151,8 @@
       <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
     <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
-    <div class="settings-version">Fuel Tracker · Version 1.5.1</div>
+    <div class="settings-version">Fuel Tracker · Version 1.5.2</div>
+    <div class="settings-footer"><button type="button" class="secondary" id="settingsBackBtn">Back to Home</button><button type="button" class="primary" id="settingsSaveBtn">Save Settings</button></div>
   </div>
 </section>
 <section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
@@ -184,7 +192,7 @@
   </form>
 </div>
 <script>
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.5.2';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -290,6 +298,9 @@ $('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('a
 $('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
 $('navAccount').onclick=()=>{openAccount()};
 $('navSettings').onclick=()=>{showSubpage('settingsPage')};
+function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')}
+$('settingsBackBtn').onclick=returnHome;
+$('settingsSaveBtn').onclick=()=>{const selectedTheme=$('themeSelect').value;localStorage.setItem(THEME_KEY,selectedTheme);applyTheme(selectedTheme);backupSettings.schedule=$('backupSchedule').value;saveBackupSettings();renderBackupStatus();returnHome()};
 $('manualBackupBtn').addEventListener('click',()=>{if(entries.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
 function closeProfile(){closeSubpages()}
 
@@ -304,6 +315,8 @@ $('profileForm').onsubmit=async ev=>{
  try{saveProfile();closeProfile()}catch(err){alert('Could not save the profile. The picture may be too large; please choose a smaller image.');}
 };
 function resizeProfilePhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=512,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
+$('quickPhotoBtn').onclick=()=> $('quickPhotoInput').click();
+$('quickPhotoInput').addEventListener('change',async()=>{const file=$('quickPhotoInput').files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');$('quickPhotoInput').value='';return}try{profile.photo=await resizeProfilePhoto(file);saveProfile();}catch(err){alert('Could not update the profile picture. Please try another image.')}finally{$('quickPhotoInput').value=''}});
 function createCsvBlob(){
  const cols=['date','station','odometer_km','liters','price_per_liter_php','total_php','fuel_product','refill_type'];
  const rows=[cols.join(','),...sorted().map(e=>[e.date,e.station,e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),e.fuelType,e.refillType].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))];
@@ -356,7 +369,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.1',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.2',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
