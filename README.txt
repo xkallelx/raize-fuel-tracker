@@ -25,3 +25,7 @@ FUEL ECONOMY
 - Calculates km/L at a full-tank entry when there is a previous full-tank entry.
 - Includes all fuel added between those two full-tank entries (including partial refills).
 - The mock test entry from ChatGPT is not preloaded.
+
+FUEL PRODUCTS
+- Shell, Caltex and Petron have station-specific fuel product choices.
+- Other stations allow a manually entered fuel product name.

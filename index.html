@@ -69,7 +69,7 @@
       <div><label for="price">Price per liter (₱)</label><input id="price" type="number" min="0.01" step="0.01" placeholder="e.g. 62.50" required></div>
     </div>
     <div class="grid2">
-      <div><label for="fuelType">Fuel type</label><select id="fuelType" required><option value="">Choose</option><option>Regular</option><option>Premium</option><option>Diesel</option><option>Other</option></select></div>
+      <div><label for="fuelType">Fuel product</label><select id="fuelType" required><option value="">Select station first</option></select><input id="customFuel" type="text" placeholder="Enter fuel product name" style="display:none;margin-top:8px"></div>
       <div><label for="refillType">Refill type</label><select id="refillType" required><option value="">Choose</option><option>Full tank</option><option>Partial</option></select></div>
     </div>
     <label for="date">Date and time</label><input id="date" type="datetime-local" required>
@@ -78,6 +78,11 @@
 </div>
 <script>
 const KEY='raizeFuelEntriesV1';
+const FUEL_PRODUCTS={
+  Shell:['Shell FuelSave Gasoline','Shell V-Power Gasoline','Shell FuelSave Diesel','Shell V-Power Diesel'],
+  Caltex:['Caltex Silver with Techron','Caltex Platinum with Techron','Caltex Diesel with Techron','Caltex Power Diesel with Techron'],
+  Petron:['Petron Xtra Advance Gasoline','Petron Blaze 100 Gasoline','Petron Turbo Diesel','Petron Diesel Max']
+};
 let entries=load(), deferredPrompt=null;
 const $=id=>document.getElementById(id);
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
@@ -115,10 +120,18 @@ function render(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function localDateValue(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function updateFuelProducts(selected=''){
+  const station=$('station').value, select=$('fuelType'), custom=$('customFuel');
+  select.innerHTML='<option value="">Choose fuel product</option>'+(FUEL_PRODUCTS[station]||[]).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  if(station==='Other'){select.required=false;select.style.display='none';custom.style.display='block';custom.required=true;custom.value=selected;}
+  else{select.required=true;select.style.display='block';custom.style.display='none';custom.required=false;custom.value='';if(selected){if(![...select.options].some(o=>o.value===selected)){const opt=document.createElement('option');opt.value=selected;opt.textContent=selected;select.append(opt)}select.value=selected;}}
+}
+$('station').addEventListener('change',()=>updateFuelProducts());
 function openForm(e=null){
   $('fuelForm').reset();$('editId').value=e?.id||'';$('formTitle').textContent=e?'Edit fuel entry':'New fuel entry';
-  $('station').value=e?.station||'';$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
-  $('fuelType').value=e?.fuelType||'';$('refillType').value=e?.refillType||'';$('date').value=e?.date||localDateValue();
+  $('station').value=e?.station||'';updateFuelProducts(e?.fuelType||'');$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
+  if(e?.station==='Other')$('customFuel').value=e?.fuelType||'';
+  $('refillType').value=e?.refillType||'';$('date').value=e?.date||localDateValue();
   $('overlay').classList.add('show');
 }
 function closeForm(){$('overlay').classList.remove('show')}
@@ -126,8 +139,9 @@ $('startBtn').onclick=()=>openForm();$('closeBtn').onclick=closeForm;$('cancelBt
 $('fuelForm').onsubmit=ev=>{
  ev.preventDefault();
  const id=$('editId').value||crypto.randomUUID();
- const e={id,station:$('station').value,odo:Number($('odo').value),liters:Number($('liters').value),price:Number($('price').value),fuelType:$('fuelType').value,refillType:$('refillType').value,date:new Date($('date').value).toISOString()};
- if(!Number.isFinite(e.odo)||e.liters<=0||e.price<=0){alert('Please check the odometer, liters and price.');return}
+ const station=$('station').value, fuelType=station==='Other'?$('customFuel').value.trim():$('fuelType').value;
+ const e={id,station,odo:Number($('odo').value),liters:Number($('liters').value),price:Number($('price').value),fuelType,refillType:$('refillType').value,date:new Date($('date').value).toISOString()};
+ if(!e.fuelType||!Number.isFinite(e.odo)||e.liters<=0||e.price<=0){alert('Please check the odometer, liters and price.');return}
  const i=entries.findIndex(x=>x.id===id);if(i>=0)entries[i]=e;else entries.push(e);
  save();closeForm();
 };
@@ -135,7 +149,7 @@ window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(e)openForm(e)};
 window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.filter(x=>x.id!==id);save()}};
 $('exportBtn').onclick=()=>{
  if(!entries.length){alert('There are no records to export yet.');return}
- const cols=['date','station','odometer_km','liters','price_per_liter_php','total_php','fuel_type','refill_type'];
+ const cols=['date','station','odometer_km','liters','price_per_liter_php','total_php','fuel_product','refill_type'];
  const rows=[cols.join(','),...sorted().map(e=>[e.date,e.station,e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),e.fuelType,e.refillType].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))];
  const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='raize-fuel-log.csv';a.click();URL.revokeObjectURL(url);
