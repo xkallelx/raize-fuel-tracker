@@ -109,3 +109,9 @@ BETA r7 update (build 1.7.0-beta)
 - New localStorage key: fuelLogbookV1. Existing keys unchanged.
 - Service-worker cache: vehicle-fuel-tracker-beta-r7.
 
+BETA r8 update (build 1.7.1-beta)
+- Gas station, fuel product, service, document and expense category are dropdowns, with "Other (type it)".
+- Profile card is display only; name, vehicle and picture are edited in Account.
+- New About page in the menu with the version number.
+- Service-worker cache: vehicle-fuel-tracker-beta-r8. No data changes.
+

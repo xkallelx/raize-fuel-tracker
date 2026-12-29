@@ -597,6 +597,14 @@ header{display:block;padding:12px 2px 13px!important}
 :root[data-theme="light"] :is(.nav-drawer,.drawer-head,.drawer-item){background:#fff!important;color:#17212a!important}
 :root[data-theme="light"] .drawer-item.active{background:#fde4e4!important}
 :root[data-theme="light"] .bottom-nav .nav-add .bottom-icon{color:#fff!important}
+.other-input{margin-top:8px}.other-input[hidden]{display:none!important}
+.profile-header{cursor:default}
+.about-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:14px}.about-row .beta-badge{align-self:center}
+.about-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+:root[data-theme="light"] #fuelForm .sheet-head{background:transparent!important}
+:root[data-theme="light"] #fuelForm{background:#fff!important}
+:root[data-theme="light"] #fuelForm :is(h2,label),:root[data-theme="light"] #logForm :is(h2,label){color:#17212a!important}
+:root[data-theme="light"] #fuelForm :is(input,select){background:#f7f9fb!important;color:#17212a!important;border-color:#9aa7b4!important}
   </style>
 </head>
 <body>
@@ -604,10 +612,9 @@ header{display:block;padding:12px 2px 13px!important}
   <header>
     <div class="profile-head-wrap">
       <span class="beta-badge">BETA</span>
-      <div class="profile-header" id="headerProfileBtn" role="button" tabindex="0" aria-label="Vehicle and personal profile. Tap to edit">
-        <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Vehicle picture"></div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change vehicle picture" title="Change vehicle picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
+      <div class="profile-header" id="headerProfileBtn">
+        <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Vehicle picture"></div></div>
         <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><select class="profile-car" id="vehicleSelect" aria-label="Vehicle to display"></select><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
-        <span class="profile-open-hint" aria-hidden="true">EDIT PROFILE ›</span>
       </div>
     </div>
   </header>
@@ -672,6 +679,7 @@ header{display:block;padding:12px 2px 13px!important}
     <button type="button" class="drawer-item active" id="navHome"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button>
     <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button>
     <button type="button" class="drawer-item" id="navSettings"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.100 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span>Settings</span></button>
+    <button type="button" class="drawer-item" id="navAbout"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span>About</span></button>
   </nav>
 </aside>
 
@@ -712,6 +720,18 @@ header{display:block;padding:12px 2px 13px!important}
   </div>
 </section>
 
+<section class="app-subpage" id="aboutPage" aria-label="About" aria-hidden="true">
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About</span><button type="button" class="subpage-menu" id="aboutPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
+  <div class="subpage-content account-page-content">
+    <div class="sec-card"><h3>Fuel Tracker</h3>
+      <p class="about-row"><span>Version</span><strong id="aboutVersion"></strong></p>
+      <p class="about-row"><span>Release</span><strong class="beta-badge">BETA</strong></p>
+      <p class="about-note">Tracks fuel, service, documents and expenses for your vehicles. This is a test version: features may change and errors are possible.</p>
+      <p class="about-note">Your records are stored only in this browser. Export a CSV backup regularly.</p>
+    </div>
+  </div>
+</section>
+
 <section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
   <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Account</span><button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content account-page-content">
@@ -738,15 +758,15 @@ header{display:block;padding:12px 2px 13px!important}
   <form class="sheet" id="fuelForm">
     <div class="sheet-head"><h2 id="formTitle">New fuel entry</h2><button type="button" class="secondary" id="closeBtn">Close</button></div>
     <input type="hidden" id="editId">
-    <label for="station">Gas station</label>
-    <input id="station" type="text" list="stationList" maxlength="60" placeholder="Type any station name" autocomplete="off" required><datalist id="stationList"></datalist>
+    <label for="stationSelect">Gas station</label>
+    <select id="stationSelect" aria-label="Gas station" required></select><input id="station" class="other-input" type="text" maxlength="60" placeholder="Type the name" aria-label="Gas station, other" autocomplete="off" hidden>
     <label for="odo">Odometer (km)</label><input id="odo" type="number" min="0" step="1" placeholder="e.g. 13000" required>
     <div class="grid2">
       <div><label for="liters">Liters</label><input id="liters" type="number" min="0.01" step="0.01" placeholder="e.g. 5" required></div>
       <div><label for="price">Price per liter (<span class="cur">₱</span>)</label><input id="price" type="number" min="0.01" step="0.01" placeholder="e.g. 62.50" required></div>
     </div>
     <div class="grid2">
-      <div><label for="fuelType">Fuel product</label><input id="fuelType" type="text" list="fuelList" maxlength="80" placeholder="e.g. Gasoline 95" autocomplete="off" required><datalist id="fuelList"></datalist></div>
+      <div><label for="fuelTypeSelect">Fuel product</label><select id="fuelTypeSelect" aria-label="Fuel product" required></select><input id="fuelType" class="other-input" type="text" maxlength="80" placeholder="Type the name" aria-label="Fuel product, other" autocomplete="off" hidden></div>
       <div><label for="refillType">Refill type</label><select id="refillType" required><option value="">Choose</option><option>Full tank</option><option>Partial</option></select></div>
     </div>
     <label for="date">Date and time</label><input id="date" type="datetime-local" required>
@@ -765,7 +785,7 @@ header{display:block;padding:12px 2px 13px!important}
 <button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.7.0-beta';
+const APP_VERSION='1.7.1-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -886,11 +906,15 @@ function openLogForm(r=null){
   logEditId=r?.id||'';
   const f=(id,label,type,value,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" ${extra}>`;
   const titles={service:['Change oil','Tire rotation','Brake service','Battery','Tune-up'],document:['Registration','Insurance','Driver license','Emission test'],expense:['Parking','Toll','Repair','Car wash','Accessories','Fines']}[logTab];
-  let html=f('logTitle',{service:'Service done',document:'Document',expense:'Category'}[logTab],'text',r?.title,'list="logTitles" maxlength="60" autocomplete="off" required')+`<datalist id="logTitles">${options(titles)}</datalist>`;
+  const label={service:'Service done',document:'Document',expense:'Category'}[logTab];
+  let html=`<label for="logTitleSelect">${label}</label><select id="logTitleSelect" required></select><input id="logTitle" class="other-input" type="text" maxlength="60" placeholder="Type the name" aria-label="${label}, other" autocomplete="off" hidden>`;
   if(logTab==='service')html+=f('logDate','Date done','date',r?.date??today(),'required')+f('logOdo','Odometer (km)','number',r?.odo??(currentOdo()||''),'min="0" step="1"')+f('logAmount','Cost (optional)','number',r?.amount,'min="0" step="0.01"')+f('logNextDate','Next due date (optional)','date',r?.nextDate)+f('logNextKm','Next due at km (optional)','number',r?.nextKm,'min="0" step="1"');
   if(logTab==='document')html+=f('logNextDate','Expiry date','date',r?.nextDate,'required');
   if(logTab==='expense')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logAmount','Amount','number',r?.amount,'min="0.01" step="0.01" required');
   $('logFields').innerHTML=html+f('logNotes','Notes (optional)','text',r?.notes,'maxlength="200"');
+  // Names used before are listed too, so a repeat service clears the old reminder.
+  fillCombo('logTitle',unique([...titles,...logbook.filter(x=>x.type===logTab).map(x=>x.title)]),r?.title||'');
+  bindCombo('logTitle');
   $('logFormTitle').textContent=(r?'Edit ':'New ')+{service:'service',document:'document',expense:'expense'}[logTab];
   $('logOverlay').classList.add('show');
 }
@@ -926,16 +950,30 @@ function render(){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function localDateValue(d=new Date()){d=new Date(d);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
 const unique=a=>[...new Set(a.filter(Boolean))];
-const options=a=>a.map(x=>`<option value="${esc(x)}"></option>`).join('');
-function updateSuggestions(){
-  $('stationList').innerHTML=options(unique([...entries.map(e=>e.station),'Shell','Caltex','Petron','BP','Esso','Chevron','TotalEnergies']));
-  const s=$('station').value.trim();
-  $('fuelList').innerHTML=options(unique([...entries.filter(e=>e.station===s).map(e=>e.fuelType),...(FUEL_PRODUCTS[s]||[]),'Gasoline 91','Gasoline 95','Gasoline 98','Diesel','Premium Diesel']));
+const OTHER='__other__';
+function showOther(id,on){const i=$(id);i.hidden=!on;i.required=on}
+function fillCombo(id,list,value){
+  const known=list.includes(value), sel=$(id+'Select');
+  sel.innerHTML='<option value="">Select…</option>'+list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+`<option value="${OTHER}">Other (type it)</option>`;
+  sel.value=known?value:value?OTHER:'';
+  $(id).value=value;showOther(id,!known&&!!value);
 }
-$('station').addEventListener('input',updateSuggestions);
+function bindCombo(id,after){
+  $(id+'Select').addEventListener('change',()=>{const v=$(id+'Select').value,other=v===OTHER;$(id).value=other?'':v;showOther(id,other);if(other)$(id).focus();after?.()});
+}
+function updateSuggestions(station=$('station').value.trim(),fuel=$('fuelType').value.trim()){
+  fillCombo('station',unique([...entries.map(e=>e.station),'Shell','Caltex','Petron','BP','Esso','Chevron','TotalEnergies']).filter(x=>x!=='Other'),station);
+  fillFuel(station,fuel);
+}
+function fillFuel(station,fuel){
+  fillCombo('fuelType',unique([...entries.filter(e=>e.station===station).map(e=>e.fuelType),...(FUEL_PRODUCTS[station]||[]),'Gasoline 91','Gasoline 95','Gasoline 98','Diesel','Premium Diesel']),fuel);
+}
+bindCombo('station',()=>fillFuel($('station').value,$('fuelType').value));
+bindCombo('fuelType');
+$('station').addEventListener('change',()=>{if($('fuelTypeSelect').value!==OTHER)fillFuel($('station').value.trim(),$('fuelType').value.trim())});
 function openForm(e=null){
   $('fuelForm').reset();$('editId').value=e?.id||'';$('formTitle').textContent=(e?'Edit fuel entry':'New fuel entry')+(vehicles.list.length>1?' · '+vehicleLabel(activeVehicle()):'');
-  $('station').value=e?.station||'';$('fuelType').value=e?.fuelType||'';updateSuggestions();$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
+  updateSuggestions(e?.station||'',e?.fuelType||'');$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
   $('refillType').value=e?.refillType||'';$('date').value=e?localDateValue(new Date(e.date)):localDateValue();
   $('overlay').classList.add('show');
 }
@@ -956,17 +994,17 @@ window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.f
 function openDrawer(){$('navDrawer').classList.add('open');$('drawerBackdrop').classList.add('show');$('navDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop').classList.remove('show');$('navDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=document.querySelector('.app-subpage.open')?'hidden':''}
 function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(page=>{page.classList.remove('open');page.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
-function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage')}
+function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage');$('navAbout').classList.toggle('active',id==='aboutPage')}
 let addingVehicle=false;
 function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Update your display name and the selected vehicle.';$('addVehicleBtn').textContent=addingVehicle?'Cancel new vehicle':'＋ Add another vehicle';$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
 
 $('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps/search/?api=1&query=gas+station','_blank','noopener');
 
 $('bottomHomeBtn').onclick=returnHome;$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
-$('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
+$('navHome').onclick=()=>{$('navAbout').classList.remove('active');closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
 $('navAccount').onclick=()=>openAccount();
 $('navSettings').onclick=()=>{showSubpage('settingsPage')};
-function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')}
+function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active');$('navAbout').classList.remove('active')}
 $('settingsBackBtn').onclick=returnHome;
 $('settingsSaveBtn').onclick=()=>{const selectedTheme=$('themeSelect').value;localStorage.setItem(THEME_KEY,selectedTheme);applyTheme(selectedTheme);backupSettings.schedule=$('backupSchedule').value;saveBackupSettings();renderBackupStatus();returnHome()};
 $('manualBackupBtn').addEventListener('click',()=>{if(entries.length||logbook.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
@@ -990,8 +1028,6 @@ $('profileForm').onsubmit=async ev=>{
   saveVehicles();saveProfile();render();closeProfile()}catch(err){alert('Could not save the profile. The picture may be too large; please choose a smaller image.');}
 };
 function resizeProfilePhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=512,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
-$('headerProfileBtn').onclick=()=>openAccount();$('headerProfileBtn').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openAccount()}};$('quickPhotoBtn').onclick=ev=>{ev.stopPropagation();$('quickPhotoInput').click()};
-$('quickPhotoInput').addEventListener('change',async()=>{const file=$('quickPhotoInput').files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');$('quickPhotoInput').value='';return}try{const v=activeVehicle();setVehiclePhoto(v,await resizeProfilePhoto(file));renderProfile();}catch(err){alert('Could not update the profile picture. Please try another image.')}finally{$('quickPhotoInput').value=''}});
 const safeText=v=>{const s=String(v??'');return /^[=+\-@]/.test(s)?"'"+s:s};
 const plainText=v=>String(v??'').replace(/^'(?=[=+\-@])/,'').trim();
 function createCsvBlob(){
@@ -1121,7 +1157,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.7.0-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.7.1-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1157,6 +1193,9 @@ document.querySelectorAll('.log-tabs button').forEach(b=>b.onclick=()=>{logTab=b
 $('logBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const r=logbook.find(x=>x.id===b.dataset.id);
  if(b.dataset.act==='add')openLogForm();else if(b.dataset.act==='edit'&&r)openLogForm(r);else if(r&&confirm('Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){renderLog();renderDue()}});
 $('logForm').onsubmit=saveLogForm;$('logCloseBtn').onclick=$('logCancelBtn').onclick=closeLogForm;
+$('aboutVersion').textContent=APP_VERSION.replace('-beta','');
+$('navAbout').onclick=()=>showSubpage('aboutPage');
+$('aboutPageMenuBtn').onclick=openDrawer;
 document.querySelectorAll('.subpage-back').forEach(b=>b.onclick=returnHome);
 $('statsPageMenuBtn').onclick=$('logPageMenuBtn').onclick=openDrawer;
 window.addEventListener('resize',()=>renderEconomy(sorted()));
@@ -1165,8 +1204,6 @@ $('currencySelect').value=currency;
 $('currencySelect').addEventListener('change',()=>{currency=$('currencySelect').value;localStorage.setItem(CURRENCY_KEY,currency);renderCurrency();render()});
 $('vehicleSelect').addEventListener('change',()=>{vehicles.active=$('vehicleSelect').value;saveVehicles();renderProfile();render()});
 $('addVehicleBtn').onclick=()=>openAccount(!addingVehicle);
-// The picker sits inside the tappable profile card; keep its taps and keys from opening Account.
-for(const type of ['click','keydown'])$('vehicleSelect').addEventListener(type,ev=>ev.stopPropagation());
 $('removeVehicleBtn').onclick=()=>{const v=activeVehicle();if([...entries,...logbook].some(e=>vehicleOf(e)===v.id)){alert('This vehicle has fuel or logbook records. Delete those records first.');return}if(!confirm('Remove '+vehicleLabel(v)+'?'))return;vehicles.list=vehicles.list.filter(x=>x.id!==v.id);vehicles.active=vehicles.list[0].id;saveVehicles();renderProfile();render();returnHome()};
 $('importBtn').onclick=()=>$('importInput').click();
 $('importInput').addEventListener('change',async()=>{const f=$('importInput').files[0];if(!f)return;try{importCsv(await f.text())}catch(err){alert('Could not read that file.')}finally{$('importInput').value=''}});
