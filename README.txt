@@ -38,3 +38,10 @@ Android PWA icon refresh:
 1. Deploy all files from this ZIP to the repository root.
 2. Open the deployed site in Chrome and refresh after the deployment completes.
 3. If the already-installed home-screen shortcut still shows the old icon, remove that shortcut and install the PWA again from Chrome. Android may retain an installed PWA icon independently of the website cache.
+
+Visual / modal correction revision v1.5.4-r3
+- Re-cropped the supplied Toyota Raize gauge artwork to the full square metallic icon, removing the white outer canvas. Both legacy and versioned PNG icon names are updated.
+- Manifest icons declare any + maskable; service worker cache revision is r3.
+- Removed overlapping decorative pseudo-gauges from odometer and expense cards; refined the hero gauge and card styling to better match the supplied instrument-cluster reference.
+- Fuel-entry overlay now renders above the fixed navigation. The sheet has a bounded scroll area and safe-area bottom padding so Save entry can be reached on small Android screens.
+- Existing localStorage keys and data structures remain unchanged.
