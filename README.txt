@@ -67,3 +67,25 @@ BETA profile identity update
 Deployment
 - Extract the ZIP and replace all files in the deployed app root, including sw.js and the image assets.
 - Open the app online once so the BETA service worker can install. If an installed copy still shows the old layout, fully close and reopen it while online.
+
+BETA r3 update (build 1.5.7-beta)
+- Removed the FUEL TRACKER / TOYOTA RAIZE title above the profile card; BETA badge kept.
+- New main background: main-background.webp (replaces dashboard-background.webp).
+- Replaced the Average Economy and Total Fuel Expenses cards with quick actions, a monthly fuel economy chart, and Average Economy / Total Fuel / Total Spent / Total Entries cards. The range selector controls the chart and cards.
+- Average economy is now total distance / total liters over full-tank intervals (previously a mean of per-refill values).
+- Added a Statistics page. The Distance graph range selector moved to its heading.
+- Service-worker cache: vehicle-fuel-tracker-beta-r3.
+- localStorage keys and record structure are unchanged (the "raize" key names are kept so existing data is not lost).
+- You may delete the old dashboard-background.webp from the repository.
+
+BETA r4 update (build 1.6.0-beta)
+- Generic fuel-gauge app icon (icon-192-v160.png, icon-512-v160.png).
+- Multiple vehicles: switcher on Home, add/edit/remove in Account. Existing records belong to the first vehicle. A vehicle with records cannot be removed.
+- Currency setting (symbol only, no conversion). Any station name and fuel product can be typed.
+- CSV export now includes all vehicles and currency. New Settings > Import / Restore from CSV merges records and skips duplicates; older exports are accepted.
+- CSV does not include the display name, profile photo, theme or vehicles with no records.
+- Light mode fixed. Default theme for users with no saved choice is now Dark.
+- Editing an entry now shows its date in local time.
+- New localStorage keys: fuelVehiclesV1, fuelCurrencyV1. Existing keys are unchanged.
+- You may delete icon-192.png, icon-512.png, icon-192-v154.png and icon-512-v154.png from the repository.
+
