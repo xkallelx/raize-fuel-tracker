@@ -127,3 +127,9 @@ BETA r10 update (build 1.9.0-beta)
 - CSV backup and import include trips.
 - Service-worker cache: vehicle-fuel-tracker-beta-r10.
 
+BETA r11 update (build 1.10.0-beta)
+- Trips: GPS recording (route, distance, duration, current/average/max speed). Works only while the app is on screen.
+- Route map on OpenStreetMap (leaflet.js, leaflet.css, BSD-2 licence in leaflet-LICENSE.txt). To use Google Maps, set GOOGLE_MAPS_KEY in index.html (restrict the key to your site's address).
+- Routes are stored on the device only; the CSV keeps trip totals but not the route line.
+- Service worker no longer intercepts third-party requests. Cache: vehicle-fuel-tracker-beta-r11.
+
