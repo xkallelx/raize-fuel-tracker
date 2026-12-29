@@ -552,6 +552,51 @@ header{display:block;padding:12px 2px 13px!important}
 /* 3. Settings buttons sit at the end of the list, not floating; all subpages scroll clear of the bottom bar */
 .settings-footer{position:static!important;box-shadow:none!important;margin-top:8px}
 .app-subpage .subpage-content{min-height:0;padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+/* Line icons: gauge readouts, bottom bar, vehicle placeholder */
+.metric-icon svg,.bottom-icon svg,.car-placeholder{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.metric-icon{display:grid!important;place-items:center;flex:0 0 24px!important;width:24px;height:24px;border-radius:7px;border:1px solid #5b6773;background:#101820cc;color:#ff6b6b!important;text-shadow:none!important}
+.metric-icon svg{width:16px;height:16px}
+.car-placeholder{width:34px;height:34px;color:#aebdca}
+.bottom-nav .bottom-icon{display:grid;place-items:center;width:46px;height:30px;border-radius:9px;border:1px solid #5b6773;background:linear-gradient(145deg,#1b242d,#0b1016);color:#ff5a5a!important;box-shadow:inset 0 1px 0 #ffffff1f}
+.bottom-icon svg{width:20px;height:20px}
+.bottom-nav button{text-transform:uppercase;font-weight:800!important;font-size:10px!important;letter-spacing:.08em}
+:root[data-theme="light"] .bottom-nav .bottom-icon{background:#fff;border-color:#9aa7b4;color:#c62f2f!important}
+@media(max-width:380px){.metric-icon{flex-basis:17px!important;width:17px;height:17px;border-radius:5px}.metric-icon svg{width:12px;height:12px}.instrument-metric{gap:4px}}
+/* Five-button bar, section cards, subpage headers, logbook */
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding-left:4px!important;padding-right:4px!important}
+.bottom-nav button{min-width:0;padding:3px 0!important;letter-spacing:.02em;white-space:nowrap}
+.bottom-nav .nav-add .bottom-icon{background:linear-gradient(180deg,#38ed88,#087c43)!important;border-color:#8bffba;color:#fff!important}
+.instrument-right{gap:28px}
+.subpage-topbar{justify-content:flex-start!important;border-bottom:2px solid #e34242!important}
+.subpage-back{width:36px;height:36px;font-size:24px;line-height:1;border:1px solid #5b6773;border-radius:9px;background:#101923;color:#fff;padding:0}
+.subpage-title{flex:1;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.subpage-title svg,.drawer-icon svg{width:21px;height:21px;fill:none;stroke:#ff5a5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sec-card{margin:0 0 12px;padding:6px 14px 14px;border:1px solid #5b6773;border-radius:14px;background:linear-gradient(145deg,#1b242d,#0b1016);box-shadow:inset 0 1px 0 #ffffff1f,0 5px 14px #0006;color:var(--text)}
+.sec-card h3{margin:8px 0 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff6b6b}
+.settings-page-content,.account-page-content{padding:12px 12px 90px!important}
+.sec-card .settings-list-row{padding-left:0;padding-right:0}.sec-card .settings-actions,.sec-card .settings-description{padding-left:0;padding-right:0}
+.settings-footer{background:none!important;border:0!important;padding:0 0 8px!important}
+#logBody,.log-tabs{padding:0 12px}#logBody{color:var(--text)}
+.log-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:12px}
+.log-tabs button{padding:10px 2px;border-radius:9px;border:1px solid #5b6773;background:#101923;color:#cdd6de;font-size:12px;font-weight:800;text-transform:uppercase}
+.log-tabs button.active{background:#69252d;border-color:#ff5a5a;color:#fff}
+.log-vehicle{margin:12px 2px 8px;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted)}
+.log-add{margin-bottom:12px}
+.log-totals{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:14px;font-size:13px}
+.log-item{display:flex;justify-content:space-between;gap:10px;padding-top:14px}.log-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+.log-item small{display:block;margin-top:5px;color:var(--muted);line-height:1.5}
+.log-item em{margin-left:8px;font-style:normal;font-size:10px;font-weight:900;text-transform:uppercase;border-radius:5px;padding:2px 6px;background:#14532d;color:#bbf7d0}
+.log-item em.due-soon{background:#78500f;color:#fde9b0}.log-item em.due-overdue{background:#7f1d1d;color:#fecaca}
+.log-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.log-side button{font-size:11px;padding:6px 10px}
+#logOverlay{z-index:40}#logOverlay .sheet{max-height:92vh;overflow-y:auto}
+.due-alert{display:block;width:100%;margin:0 0 10px;padding:10px 12px;text-align:left;font-size:12px;font-weight:800;border-radius:10px;border:1px solid #d29a2e;background:#3b2c0f;color:#ffe3a3}
+.due-alert[hidden]{display:none}.due-alert.overdue{border-color:#e34242;background:#4a1519;color:#ffd0d0}
+:root[data-theme="light"] :is(.sec-card,.log-tabs button:not(.active)){background:#fff!important;color:#17212a!important;border-color:#c5ced8!important;box-shadow:0 2px 8px #1724331a}
+:root[data-theme="light"] .sec-card h3{color:#b42323}
+:root[data-theme="light"] .account-page-content label{color:#34424f!important}
+:root[data-theme="light"] :is(.nav-drawer,.drawer-head,.drawer-item){background:#fff!important;color:#17212a!important}
+:root[data-theme="light"] .drawer-item.active{background:#fde4e4!important}
+:root[data-theme="light"] .bottom-nav .nav-add .bottom-icon{color:#fff!important}
   </style>
 </head>
 <body>
@@ -560,18 +605,20 @@ header{display:block;padding:12px 2px 13px!important}
     <div class="profile-head-wrap">
       <span class="beta-badge">BETA</span>
       <div class="profile-header" id="headerProfileBtn" role="button" tabindex="0" aria-label="Vehicle and personal profile. Tap to edit">
-        <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">👤</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
+        <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Vehicle picture"></div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change vehicle picture" title="Change vehicle picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
         <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><select class="profile-car" id="vehicleSelect" aria-label="Vehicle to display"></select><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
         <span class="profile-open-hint" aria-hidden="true">EDIT PROFILE ›</span>
       </div>
     </div>
   </header>
 
+  <button type="button" class="due-alert" id="dueAlert" hidden></button>
+
   <section class="hero instrument-panel" aria-label="Latest fuel economy dashboard">
     <div class="instrument-side instrument-left">
-      <div class="instrument-metric"><span class="metric-icon">▣</span><div><div class="metric-label">Fuel Cost</div><strong id="latestFuelCost">₱0.00</strong></div></div>
-      <div class="instrument-metric"><span class="metric-icon">◢</span><div><div class="metric-label">Total Distance</div><strong id="totalDistance">0.00 km</strong></div></div>
-      <div class="instrument-metric"><span class="metric-icon">◉</span><div><div class="metric-label">Odometer</div><strong id="latestOdo">— km</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15v4M3 6v12a2 2 0 0 0 2 2h15v-4M16 12h5v4h-5a2 2 0 0 1 0-4z"/></svg></span><div><div class="metric-label">Fuel Cost</div><strong id="latestFuelCost">₱0.00</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 4 21M15 3l5 18M12 4v3M12 11v3M12 18v3"/></svg></span><div><div class="metric-label">Total Distance</div><strong id="totalDistance">0.00 km</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v12M12 6v12M17 6v12M4 10.5v3M9 10.5v3M14 10.5v3M19 10.5v3"/></svg></span><div><div class="metric-label">Odometer</div><strong id="latestOdo">— km</strong></div></div>
     </div>
     <div class="economy-gauge">
       <div class="gauge-title">LATEST FUEL ECONOMY</div>
@@ -580,14 +627,13 @@ header{display:block;padding:12px 2px 13px!important}
       <div class="hero-note" id="economyNote">Awaiting a subsequent full-tank refill</div>
     </div>
     <div class="instrument-side instrument-right">
-      <div class="instrument-metric"><span class="metric-icon">▣</span><div><div class="metric-label">Fuel Quantity</div><strong id="latestFuelQuantity">0.00 L</strong></div></div>
-      <div class="instrument-metric"><span class="metric-icon">◉</span><div><div class="metric-label">Fuel Price / L</div><strong id="latestFuelPrice">₱0.00</strong></div></div>
-      <button type="button" class="add-fill" id="startBtn">＋ ADD FUEL</button>
+      <div class="instrument-metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12zM8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></svg></span><div><div class="metric-label">Fuel Quantity</div><strong id="latestFuelQuantity">0.00 L</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><div><div class="metric-label">Fuel Price / L</div><strong id="latestFuelPrice">₱0.00</strong></div></div>
     </div>
   </section>
 
   <nav class="quick-actions" aria-label="Quick actions">
-    <button type="button" id="qaAdd" class="qa-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span>Add Fuel</span></button>
+    <button type="button" id="qaExpense" class="qa-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg><span>Add Expense</span></button>
     <button type="button" id="qaHistory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v3H9zM9 11h6M9 15h6"/></svg><span>Fuel History</span></button>
     <button type="button" id="qaStats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4"/></svg><span>Statistics</span></button>
     <button type="button" id="qaExport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V3h9l4 4v3M15 3v4h4M6 19v2h13v-2"/><rect x="3" y="11" width="18" height="7" rx="1"/><text x="12" y="16.6" text-anchor="middle">CSV</text></svg><span>Export CSV</span></button>
@@ -608,7 +654,7 @@ header{display:block;padding:12px 2px 13px!important}
 
   <details class="history-details" id="historyDetails">
     <summary><span>Fuel history</span><span class="history-summary-right"><span class="muted" id="recordCount">0 records</span><span class="history-chevron" aria-hidden="true">▼</span></span></summary>
-    <section class="panel" id="history"><div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div></section>
+    <section class="panel" id="history"><div class="empty">No fuel entries yet.<br>Tap “Add Fuel” to record your first refill.</div></section>
   </details>
   <section class="backup-alert" id="backupAlert" role="status" aria-live="polite">A scheduled CSV backup is ready. <button type="button" class="secondary" id="downloadScheduledBackup" style="margin-top:8px;width:100%">Download Backup</button></section>
   <section class="update-panel" id="updatePanel" role="status" aria-live="polite">
@@ -623,54 +669,63 @@ header{display:block;padding:12px 2px 13px!important}
 <aside class="nav-drawer" id="navDrawer" aria-label="Main navigation" aria-hidden="true">
   <div class="drawer-head"><strong>Fuel Tracker</strong><button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button></div>
   <nav class="drawer-nav">
-    <button type="button" class="drawer-item active" id="navHome"><span class="drawer-icon">⌂</span><span>Home</span></button>
-    <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon">♙</span><span>Account</span></button>
-    <button type="button" class="drawer-item" id="navSettings"><span class="drawer-icon">⚙</span><span>Settings</span></button>
+    <button type="button" class="drawer-item active" id="navHome"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button>
+    <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button>
+    <button type="button" class="drawer-item" id="navSettings"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.100 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span>Settings</span></button>
   </nav>
 </aside>
 
 <section class="app-subpage" id="settingsPage" aria-label="Settings" aria-hidden="true">
-  <div class="subpage-topbar">
-    <button type="button" class="subpage-menu" id="settingsPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-    <span>Settings</span>
-  </div>
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.100 4.9 17 7M7 17l-2.1 2.1"/></svg>Settings</span><button type="button" class="subpage-menu" id="settingsPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content settings-page-content">
-    <div class="settings-list-row"><div class="settings-copy"><strong>Distance</strong><small>Kilometers</small></div><span class="settings-value">Kilometers</span></div>
-    <div class="settings-list-row"><div class="settings-copy"><strong>Volume</strong><small>Liters</small></div><span class="settings-value">Liter</span></div>
-    <div class="settings-list-row"><div class="settings-copy"><strong>Consumption</strong><small>Fuel economy display</small></div><span class="settings-value">km/L</span></div>
+    <div class="sec-card"><h3>Display</h3>
     <div class="settings-list-row settings-control-row"><div class="settings-copy"><strong>Currency</strong><small>Changes the symbol only, no conversion</small></div><select id="currencySelect" aria-label="Currency"></select></div>
     <div class="settings-list-row settings-control-row"><div class="settings-copy"><strong>Theme</strong><small>Choose how Fuel Tracker looks</small></div><select id="themeSelect" aria-label="Theme"><option value="system">Follow phone theme</option><option value="dark">Dark</option><option value="light">Light</option></select></div>
+    <div class="settings-list-row"><div class="settings-copy"><strong>Units</strong><small>Fixed for now</small></div><span class="settings-value">km · L · km/L</span></div>
+    </div>
+    <div class="sec-card"><h3>Backup and restore</h3>
     <div class="settings-list-row settings-control-row"><div class="settings-copy"><strong>Automatic CSV backup</strong><small>Choose how often to prepare a backup</small></div><select id="backupSchedule" aria-label="Automatic CSV backup schedule"><option value="manual">Manual</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
     <div class="settings-description" id="backupStatus">No scheduled backup configured.</div>
     <div class="settings-actions">
       <button type="button" class="settings-action-btn" id="manualBackupBtn">Download CSV Backup Now</button>
-      <button type="button" class="settings-action-btn" id="exportBtn">Export Fuel History CSV</button>
+      <button type="button" class="settings-action-btn" id="exportBtn">Export All Records CSV</button>
       <button type="button" class="settings-action-btn" id="importBtn">Import / Restore from CSV</button><input id="importInput" type="file" accept=".csv,text/csv" hidden>
       <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
     <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
-    <div class="settings-version">Fuel Tracker · BETA TEST BUILD</div>
+    </div>
     <div class="settings-footer"><button type="button" class="secondary" id="settingsBackBtn">Back to Home</button><button type="button" class="primary" id="settingsSaveBtn">Save Settings</button></div>
+    <div class="settings-version">Fuel Tracker · BETA TEST BUILD</div>
   </div>
 </section>
+
 <section class="app-subpage" id="statsPage" aria-label="Statistics" aria-hidden="true">
-  <div class="subpage-topbar"><button type="button" class="secondary" id="statsBackBtn">‹ Back</button><span>Statistics</span></div>
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V9M18 21V4"/></svg>Statistics</span><button type="button" class="subpage-menu" id="statsPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content" id="statsBody"></div>
 </section>
 
-<section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
-  <div class="subpage-topbar">
-    <button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
-    <span>Account</span>
+<section class="app-subpage" id="logPage" aria-label="Logbook" aria-hidden="true">
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg>Logbook</span><button type="button" class="subpage-menu" id="logPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
+  <div class="subpage-content">
+    <div class="log-tabs" role="tablist"><button type="button" role="tab" data-tab="service">Service</button><button type="button" role="tab" data-tab="document">Documents</button><button type="button" role="tab" data-tab="expense">Expenses</button></div>
+    <div id="logBody"></div>
   </div>
+</section>
+
+<section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Account</span><button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content account-page-content">
     <form id="profileForm">
       <div class="account-intro" id="accountIntro">Update your display name and the selected vehicle.</div>
+      <div class="sec-card"><h3>Driver</h3>
       <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
+      </div>
+      <div class="sec-card"><h3>Selected vehicle</h3>
       <label for="vehicleDetails">Vehicle brand and model</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Corolla, Honda City, Yamaha NMAX">
       <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
-      <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
+      <label for="profilePhoto">Vehicle picture (for this vehicle only)</label><input id="profilePhoto" type="file" accept="image/*">
       <div class="settings-description">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
+      </div>
       <div class="form-actions"><button type="submit" class="primary">Save Account</button></div>
       <button type="button" class="secondary" id="addVehicleBtn" style="width:100%;margin-top:10px">＋ Add another vehicle</button>
       <button type="button" class="secondary" id="removeVehicleBtn" style="width:100%;margin-top:10px">Remove this vehicle</button>
@@ -698,13 +753,19 @@ header{display:block;padding:12px 2px 13px!important}
     <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save entry</button></div>
   </form>
 </div>
+<div class="overlay" id="logOverlay">
+  <form class="sheet" id="logForm">
+    <div class="sheet-head"><h2 id="logFormTitle">New record</h2><button type="button" class="secondary" id="logCloseBtn">Close</button></div>
+    <div id="logFields"></div>
+    <div class="form-actions"><button type="button" class="secondary" id="logCancelBtn">Cancel</button><button type="submit" class="primary">Save</button></div>
+  </form>
+</div>
+
 <nav class="bottom-nav" aria-label="Primary navigation">
-<button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon">⌂</span><span>Home</span></button>
-<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">⌖</span><span>Map</span></button>
-<button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
+<button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.6.1-beta';
+const APP_VERSION='1.7.0-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -718,7 +779,10 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
 function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));renderProfile()}
-function renderProfile(){const name=profile.name||'Your name',v=activeVehicle();const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profilePlateDisplay').textContent=(v.plate||'PLATE NO. NOT SET').toUpperCase();avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:(profile.name?esc(profile.name.trim()[0].toUpperCase()):'👤');renderVehicles()}
+// Each vehicle has its own photo. The photo saved before this update stays with the first vehicle.
+const photoOf=v=>v.photo??(v.id==='default'?profile.photo:'')??'';
+function setVehiclePhoto(v,data){const had=v.photo;v.photo=data;try{saveVehicles()}catch(err){if(had===undefined)delete v.photo;else v.photo=had;throw err}}
+function renderProfile(){const name=profile.name||'Your name',v=activeVehicle();const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profilePlateDisplay').textContent=(v.plate||'PLATE NO. NOT SET').toUpperCase();const photo=photoOf(v);avatar.innerHTML=photo?`<img src="${esc(photo)}" alt="Vehicle picture">`:`<svg viewBox="0 0 24 24" aria-hidden="true" class="car-placeholder"><path d="M3 17v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2.5M3 17h2.5m3 0h7M3 12h18"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>`;renderVehicles()}
 function money(n){return new Intl.NumberFormat('en-PH',{style:'currency',currency,currencyDisplay:'narrowSymbol'}).format(Number(n))}
 function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
 const VEHICLES_KEY='fuelVehiclesV1', CURRENCY_KEY='fuelCurrencyV1';
@@ -784,6 +848,60 @@ function openStats(){
   $('statsBody').innerHTML=rows.length?`<table class="stats-table"><thead><tr><th>Month</th><th>km/L</th><th>Liters</th><th>Spent</th><th>Fills</th></tr></thead><tbody>${rows.map(([k,l])=>{const v=economyOf(l);return `<tr><td>${monthName(k,{month:'short',year:'numeric'})}</td><td>${v?v.toFixed(2):'—'}</td><td>${two(sumLiters(l))}</td><td>${money(sumCost(l))}</td><td>${l.length}</td></tr>`}).join('')}</tbody></table>`+(()=>{const v=all.map(economyFor).filter(Boolean);const lit=sumLiters(all);return `<dl class="stats-facts"><dt>Best full-tank economy</dt><dd>${v.length?Math.max(...v).toFixed(2)+' km/L':'—'}</dd><dt>Lowest full-tank economy</dt><dd>${v.length?Math.min(...v).toFixed(2)+' km/L':'—'}</dd><dt>Average price per liter</dt><dd>${money(sumCost(all)/lit)}</dd></dl>`})():'<p class="stats-empty">No fuel entries yet.</p>';
   showSubpage('statsPage');
 }
+// Logbook: service, documents and other expenses, per vehicle.
+const LOG_KEY='fuelLogbookV1', LOG_TYPES=['service','document','expense'];
+let logbook=loadLog(), logTab='service', logEditId='';
+function loadLog(){try{const l=JSON.parse(localStorage.getItem(LOG_KEY));return Array.isArray(l)?l:[]}catch{return []}}
+function commitLog(next){try{localStorage.setItem(LOG_KEY,JSON.stringify(next))}catch(err){alert('Could not save: browser storage is full.');return false}logbook=next;return true}
+const today=()=>localDateValue().slice(0,10);
+const fmtDay=d=>d?new Date(d+'T00:00').toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
+const logOf=type=>logbook.filter(r=>r.type===type&&vehicleOf(r)===activeVehicle().id);
+const currentOdo=()=>Math.max(0,...sorted().map(e=>Number(e.odo)),...logOf('service').map(r=>Number(r.odo)||0));
+// Due soon: within 30 days or 500 km.
+function dueOf(r){
+  const days=r.nextDate?Math.round((new Date(r.nextDate+'T00:00')-new Date(today()+'T00:00'))/86400000):null;
+  const km=r.nextKm?Number(r.nextKm)-currentOdo():null;
+  if((days!==null&&days<0)||(km!==null&&km<=0))return 'overdue';
+  if((days!==null&&days<=30)||(km!==null&&km<=500))return 'soon';
+  return days===null&&km===null?'':'ok';
+}
+// Only the newest record with a given name can be due, so a later oil change clears the earlier reminder.
+function latestByTitle(type){const m=new Map();logOf(type).sort((a,b)=>String(a.date||a.nextDate).localeCompare(String(b.date||b.nextDate))||(a.odo||0)-(b.odo||0)).forEach(r=>m.set(r.title.trim().toLowerCase(),r));return new Set([...m.values()].map(r=>r.id))}
+function dueItems(){return ['service','document'].flatMap(t=>{const ids=latestByTitle(t);return logOf(t).filter(r=>ids.has(r.id)&&['overdue','soon'].includes(dueOf(r)))})}
+function renderDue(){const list=dueItems(),el=$('dueAlert');el.hidden=!list.length;if(!list.length)return;const over=list.some(r=>dueOf(r)==='overdue');el.className='due-alert'+(over?' overdue':'');el.textContent='⚠ '+list.map(r=>`${r.title}: ${dueOf(r)==='overdue'?'overdue':'due soon'}`).join(' · ')+' ›';el.dataset.tab=list[0].type}
+function renderLog(){
+  document.querySelectorAll('.log-tabs button').forEach(b=>{const on=b.dataset.tab===logTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
+  const list=logOf(logTab).sort((a,b)=>String(b.date||b.nextDate).localeCompare(String(a.date||a.nextDate))), latest=latestByTitle(logTab);
+  const total=(t,y)=>logOf(t).filter(r=>!y||String(r.date).startsWith(y)).reduce((s,r)=>s+(Number(r.amount)||0),0);
+  const y=today().slice(0,4), add={service:'Add service',document:'Add document',expense:'Add expense'}[logTab];
+  let top=`<p class="log-vehicle">${esc(vehicleLabel(activeVehicle()))}</p>`;
+  if(logTab==='expense')top+=`<div class="sec-card log-totals"><span>Other expenses ${y}</span><strong>${money(total('expense',y))}</strong><span>Service costs ${y}</span><strong>${money(total('service',y))}</strong><span>Fuel ${y}</span><strong>${money(sumCost(sorted().filter(e=>new Date(e.date).getFullYear()===Number(y))))}</strong></div>`;
+  $('logBody').innerHTML=top+`<button type="button" class="primary log-add" data-act="add">＋ ${add}</button>`+(list.length?list.map(r=>{
+    const due=logTab!=='expense'&&latest.has(r.id)?dueOf(r):'';
+    const lines=[r.date&&fmtDay(r.date),r.odo!==''&&r.odo!=null&&Number(r.odo).toLocaleString('en-PH')+' km',logTab==='document'?'Expires '+fmtDay(r.nextDate):(r.nextDate||r.nextKm)&&'Next: '+[fmtDay(r.nextDate),r.nextKm&&Number(r.nextKm).toLocaleString('en-PH')+' km'].filter(Boolean).join(' or '),r.notes].filter(Boolean);
+    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small></div><div class="log-side">${r.amount?`<b>${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):'<p class="stats-empty">Nothing recorded yet for this vehicle.</p>');
+}
+function openLogbook(tab){logTab=tab||logTab;renderLog();showSubpage('logPage')}
+function openLogForm(r=null){
+  logEditId=r?.id||'';
+  const f=(id,label,type,value,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" ${extra}>`;
+  const titles={service:['Change oil','Tire rotation','Brake service','Battery','Tune-up'],document:['Registration','Insurance','Driver license','Emission test'],expense:['Parking','Toll','Repair','Car wash','Accessories','Fines']}[logTab];
+  let html=f('logTitle',{service:'Service done',document:'Document',expense:'Category'}[logTab],'text',r?.title,'list="logTitles" maxlength="60" autocomplete="off" required')+`<datalist id="logTitles">${options(titles)}</datalist>`;
+  if(logTab==='service')html+=f('logDate','Date done','date',r?.date??today(),'required')+f('logOdo','Odometer (km)','number',r?.odo??(currentOdo()||''),'min="0" step="1"')+f('logAmount','Cost (optional)','number',r?.amount,'min="0" step="0.01"')+f('logNextDate','Next due date (optional)','date',r?.nextDate)+f('logNextKm','Next due at km (optional)','number',r?.nextKm,'min="0" step="1"');
+  if(logTab==='document')html+=f('logNextDate','Expiry date','date',r?.nextDate,'required');
+  if(logTab==='expense')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logAmount','Amount','number',r?.amount,'min="0.01" step="0.01" required');
+  $('logFields').innerHTML=html+f('logNotes','Notes (optional)','text',r?.notes,'maxlength="200"');
+  $('logFormTitle').textContent=(r?'Edit ':'New ')+{service:'service',document:'document',expense:'expense'}[logTab];
+  $('logOverlay').classList.add('show');
+}
+function closeLogForm(){$('logOverlay').classList.remove('show')}
+function saveLogForm(ev){
+  ev.preventDefault();
+  const v=id=>$(id)?.value.trim()??'', num=id=>v(id)===''?'':Number(v(id)), old=logbook.find(r=>r.id===logEditId);
+  if(!v('logTitle')){alert('Enter a name.');return}
+  const r={id:logEditId||crypto.randomUUID(),type:logTab,vehicleId:old?.vehicleId||activeVehicle().id,title:v('logTitle'),date:v('logDate'),odo:num('logOdo'),amount:num('logAmount'),nextDate:v('logNextDate'),nextKm:num('logNextKm'),notes:v('logNotes')};
+  if(commitLog(old?logbook.map(x=>x.id===r.id?r:x):[...logbook,r])){closeLogForm();renderLog();renderDue()}
+}
 function render(){
   const all=sorted(), last=all[all.length-1];
   $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
@@ -796,9 +914,10 @@ function render(){
   $('latestFuelQuantity').textContent=last?Number(last.liters).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+' L':'0.00 L';
   $('latestFuelPrice').textContent=money(last?last.price:0);
   renderEconomy(all);
+  renderDue();
   $('recordCount').textContent=`${all.length} record${all.length===1?'':'s'}`;
   const hist=$('history');
-  if(!all.length){hist.innerHTML='<div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div>';return}
+  if(!all.length){hist.innerHTML='<div class="empty">No fuel entries yet.<br>Tap “Add Fuel” to record your first refill.</div>';return}
   hist.innerHTML=all.slice().reverse().map(e=>{
     const total=e.liters*e.price, km=economyFor(e);
     return `<div class="entry"><div><div class="entry-title">${esc(e.station)} · ${esc(e.fuelType)}</div><div class="entry-meta">${fmtDate(e.date)}<br>${Number(e.odo).toLocaleString('en-PH')} km · ${Number(e.liters).toFixed(2)} L · ${esc(e.refillType)}${km?`<br>Fuel economy: ${km.toFixed(2)} km/L`:''}</div><div class="entry-actions"><button class="secondary" onclick="editEntry('${e.id}')">Edit</button><button class="danger" onclick="deleteEntry('${e.id}')">Delete</button></div></div><div class="entry-price">${money(total)}<div class="entry-meta">${money(e.price)}/L</div></div></div>`
@@ -821,7 +940,7 @@ function openForm(e=null){
   $('overlay').classList.add('show');
 }
 function closeForm(){$('overlay').classList.remove('show')}
-$('startBtn').onclick=()=>openForm();$('closeBtn').onclick=closeForm;$('cancelBtn').onclick=closeForm;
+$('closeBtn').onclick=closeForm;$('cancelBtn').onclick=closeForm;
 $('fuelForm').onsubmit=ev=>{
  ev.preventDefault();
  const id=$('editId').value||crypto.randomUUID();
@@ -841,7 +960,7 @@ function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage')
 let addingVehicle=false;
 function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Update your display name and the selected vehicle.';$('addVehicleBtn').textContent=addingVehicle?'Cancel new vehicle':'＋ Add another vehicle';$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
 
-$('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps','_blank','noopener');
+$('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps/search/?api=1&query=gas+station','_blank','noopener');
 
 $('bottomHomeBtn').onclick=returnHome;$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
 $('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
@@ -850,7 +969,7 @@ $('navSettings').onclick=()=>{showSubpage('settingsPage')};
 function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')}
 $('settingsBackBtn').onclick=returnHome;
 $('settingsSaveBtn').onclick=()=>{const selectedTheme=$('themeSelect').value;localStorage.setItem(THEME_KEY,selectedTheme);applyTheme(selectedTheme);backupSettings.schedule=$('backupSchedule').value;saveBackupSettings();renderBackupStatus();returnHome()};
-$('manualBackupBtn').addEventListener('click',()=>{if(entries.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
+$('manualBackupBtn').addEventListener('click',()=>{if(entries.length||logbook.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
 function closeProfile(){closeSubpages()}
 
 $('profileForm').onsubmit=async ev=>{
@@ -859,24 +978,30 @@ $('profileForm').onsubmit=async ev=>{
  const vName=$('vehicleDetails').value.trim(),vPlate=$('plateNumber').value.trim();
  if(addingVehicle&&!vName&&!vPlate){alert('Enter a brand/model or plate number for the new vehicle.');return}
  const file=$('profilePhoto').files[0];
+ let photo;
  if(file){
   if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}
-  try{profile.photo=await resizeProfilePhoto(file)}catch(err){alert('Could not process that picture. Please try another image.');return}
+  try{photo=await resizeProfilePhoto(file)}catch(err){alert('Could not process that picture. Please try another image.');return}
  }
  try{
-  if(addingVehicle){const v={id:crypto.randomUUID(),name:vName,plate:vPlate};vehicles.list.push(v);vehicles.active=v.id;addingVehicle=false}
+  if(addingVehicle){const v={id:crypto.randomUUID(),name:vName,plate:vPlate,photo:''};vehicles.list.push(v);vehicles.active=v.id;addingVehicle=false}
   else Object.assign(activeVehicle(),{name:vName,plate:vPlate});
+  if(photo)activeVehicle().photo=photo;
   saveVehicles();saveProfile();render();closeProfile()}catch(err){alert('Could not save the profile. The picture may be too large; please choose a smaller image.');}
 };
 function resizeProfilePhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=512,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
 $('headerProfileBtn').onclick=()=>openAccount();$('headerProfileBtn').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openAccount()}};$('quickPhotoBtn').onclick=ev=>{ev.stopPropagation();$('quickPhotoInput').click()};
-$('quickPhotoInput').addEventListener('change',async()=>{const file=$('quickPhotoInput').files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');$('quickPhotoInput').value='';return}try{profile.photo=await resizeProfilePhoto(file);saveProfile();}catch(err){alert('Could not update the profile picture. Please try another image.')}finally{$('quickPhotoInput').value=''}});
+$('quickPhotoInput').addEventListener('change',async()=>{const file=$('quickPhotoInput').files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');$('quickPhotoInput').value='';return}try{const v=activeVehicle();setVehiclePhoto(v,await resizeProfilePhoto(file));renderProfile();}catch(err){alert('Could not update the profile picture. Please try another image.')}finally{$('quickPhotoInput').value=''}});
 const safeText=v=>{const s=String(v??'');return /^[=+\-@]/.test(s)?"'"+s:s};
 const plainText=v=>String(v??'').replace(/^'(?=[=+\-@])/,'').trim();
 function createCsvBlob(){
- const cols=['date','station','odometer_km','liters','price_per_liter','total','fuel_product','refill_type','currency','vehicle_id','vehicle','plate'];
+ const cols=['date','station','odometer_km','liters','price_per_liter','total','fuel_product','refill_type','currency','vehicle_id','vehicle','plate','record_type','title','next_date','next_km','notes','amount'];
+ const quote=c=>'"'+String(c??'').replace(/"/g,'""')+'"';
+ const car=r=>{const v=vehicles.list.find(x=>x.id===vehicleOf(r))||{name:'',plate:''};return [currency,vehicleOf(r),safeText(v.name),safeText(v.plate)]};
  const all=[...entries].sort((a,b)=>new Date(a.date)-new Date(b.date));
- const rows=[cols.join(','),...all.map(e=>{const v=vehicles.list.find(x=>x.id===vehicleOf(e))||{name:'',plate:''};return [e.date,safeText(e.station),e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),safeText(e.fuelType),e.refillType,currency,vehicleOf(e),safeText(v.name),safeText(v.plate)].map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')})];
+ const rows=[cols.join(','),
+  ...all.map(e=>[e.date,safeText(e.station),e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),safeText(e.fuelType),e.refillType,...car(e),'fuel','','','','',''].map(quote).join(',')),
+  ...logbook.map(r=>[r.date,'',r.odo,'','','','','',...car(r),r.type,safeText(r.title),r.nextDate,r.nextKm,safeText(r.notes),r.amount].map(quote).join(','))];
  return new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
 }
 function parseCsv(text){
@@ -898,6 +1023,7 @@ function importCsv(text){
  if(!['date','odometer_km','liters'].every(k=>names.includes(k))||!names.some(k=>k.startsWith('price_per_liter'))){alert('This is not a fuel log CSV exported by this app.');return}
  const list=vehicles.list.map(v=>({...v})), map=new Map(), seen=new Set(entries.map(entryKey)), added=[];
  let duplicates=0,invalid=0,fileCurrency='';
+ const addedLog=[], logKey=r=>[r.type,vehicleOf(r),r.date,r.title.toLowerCase(),r.amount,r.odo,r.nextDate,r.nextKm].join('|'), seenLog=new Set(logbook.map(logKey));
  const same=(a,b)=>(a||'').toLowerCase()===(b||'').toLowerCase();
  const fits=(v,n,p)=>(!v.name||!n||same(v.name,n))&&(!v.plate||!p||same(v.plate,p));
  function vehicleFor(r){
@@ -909,7 +1035,17 @@ function importCsv(text){
   else{v.name=v.name||n;v.plate=v.plate||p}
   map.set(key,v.id);return v.id;
  }
+ const isDay=s=>s===''||(/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s)));
+ const optional=s=>s===''?'':Number(s);
  for(const r of rows){
+  const type=col(r,'record_type');
+  if(type&&type!=='fuel'){
+   const x={id:crypto.randomUUID(),type,title:plainText(col(r,'title')),date:col(r,'date'),odo:optional(col(r,'odometer_km')),amount:optional(col(r,'amount')),nextDate:col(r,'next_date'),nextKm:optional(col(r,'next_km')),notes:plainText(col(r,'notes'))};
+   if(!LOG_TYPES.includes(type)||!x.title||!isDay(x.date)||!isDay(x.nextDate)||[x.odo,x.amount,x.nextKm].some(n=>n!==''&&!(n>=0))){invalid++;continue}
+   x.vehicleId=vehicleFor(r);
+   if(seenLog.has(logKey(x))){duplicates++;continue}
+   seenLog.add(logKey(x));addedLog.push(x);fileCurrency=fileCurrency||col(r,'currency');continue
+  }
   const d=new Date(col(r,'date')),odo=col(r,'odometer_km'),liters=Number(col(r,'liters')),price=Number(col(r,'price_per_liter','price_per_liter_php'));
   if(!col(r,'date')||isNaN(d)||odo===''||!(Number(odo)>=0)||!(liters>0)||!(price>0)||!Number.isFinite(liters+price+Number(odo))){invalid++;continue}
   const e={id:crypto.randomUUID(),station:plainText(col(r,'station'))||'Unknown',odo:Number(odo),liters,price,fuelType:plainText(col(r,'fuel_product'))||'Unknown',refillType:col(r,'refill_type')==='Full tank'?'Full tank':'Partial',date:d.toISOString(),vehicleId:vehicleFor(r)};
@@ -917,27 +1053,29 @@ function importCsv(text){
   seen.add(entryKey(e));added.push(e);
   fileCurrency=fileCurrency||col(r,'currency')||(names.includes('price_per_liter_php')?'PHP':'');
  }
- if(!added.length){alert(`Nothing to import. Already saved: ${duplicates}. Unreadable rows: ${invalid}.`);return}
- let msg=`Add ${added.length} record(s)? Already saved (skipped): ${duplicates}. Unreadable rows: ${invalid}. Existing records are not changed.`;
+ const count=added.length+addedLog.length;
+ if(!count){alert(`Nothing to import. Already saved: ${duplicates}. Unreadable rows: ${invalid}.`);return}
+ let msg=`Add ${count} record(s)? Already saved (skipped): ${duplicates}. Unreadable rows: ${invalid}. Existing records are not changed.`;
  if(!names.includes('vehicle_id'))msg+=`\n\nThis file has no vehicle column, so records go to: ${vehicleLabel(activeVehicle())}.`;
- const adopt=fileCurrency&&!entries.length&&CURRENCIES.includes(fileCurrency);
+ const adopt=fileCurrency&&!entries.length&&!logbook.length&&CURRENCIES.includes(fileCurrency);
  if(fileCurrency&&fileCurrency!==currency&&!adopt)msg+=`\n\nWARNING: the file uses ${fileCurrency} but the app is set to ${currency}. Amounts are not converted.`;
  if(!confirm(msg))return;
- const before={e:localStorage.getItem(KEY),v:localStorage.getItem(VEHICLES_KEY)}, old={entries,vehicles};
+ const before={e:localStorage.getItem(KEY),v:localStorage.getItem(VEHICLES_KEY),l:localStorage.getItem(LOG_KEY)}, old={entries,vehicles,logbook};
  try{
   vehicles={active:vehicles.active,list};entries=entries.concat(added);
-  if(!old.entries.length){const v=list.find(x=>x.id===added[added.length-1].vehicleId);if(v)vehicles.active=v.id}
-  saveVehicles();localStorage.setItem(KEY,JSON.stringify(entries));
+  if(!old.entries.length&&!old.logbook.length){const v=list.find(x=>x.id===(added.at(-1)||addedLog.at(-1)).vehicleId);if(v)vehicles.active=v.id}
+  logbook=logbook.concat(addedLog);
+  saveVehicles();localStorage.setItem(KEY,JSON.stringify(entries));localStorage.setItem(LOG_KEY,JSON.stringify(logbook));
  }catch(err){
-  entries=old.entries;vehicles=old.vehicles;
-  for(const [k,v] of [[KEY,before.e],[VEHICLES_KEY,before.v]])v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
+  entries=old.entries;vehicles=old.vehicles;logbook=old.logbook;
+  for(const [k,v] of [[KEY,before.e],[VEHICLES_KEY,before.v],[LOG_KEY,before.l]])v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
   alert('Import failed: not enough storage. Nothing was changed.');return;
  }
  if(adopt){currency=fileCurrency;localStorage.setItem(CURRENCY_KEY,currency);$('currencySelect').value=currency;renderCurrency()}
- renderProfile();render();alert(`Imported ${added.length} record(s).`);
+ renderProfile();render();alert(`Imported ${count} record(s).`);
 }
 function downloadCsv(filename='fuel-log.csv'){
- if(!entries.length){alert('There are no records to export yet.');return false}
+ if(!entries.length&&!logbook.length){alert('There are no records to export yet.');return false}
  const blob=createCsvBlob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return true;
 }
 $('exportBtn').onclick=()=>downloadCsv();
@@ -947,7 +1085,7 @@ let backupSettings=loadBackupSettings();
 function saveBackupSettings(){localStorage.setItem(BACKUP_SETTINGS_KEY,JSON.stringify(backupSettings));renderBackupStatus()}
 function intervalDue(){if(!backupSettings.lastBackupAt)return false;const elapsed=Date.now()-backupSettings.lastBackupAt;if(backupSettings.schedule==='daily')return elapsed>=86400000;if(backupSettings.schedule==='weekly')return elapsed>=7*86400000;if(backupSettings.schedule==='monthly'){const last=new Date(backupSettings.lastBackupAt),now=new Date();return now.getMonth()!==last.getMonth()||now.getFullYear()!==last.getFullYear()}return false}
 function renderBackupStatus(){const labels={manual:'Manual only',daily:'Daily',weekly:'Weekly',monthly:'Monthly'};$('backupStatus').textContent=`Schedule: ${labels[backupSettings.schedule]||'Manual only'}. ${backupSettings.lastBackupAt?'Last downloaded: '+new Date(backupSettings.lastBackupAt).toLocaleString('en-PH'): 'No backup downloaded yet.'}`}
-function checkScheduledBackup(){if(backupSettings.schedule==='manual'||!entries.length)return;if(!backupSettings.lastBackupAt){backupSettings.lastBackupAt=Date.now();saveBackupSettings();return}if(intervalDue())$('backupAlert').classList.add('show')}
+function checkScheduledBackup(){if(backupSettings.schedule==='manual'||(!entries.length&&!logbook.length))return;if(!backupSettings.lastBackupAt){backupSettings.lastBackupAt=Date.now();saveBackupSettings();return}if(intervalDue())$('backupAlert').classList.add('show')}
 function completeScheduledBackup(){const ok=downloadCsv('fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');if(ok){backupSettings.lastBackupAt=Date.now();saveBackupSettings();$('backupAlert').classList.remove('show')}}
 $('downloadScheduledBackup').onclick=completeScheduledBackup;
 $('manualBackupBtn').onclick=()=>downloadCsv('fuel-log-backup-'+new Date().toISOString().slice(0,10)+'.csv');
@@ -983,7 +1121,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.6.1-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.7.0-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1008,11 +1146,19 @@ applyUpdateBtn.onclick=()=>{
  waiting.postMessage({type:'SKIP_WAITING'});
 };
 $('economyRange').addEventListener('change',render);
-$('qaAdd').onclick=()=>openForm();
+$('qaExpense').onclick=()=>{openLogbook('expense');openLogForm()};
 $('qaHistory').onclick=()=>{const d=$('historyDetails');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
 $('qaStats').onclick=$('economyDetails').onclick=openStats;
 $('qaExport').onclick=()=>downloadCsv();
-$('statsBackBtn').onclick=returnHome;
+$('bottomAddBtn').onclick=()=>openForm();
+$('bottomLogBtn').onclick=()=>openLogbook();
+$('dueAlert').onclick=()=>openLogbook($('dueAlert').dataset.tab);
+document.querySelectorAll('.log-tabs button').forEach(b=>b.onclick=()=>{logTab=b.dataset.tab;renderLog()});
+$('logBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const r=logbook.find(x=>x.id===b.dataset.id);
+ if(b.dataset.act==='add')openLogForm();else if(b.dataset.act==='edit'&&r)openLogForm(r);else if(r&&confirm('Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){renderLog();renderDue()}});
+$('logForm').onsubmit=saveLogForm;$('logCloseBtn').onclick=$('logCancelBtn').onclick=closeLogForm;
+document.querySelectorAll('.subpage-back').forEach(b=>b.onclick=returnHome);
+$('statsPageMenuBtn').onclick=$('logPageMenuBtn').onclick=openDrawer;
 window.addEventListener('resize',()=>renderEconomy(sorted()));
 $('currencySelect').innerHTML=CURRENCIES.map(c=>`<option>${c}</option>`).join('');
 $('currencySelect').value=currency;
@@ -1021,7 +1167,7 @@ $('vehicleSelect').addEventListener('change',()=>{vehicles.active=$('vehicleSele
 $('addVehicleBtn').onclick=()=>openAccount(!addingVehicle);
 // The picker sits inside the tappable profile card; keep its taps and keys from opening Account.
 for(const type of ['click','keydown'])$('vehicleSelect').addEventListener(type,ev=>ev.stopPropagation());
-$('removeVehicleBtn').onclick=()=>{const v=activeVehicle();if(entries.some(e=>vehicleOf(e)===v.id)){alert('This vehicle has fuel records. Delete those records first.');return}if(!confirm('Remove '+vehicleLabel(v)+'?'))return;vehicles.list=vehicles.list.filter(x=>x.id!==v.id);vehicles.active=vehicles.list[0].id;saveVehicles();renderProfile();render();returnHome()};
+$('removeVehicleBtn').onclick=()=>{const v=activeVehicle();if([...entries,...logbook].some(e=>vehicleOf(e)===v.id)){alert('This vehicle has fuel or logbook records. Delete those records first.');return}if(!confirm('Remove '+vehicleLabel(v)+'?'))return;vehicles.list=vehicles.list.filter(x=>x.id!==v.id);vehicles.active=vehicles.list[0].id;saveVehicles();renderProfile();render();returnHome()};
 $('importBtn').onclick=()=>$('importInput').click();
 $('importInput').addEventListener('change',async()=>{const f=$('importInput').files[0];if(!f)return;try{importCsv(await f.text())}catch(err){alert('Could not read that file.')}finally{$('importInput').value=''}});
 renderCurrency();renderProfile();render();

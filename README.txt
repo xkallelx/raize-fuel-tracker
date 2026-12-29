@@ -95,3 +95,17 @@ BETA r5 update (build 1.6.1-beta)
 - Settings buttons no longer float over the settings list.
 - Service-worker cache: vehicle-fuel-tracker-beta-r5. No data changes.
 
+BETA r6 update (build 1.6.2-beta)
+- Each vehicle has its own picture. The existing picture stays with the first vehicle. Pictures are not in the CSV backup.
+- New line icons on the fuel economy gauge and bottom bar.
+- Service-worker cache: vehicle-fuel-tracker-beta-r6. Existing storage keys unchanged.
+
+BETA r7 update (build 1.7.0-beta)
+- Bottom bar: Home, Stations, Add Fuel, Logbook, Account.
+- Logbook: Service (reminders by date or km), Documents (expiry reminders), Expenses. Per vehicle. Reminders show on Home only when the app is open; no notifications.
+- Shortcut row: Add Expense replaces Add Fuel. The Add Fuel button on the gauge is removed.
+- CSV backup and import now include logbook records.
+- Settings, Account, Statistics and the side menu restyled.
+- New localStorage key: fuelLogbookV1. Existing keys unchanged.
+- Service-worker cache: vehicle-fuel-tracker-beta-r7.
+
