@@ -63,7 +63,7 @@
     .profile-head-wrap{display:flex;align-items:center;gap:10px;width:100%}.profile-head-wrap .profile-header{order:1;flex:1;min-width:0}.profile-head-wrap #menuBtn{order:2;margin-left:auto;margin-right:0;align-self:center;border:1px solid var(--line);background:var(--panel2);border-radius:10px}
     .app-subpage{position:fixed;inset:0;z-index:18;background:var(--bg);color:var(--text);transform:translateX(-102%);transition:transform .24s ease;visibility:hidden;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
     .app-subpage.open{transform:translateX(0);visibility:visible}
-    .subpage-topbar{height:56px;min-height:56px;background:#329da5;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;font-size:18px;font-weight:500;box-shadow:0 2px 5px #0002}.subpage-topbar>span{order:1}.subpage-topbar .subpage-menu{order:2;margin-left:auto}
+    .subpage-topbar{height:56px;min-height:56px;background:linear-gradient(110deg,#202a35,#111820);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;font-size:18px;font-weight:500;box-shadow:0 2px 5px #0002}.subpage-topbar>span{order:1}.subpage-topbar .subpage-menu{order:2;margin-left:auto}
     .subpage-menu{width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;padding:4px}
     .subpage-menu span{width:20px;height:2px;border-radius:2px;background:#fff;display:block}
     .subpage-content{overflow-y:auto;overscroll-behavior:contain;flex:1;padding-bottom:calc(24px + env(safe-area-inset-bottom));background:var(--panel)}
@@ -84,15 +84,86 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .bottom-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:var(--muted);font-size:10px;font-weight:600;padding:3px}
 .bottom-nav .bottom-icon{font-size:22px;line-height:1.1;color:var(--text)}
 .bottom-nav button:active{background:var(--panel2);border-radius:10px}
-.qr-page-content{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 20px 34px;text-align:center}
-.qr-empty{width:100%;max-width:360px;padding:28px 18px;border:1px dashed var(--line);border-radius:16px;background:var(--bg)}
-.qr-empty-icon{font-size:48px;margin-bottom:10px}
-.qr-empty p,.qr-help{font-size:13px;color:var(--muted);line-height:1.5}
-.qr-preview{display:none;width:100%;max-width:420px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 4px 18px #0002}
-.qr-preview img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain}
-.qr-actions{display:flex;gap:9px;width:100%;max-width:420px}
-.qr-actions button{flex:1;min-height:44px}
 @media(min-width:600px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,720px);border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:14px 14px 0 0}}
+
+
+    /* Fuel Tracker v1.5.4 · racing instrument-panel theme */
+    :root{--bg:#0b1017;--panel:#171f29;--panel2:#202b37;--line:#46515e;--text:#f4f6f8;--muted:#aab4c0;--accent:#35d879;--danger:#ff6666}
+    body{background-color:#0b1017;background-image:radial-gradient(ellipse at 12% 0%,#29212a 0,transparent 38%),repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 7px),linear-gradient(180deg,#111923,#080c12 55%);background-attachment:fixed}
+    .wrap{position:relative}
+    header{padding-top:22px}
+    .profile-header{border-bottom:1px solid #53606c}
+    .profile-header .profile-car{color:#c5cbd2}
+    .profile-header .profile-name{font-size:25px}
+    .profile-header .profile-tagline{color:#b0bac5}
+    .avatar-edit-wrap .avatar{border:2px solid #9aa6b2;box-shadow:0 0 0 3px #26333f,0 0 14px #e13d3d55}
+    .avatar-pencil{background:#35d879;color:#08150d}
+    .hero,.stat,.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#25313d,#111820 72%);border:1px solid #65717e;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #0008,0 5px 14px #0005}
+    .hero{border-radius:20px;padding:17px 18px;border-left:4px solid #e34242}
+    .hero:after,.stat:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 8px);opacity:.5}
+    .hero-label,.stat-label{color:#c0c9d2}
+    .hero-value{font-size:34px;color:#fff;text-shadow:0 0 18px #e33b3b33}
+    .add-fill{background:linear-gradient(180deg,#36e17e,#087d42);color:#fff;border:1px solid #8bffc0;border-radius:10px;box-shadow:0 0 15px #22d66c44;padding:10px 13px}
+    .stat{border-radius:17px;min-height:112px}
+    .stat-value{color:#fff;font-size:20px}
+    .section-head h2{color:#f3f5f7}
+    .chart-panel{border-radius:17px;border-color:#697581;background:linear-gradient(145deg,#202b36,#111820)}
+    .chart-grid{stroke:#48525d}.chart-line{stroke:#ff5757}.chart-dot{fill:#ff5757;stroke:#641f26}
+    .chart-area{fill:url(#distanceFill);opacity:.16}
+    .chart-axis{fill:#bdc6cf}
+    .history-details>summary{color:#f3f5f7}
+    .entry{border-bottom-color:#414c58}
+    .entry-title,.entry-price{color:#fff}
+    .app-subpage{background:#0b1017}
+    .subpage-topbar{background:linear-gradient(110deg,#222d38,#10161e);border-bottom:2px solid #e34242;box-shadow:0 4px 14px #0008}
+    .subpage-content{background:linear-gradient(145deg,#1b2530,#10161e)}
+    .settings-page-content{background:linear-gradient(145deg,#202b36,#10161e);color:#f4f6f8}
+    .settings-list-row{border-bottom-color:#46515e}
+    .settings-copy small,.settings-description{color:#b2bdc8}
+    .settings-value{color:#f1f4f6}
+    .settings-control-row select{background:#111a24;color:#fff;border:1px solid #687582;border-radius:9px}
+    .settings-action-btn{background:linear-gradient(145deg,#293642,#151e27);border:1px solid #65717e;color:#f5f7f9;border-radius:10px}
+    .settings-footer{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));z-index:2;background:#141d27;border-top:1px solid #687582;box-shadow:0 -5px 18px #0007}
+    .settings-footer .primary{background:linear-gradient(180deg,#3ce583,#078647);color:#06150c;border:1px solid #8dffc0}
+    .settings-footer .secondary{background:#2a3540;border:1px solid #788491;color:#fff}
+    .account-page-content{background:linear-gradient(145deg,#202b36,#10161e)}
+    .account-page-content input{background:#111a24;border:1px solid #64717e;color:#fff}
+    .account-page-content label{color:#c3ccd5}
+    .account-page-content .primary{background:linear-gradient(180deg,#3ce583,#078647);color:#06150c}
+    .drawer-backdrop{backdrop-filter:blur(2px)}
+    .nav-drawer{background:linear-gradient(145deg,#202b36,#0e141c);border-right:2px solid #e34242}
+    .drawer-head{border-bottom-color:#596571}
+    .drawer-item{border-bottom-color:#46515e}
+    .drawer-item.active,.drawer-item:active{background:linear-gradient(90deg,#6d242b66,#202b37)}
+    .drawer-icon{color:#f16a6a}
+    .bottom-nav{grid-template-columns:repeat(3,1fr);background:linear-gradient(180deg,#202a35,#0c1219);border-top:1px solid #75818d;box-shadow:0 -5px 20px #000a;padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
+    .bottom-nav button{min-height:54px;color:#aeb8c2;font-size:11px}
+    .bottom-nav .bottom-icon{font-size:23px;color:#f0f3f6}
+    .bottom-nav button:active{background:#3b4855}
+    body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+    .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .subpage-content{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .settings-footer{margin-bottom:0}
+    .settings-version{color:#aeb8c2;border-top-color:#46515e}
+    .update-panel{border-color:#35d879;background:linear-gradient(145deg,#153b2a,#12241e)}
+    .backup-alert{background:#382b19;border-color:#b68a3b;color:#ffe8b6}
+    @media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.stats{gap:7px}.stat{padding:9px}.stat-value{font-size:17px}.expense-head{align-items:flex-start;flex-direction:column}.expense-head select{max-width:100%}.settings-list-row{padding:13px 15px}.settings-footer{gap:7px;padding-left:10px;padding-right:10px}.settings-footer button{font-size:13px}}
+    :root[data-theme="light"] body{background-image:linear-gradient(180deg,#e6ebf0,#f5f7f9)}
+    :root[data-theme="light"] .hero,:root[data-theme="light"] .stat,:root[data-theme="light"] .panel{background:linear-gradient(145deg,#fff,#e9eef3);border-color:#aab4bf}
+    :root[data-theme="light"] .hero-label,:root[data-theme="light"] .hero-note,:root[data-theme="light"] .stat-label{color:#4b5b69}
+    :root[data-theme="light"] .hero-value,:root[data-theme="light"] .stat-value{color:#17212a}
+    :root[data-theme="light"] .settings-page-content,:root[data-theme="light"] .account-page-content,:root[data-theme="light"] .subpage-content{background:#f1f4f7;color:#17212a}
+    :root[data-theme="light"] .settings-list-row{border-bottom-color:#cbd3db}
+    :root[data-theme="light"] .settings-copy small,:root[data-theme="light"] .settings-description{color:#596674}
+    :root[data-theme="light"] .settings-value{color:#273440}
+    :root[data-theme="light"] .settings-action-btn{background:#fff;color:#17212a;border-color:#aab4bf}
+    :root[data-theme="light"] .settings-footer{background:#e8edf2}
+    :root[data-theme="light"] .settings-footer .secondary{background:#fff;color:#17212a;border-color:#aab4bf}
+    :root[data-theme="light"] .account-page-content input{background:#fff;color:#17212a;border-color:#b9c4ce}
+    :root[data-theme="light"] .bottom-nav{background:linear-gradient(180deg,#e4e9ee,#cbd4dc)}
+    :root[data-theme="light"] .bottom-nav button,:root[data-theme="light"] .bottom-nav .bottom-icon{color:#1b2732}
+    :root[data-theme="light"] .drawer-head,:root[data-theme="light"] .drawer-item{color:#17212a}
+    :root[data-theme="light"] .nav-drawer{background:#eef2f5}
 
   </style>
 </head>
@@ -135,7 +206,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.3</div>
+  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.4</div>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -167,7 +238,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
       <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
     <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
-    <div class="settings-version">Fuel Tracker · Version 1.5.3</div>
+    <div class="settings-version">Fuel Tracker · Version 1.5.4</div>
     <div class="settings-footer"><button type="button" class="secondary" id="settingsBackBtn">Back to Home</button><button type="button" class="primary" id="settingsSaveBtn">Save Settings</button></div>
   </div>
 </section>
@@ -188,12 +259,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     </form>
   </div>
 </section>
-<section class="app-subpage" id="qrPage" aria-label="Shell Asia Card QR code" aria-hidden="true">
-<div class="subpage-topbar"><button type="button" class="subpage-menu" id="qrPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button><span>Shell Asia Card</span></div>
-<div class="subpage-content qr-page-content">
-<div id="qrEmptyState" class="qr-empty"><div class="qr-empty-icon">▦</div><strong>No QR code saved yet</strong><p>Add a clear photo or screenshot of your Shell Asia Card QR code. It will be saved on this device for quick access.</p><button type="button" class="primary" id="addQrBtn">＋ Save QR Code</button></div>
-<div id="qrSavedState" style="display:none;width:100%;align-items:center;flex-direction:column;gap:12px"><div class="qr-preview" id="qrPreview"><img id="savedQrImage" alt="Saved Shell Asia Card QR code"></div><strong>Shell Asia Card QR Code</strong><div class="qr-actions"><button type="button" class="secondary" id="replaceQrBtn">Replace QR Code</button><button type="button" class="secondary" id="removeQrBtn">Remove</button></div><div class="qr-help">Keep your QR code visible when presenting it at a Shell station.</div></div>
-<input id="qrFileInput" type="file" accept="image/*" hidden></div></section>
+
 
 <div class="overlay" id="overlay">
   <form class="sheet" id="fuelForm">
@@ -214,14 +280,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary">Save entry</button></div>
   </form>
 </div>
-<nav class="bottom-nav" aria-label="Quick navigation">
-<button type="button" id="menuBtn" aria-label="Open menu"><span class="bottom-icon">☰</span><span>Menu</span></button>
-<button type="button" id="bottomAccountBtn" aria-label="Open account"><span class="bottom-icon">♙</span><span>Account</span></button>
-<button type="button" id="bottomQrBtn" aria-label="Open Shell Asia Card QR code"><span class="bottom-icon">▦</span><span>Shell Card</span></button>
-<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">⌖</span><span>Maps</span></button></nav>
+<nav class="bottom-nav" aria-label="Primary navigation">
+<button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon">⌂</span><span>Home</span></button>
+<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">▱</span><span>Map</span></button>
+<button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.5.3';
+const APP_VERSION='1.5.4';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -324,20 +389,9 @@ function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(
 function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage')}
 function openAccount(){ $('accountName').value=profile.name||''; $('vehicleDetails').value=profile.vehicle||''; $('plateNumber').value=profile.plateNumber||''; $('profilePhoto').value=''; showSubpage('accountPage'); }
 
-const SHELL_QR_KEY='fuelTrackerShellAsiaQrV1';
-let shellQr=localStorage.getItem(SHELL_QR_KEY)||'';
-function renderShellQr(){const has=!!shellQr;$('qrEmptyState').style.display=has?'none':'block';$('qrSavedState').style.display=has?'flex':'none';if(has){$('savedQrImage').src=shellQr;$('qrPreview').style.display='block'}else{$('savedQrImage').removeAttribute('src');$('qrPreview').style.display='none'}}
-function openQrPage(){renderShellQr();showSubpage('qrPage')}
-function resizeShellQr(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.92))};img.src=reader.result};reader.readAsDataURL(file)})}
-async function saveShellQrFile(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}try{shellQr=await resizeShellQr(file);localStorage.setItem(SHELL_QR_KEY,shellQr);renderShellQr()}catch(err){alert('Could not save the QR code. Please choose a smaller image or try another one.')}finally{$('qrFileInput').value=''}}
-function chooseQrFile(){$('qrFileInput').click()}
-$('addQrBtn').onclick=chooseQrFile;$('replaceQrBtn').onclick=chooseQrFile;
-$('qrFileInput').addEventListener('change',ev=>saveShellQrFile(ev.target.files[0]));
-$('removeQrBtn').onclick=()=>{if(confirm('Remove the saved Shell Asia Card QR code from this device?')){localStorage.removeItem(SHELL_QR_KEY);shellQr='';renderShellQr()}};
-$('bottomAccountBtn').onclick=openAccount;$('bottomQrBtn').onclick=openQrPage;$('qrPageMenuBtn').onclick=openDrawer;
 $('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps','_blank','noopener');
 
-$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
+$('bottomHomeBtn').onclick=returnHome;$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
 $('navHome').onclick=()=>{closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
 $('navAccount').onclick=()=>{openAccount()};
 $('navSettings').onclick=()=>{showSubpage('settingsPage')};
@@ -412,7 +466,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.3',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.4',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -437,7 +491,7 @@ applyUpdateBtn.onclick=()=>{
  waiting.postMessage({type:'SKIP_WAITING'});
 };
 $('distanceRange').addEventListener('change',render);
-renderProfile();render();renderShellQr();
+renderProfile();render();
 // Appearance preference: system follows the device's color scheme.
 const THEME_KEY='raizeFuelThemeV1';
 function applyTheme(mode){const actual=mode==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):mode;document.documentElement.dataset.theme=actual;const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.content=actual==='light'?'#eaf0f7':'#101827';}

@@ -1,10 +1,28 @@
-Fuel Tracker v1.5.2
+Fuel Tracker v1.5.4
 
-Upload/replace the six app files in the root of your GitHub Pages repository and commit to main.
+Deployment
+- Extract the ZIP and upload/replace the six application files in the root of your GitHub Pages repository.
+- Commit the files to your main branch. No GitHub publishing is performed by this package.
+- Open the deployed app while online. The v1.5.4 service worker will install the new cache and remove the older Fuel Tracker cache.
+- If the old version remains visible, close the installed PWA completely and reopen it while connected to the internet. The app also checks for updates automatically.
 
-New in v1.5.2:
-- Added persistent Save Settings and Back to Home controls at the bottom of the Settings page.
-- Added a small pencil control beside the profile picture for changing the photo directly from the dashboard.
-- Preserved existing localStorage keys for fuel records, profile, theme, and backup preferences.
+Changes in v1.5.4
+- Added a dark automotive racing-inspired dashboard, cards, account panel, settings, and navigation styling.
+- Replaced the app icons with the supplied Toyota Raize fuel-gauge artwork (192×192 and 512×512 PNG).
+- Changed fixed bottom navigation to exactly Home, Map, and Account. Account opens the existing navigation drawer for profile and settings.
+- Removed the Shell Asia Card QR interface and its associated QR display/upload controls.
+- Updated app and service-worker cache version references to 1.5.4.
+- Preserved existing fuel records, profile, theme, and backup localStorage keys and data structures.
 
-Scheduled backup limitation: browser security prevents a website/PWA from silently saving files in the background. When a scheduled backup is due, the app displays a Download Backup prompt when the app is open.
+Data compatibility
+The app continues using these existing localStorage keys:
+- raizeFuelEntriesV1
+- raizeFuelProfileV1
+- raizeFuelThemeV1
+- raizeFuelBackupSettingsV1
+
+The QR feature's former localStorage value, fuelTrackerShellAsiaQrV1, is not read or deleted by this update. Existing unrelated fuel data is not cleared, reset, renamed, or migrated.
+
+Notes
+- CSV backups remain available in Settings.
+- Browser security requires the app to be open and the user to approve/trigger file downloads for scheduled backups.

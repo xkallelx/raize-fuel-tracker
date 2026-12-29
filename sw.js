@@ -1,4 +1,4 @@
-const CACHE='vehicle-fuel-tracker-v1.5.3';
+const CACHE='vehicle-fuel-tracker-v1.5.4';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
