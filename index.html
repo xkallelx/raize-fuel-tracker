@@ -7,7 +7,8 @@
   <meta name="description" content="Personal fuel log and vehicle profile.">
   <title>Fuel Tracker</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v154.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192-v154.png">
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#29384e;--text:#f4f7fb;--muted:#9eacc0;--accent:#66d9a5;--danger:#ff7777}
     :root[data-theme="light"]{color-scheme:light;--bg:#f3f6fa;--panel:#ffffff;--panel2:#edf2f7;--line:#d7e0ea;--text:#182334;--muted:#65758a;--accent:#159b69;--danger:#c83f4b}
@@ -165,6 +166,123 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     :root[data-theme="light"] .drawer-head,:root[data-theme="light"] .drawer-item{color:#17212a}
     :root[data-theme="light"] .nav-drawer{background:#eef2f5}
 
+  
+/* v1.5.4 visual correction: instrument-cluster layout inspired by supplied references */
+:root{--bg:#090e14;--panel:#151e28;--panel2:#202b36;--line:#66717d;--text:#f4f6f8;--muted:#b2bdc7;--accent:#32e27b;--danger:#f04d56}
+html,body{background:#090e14}
+body{
+ background-color:#090e14;
+ background-image:
+  radial-gradient(ellipse at 15% 12%,rgba(119,37,42,.20),transparent 35%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
+  linear-gradient(180deg,#111923 0%,#080d13 70%);
+ background-attachment:fixed;
+}
+.wrap{max-width:720px;padding-left:16px;padding-right:16px;padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 18px}
+.profile-header{border-bottom:1px solid #53606c;padding-bottom:18px}
+.profile-header .profile-car{color:#c6ced6;letter-spacing:.11em}
+.profile-header .profile-name{font-size:27px;font-weight:500;letter-spacing:-.04em}
+.profile-header .profile-tagline{color:#b7c0c9}
+.avatar-edit-wrap .avatar{border:2px solid #9ca9b5;box-shadow:0 0 0 3px #202a34,0 0 13px #ef414155}
+.avatar-pencil{background:#31e17b;color:#07140c;border:2px solid #15251d}
+.hero,.stat,.panel{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(34,46,58,.98),rgba(14,21,29,.98) 78%);
+ border:1px solid #66727e;border-radius:24px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.28);
+}
+.hero{min-height:212px;padding:28px 30px 24px;border-left:6px solid #e7444b;border-radius:30px}
+.hero:before{
+ content:"";position:absolute;z-index:0;right:22px;top:27px;width:190px;height:190px;border-radius:50%;
+ background:
+  radial-gradient(circle at center,transparent 0 46%,#aeb9c3 47% 48%,transparent 49%),
+  conic-gradient(from 220deg,transparent 0 12%,#35434f 12% 13%,transparent 13% 19%,#35dc7a 19% 20%,transparent 20% 68%,#f14b50 68% 69%,transparent 69% 100%),
+  radial-gradient(circle,#111820 0 57%,#394754 58% 60%,#111820 61% 69%,transparent 70%);
+ box-shadow:0 0 18px #0008,inset 0 0 18px #000;
+ opacity:.92;
+}
+.hero:after{
+ content:"";position:absolute;right:79px;top:119px;width:76px;height:3px;border-radius:3px;
+ background:linear-gradient(90deg,#e74a4d,#ffd3d3);transform:rotate(-39deg);transform-origin:right center;
+ box-shadow:0 0 7px #f44;
+}
+.hero>*{position:relative;z-index:1}
+.hero-top{align-items:center;gap:12px}
+.hero-label{font-size:15px;color:#c4cdd6}
+.hero .add-fill{background:linear-gradient(180deg,#36e982,#087c43);border:1px solid #7affb0;color:#fff;border-radius:13px;box-shadow:0 0 15px #20db7655,inset 0 1px 0 #ffffff66;font-weight:700;padding:14px 18px}
+.hero-value{font-size:clamp(38px,8vw,54px);line-height:1.1;margin-top:12px;text-shadow:0 2px 12px #0008}
+.hero-note{color:#bac5cf;font-size:14px;max-width:70%}
+.stats{gap:14px;margin-top:16px}
+.stat{min-height:136px;padding:17px 18px;border-radius:22px}
+.stat-label{color:#c1cbd4;font-size:14px}
+.stat-value{font-size:27px;font-weight:500;margin-top:10px}
+.stats .stat:first-child:after{
+ content:"";position:absolute;right:9px;bottom:8px;width:112px;height:112px;border-radius:50%;
+ background:radial-gradient(circle,transparent 0 51%,#8996a2 52% 54%,transparent 55%),repeating-conic-gradient(from 220deg,#8e9aa5 0 2deg,transparent 2deg 13deg);
+ mask-image:radial-gradient(circle,transparent 0 39%,#000 40% 70%,transparent 71%);
+ opacity:.55;
+}
+.stats .stat:first-child:before{content:"";position:absolute;right:55px;bottom:44px;width:48px;height:2px;background:#ef5357;transform:rotate(-48deg);z-index:1;box-shadow:0 0 6px #f55}
+.stats .stat:nth-child(2):after{content:"⛽";position:absolute;right:15px;bottom:10px;font-size:43px;opacity:.48;filter:grayscale(.25)}
+.expense-head{position:relative;z-index:2;align-items:flex-start}
+.expense-head select{max-width:48%;background:#111a24;border:1px solid #586675;color:#f5f7f9;border-radius:11px}
+.section-head{margin:25px 4px 13px;align-items:center}
+.section-head h2{font-size:21px;font-weight:500;letter-spacing:-.02em}
+.chart-panel{min-height:390px;padding:20px 20px 16px;border-radius:25px;background:linear-gradient(145deg,#202b36,#101820)}
+.chart-panel:before{
+ content:"";position:absolute;inset:65px 18px 65px;
+ background-image:linear-gradient(#74808c22 1px,transparent 1px),linear-gradient(90deg,#74808c22 1px,transparent 1px);
+ background-size:60px 60px;pointer-events:none
+}
+.chart-summary,.chart-scroll,.chart-foot{position:relative;z-index:1}
+.chart-summary{color:#b8c3cd}
+.chart-scroll{min-height:260px}
+.chart-foot{color:#b5c0ca}
+.history-details{margin-top:24px}
+.bottom-nav{
+ grid-template-columns:repeat(3,1fr);
+ background:linear-gradient(180deg,#202a35,#0b1118);
+ border-top:1px solid #75818d;
+ box-shadow:0 -5px 20px #000a;
+ padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-nav button{min-height:58px;color:#b5c0ca;font-size:12px;font-weight:500;gap:4px}
+.bottom-nav .bottom-icon{font-size:25px;color:#f3f5f7}
+.bottom-nav button:active{background:#3b4855}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.wrap,.subpage-content{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+.nav-drawer,.drawer-head,.drawer-item{background:linear-gradient(145deg,#202b36,#0f161e);color:#f2f5f7}
+.drawer-head,.drawer-item{border-color:#566270}
+.drawer-item.active,.drawer-item:active{background:linear-gradient(90deg,#69252d77,#202b36)}
+.drawer-icon{color:#f16a6a}
+.app-subpage{background:linear-gradient(145deg,#101923,#090e14)}
+.subpage-topbar{background:linear-gradient(90deg,#202b36,#101820);border-bottom:1px solid #64717e}
+.settings-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom));margin-bottom:0}
+.settings-footer button{min-height:48px}
+@media(max-width:420px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .hero{padding:23px 20px;min-height:205px}
+ .hero:before{right:-28px;top:38px;width:158px;height:158px;opacity:.75}
+ .hero:after{right:30px;top:123px;width:65px}
+ .hero-note{max-width:78%;font-size:13px}
+ .hero .add-fill{padding:12px 13px;font-size:13px}
+ .stats{gap:10px}
+ .stat{padding:14px 13px;min-height:130px}
+ .stat-label{font-size:13px}
+ .stat-value{font-size:24px}
+ .stats .stat:first-child:after{width:88px;height:88px;right:2px}
+ .stats .stat:first-child:before{right:35px;bottom:39px}
+ .chart-panel{min-height:370px;padding:17px 15px}
+}
+@media(min-width:600px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,720px);border-radius:14px 14px 0 0}}
+:root[data-theme="light"] body{background-image:linear-gradient(180deg,#e6ebf0,#f5f7f9)}
+:root[data-theme="light"] .hero,:root[data-theme="light"] .stat,:root[data-theme="light"] .panel{background:linear-gradient(145deg,#fff,#e9eef3);border-color:#aab4bf}
+:root[data-theme="light"] .hero-label,:root[data-theme="light"] .hero-note,:root[data-theme="light"] .stat-label{color:#536273}
+:root[data-theme="light"] .expense-head select{background:#fff;color:#182334}
+:root[data-theme="light"] .bottom-nav{background:linear-gradient(180deg,#e4e9ee,#cbd4dc)}
+:root[data-theme="light"] .bottom-nav button,:root[data-theme="light"] .bottom-nav .bottom-icon{color:#1b2732}
+
   </style>
 </head>
 <body>
@@ -282,7 +400,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </div>
 <nav class="bottom-nav" aria-label="Primary navigation">
 <button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon">⌂</span><span>Home</span></button>
-<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">▱</span><span>Map</span></button>
+<button type="button" id="bottomMapsBtn" aria-label="Open Google Maps"><span class="bottom-icon">⌖</span><span>Map</span></button>
 <button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
 
 <script>

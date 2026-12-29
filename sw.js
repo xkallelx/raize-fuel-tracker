@@ -1,5 +1,5 @@
-const CACHE='vehicle-fuel-tracker-v1.5.4';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='vehicle-fuel-tracker-v1.5.4-r2';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192-v154.png','./icon-512-v154.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>(key.startsWith('raize-fuel-')||key.startsWith('vehicle-fuel-tracker-'))&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));

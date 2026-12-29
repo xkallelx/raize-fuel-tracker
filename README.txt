@@ -26,3 +26,15 @@ The QR feature's former localStorage value, fuelTrackerShellAsiaQrV1, is not rea
 Notes
 - CSV backups remain available in Settings.
 - Browser security requires the app to be open and the user to approve/trigger file downloads for scheduled backups.
+
+Visual correction package (v1.5.4)
+- Reworked dashboard cards with instrument-cluster-inspired dial details, racing accents, carbon-fiber texture and a clearer graph grid.
+- Updated icon assets use versioned filenames so browsers do not reuse the old icon by filename.
+- Manifest, HTML icon links and service-worker precache now reference icon-192-v154.png and icon-512-v154.png.
+- Service-worker cache key changed to vehicle-fuel-tracker-v1.5.4-r2 to force updated assets.
+- Existing fuel/profile localStorage keys and record structure are unchanged.
+
+Android PWA icon refresh:
+1. Deploy all files from this ZIP to the repository root.
+2. Open the deployed site in Chrome and refresh after the deployment completes.
+3. If the already-installed home-screen shortcut still shows the old icon, remove that shortcut and install the PWA again from Chrome. Android may retain an installed PWA icon independently of the website cache.
