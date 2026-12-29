@@ -388,12 +388,74 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
 :root[data-theme="light"] .bottom-nav{background:linear-gradient(180deg,#e4e9ee,#cbd4dc)!important}
 :root[data-theme="light"] .bottom-nav button,:root[data-theme="light"] .bottom-nav .bottom-icon{color:#1b2732!important}
 
-</style>
+
+/* v1.5.4-r4: supplied carbon-fibre and instrument-cluster artwork */
+body{
+  background-color:#080d13!important;
+  background-image:
+    linear-gradient(rgba(5,9,14,.42),rgba(5,9,14,.60)),
+    url("dashboard-background.webp")!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+.wrap{background:transparent}
+.profile-head-wrap{background:linear-gradient(90deg,rgba(7,12,18,.28),rgba(7,12,18,.06));border-bottom-color:rgba(151,165,178,.42)}
+.hero{
+  background-color:#0b121a!important;
+  background-image:
+    linear-gradient(90deg,rgba(5,10,16,.66),rgba(5,10,16,.28) 55%,rgba(5,10,16,.58)),
+    url("fuel-economy-gauge-background.webp")!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  border:1px solid #8995a1!important;
+  border-left:3px solid #ed4a52!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.55)!important;
+}
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero-label,.hero-value,.hero-note,.hero-top{ text-shadow:0 1px 4px #000!important }
+.hero-value{color:#35e27c!important}
+.stat,.chart-panel{
+  background-color:rgba(10,16,23,.90)!important;
+  background-image:linear-gradient(145deg,rgba(31,43,55,.92),rgba(7,13,19,.94))!important;
+  backdrop-filter:blur(3px);
+}
+.bottom-nav{
+  background-image:linear-gradient(180deg,rgba(28,39,50,.97),rgba(5,10,15,.98))!important;
+  backdrop-filter:blur(8px);
+}
+@media(max-width:420px){
+  body{background-size:cover!important;background-position:center top!important}
+  .hero{background-size:cover!important;background-position:center center!important}
+}
+:root[data-theme="light"] body{
+  background-image:linear-gradient(rgba(235,240,245,.78),rgba(235,240,245,.84)),url("dashboard-background.webp")!important;
+  background-size:100% auto!important;
+}
+:root[data-theme="light"] .hero{
+  background-image:linear-gradient(rgba(12,18,24,.50),rgba(12,18,24,.50)),url("fuel-economy-gauge-background.webp")!important;
+  background-size:100% 100%!important;
+}
+
+  
+.dashboard-brand{display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 auto 12px;text-align:center;letter-spacing:.12em}
+.dashboard-brand strong{font-size:clamp(19px,5vw,25px);font-style:italic;font-weight:900;color:#e7edf2;text-shadow:0 2px 8px #000,0 0 10px #fff3}
+.dashboard-brand span{font-size:10px;font-weight:800;color:#c3ccd5;letter-spacing:.24em}
+.dashboard-brand small{font-size:9px;color:#ff7777;letter-spacing:.12em;border:1px solid #9c565a;border-radius:6px;padding:2px 7px;margin-top:3px}
+.profile-head-wrap{display:flex;flex-direction:column;align-items:stretch}
+.profile-head-wrap .profile-header{align-self:flex-end;width:auto}
+.profile-header .profile-info{display:none}
+@media(min-width:600px){.dashboard-brand{margin-bottom:14px}}
+
+  </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
+      <div class="dashboard-brand" aria-label="Fuel Tracker Toyota Raize"><strong>FUEL TRACKER</strong><span>TOYOTA RAIZE</span><small>v1.5.4</small></div>
       <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>

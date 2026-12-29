@@ -1,7 +1,7 @@
 Fuel Tracker v1.5.4
 
 Deployment
-- Extract the ZIP and upload/replace the six application files in the root of your GitHub Pages repository.
+- Extract the ZIP and upload/replace all application files and image assets in the root of your GitHub Pages repository.
 - Commit the files to your main branch. No GitHub publishing is performed by this package.
 - Open the deployed app while online. The v1.5.4 service worker will install the new cache and remove the older Fuel Tracker cache.
 - If the old version remains visible, close the installed PWA completely and reopen it while connected to the internet. The app also checks for updates automatically.
@@ -45,3 +45,13 @@ Visual / modal correction revision v1.5.4-r3
 - Removed overlapping decorative pseudo-gauges from odometer and expense cards; refined the hero gauge and card styling to better match the supplied instrument-cluster reference.
 - Fuel-entry overlay now renders above the fixed navigation. The sheet has a bounded scroll area and safe-area bottom padding so Save entry can be reached on small Android screens.
 - Existing localStorage keys and data structures remain unchanged.
+
+
+Dashboard background update (v1.5.4-r4)
+- Added dashboard-background.webp using the supplied portrait carbon-fibre/racing background for the main dashboard.
+- Added fuel-economy-gauge-background.webp using the supplied wide instrument-cluster artwork behind the Latest Fuel Economy panel.
+- Updated dashboard header presentation to show FUEL TRACKER / TOYOTA RAIZE and the v1.5.4 label, with the existing profile-photo editor retained.
+- Updated the service-worker cache to vehicle-fuel-tracker-v1.5.4-r4 and precached both new background assets.
+- No localStorage keys, saved fuel records, profile data, or backup data are cleared, renamed, or migrated.
+
+Deployment note: upload every file in the ZIP, including both .webp background assets, to the same repository root as index.html.
