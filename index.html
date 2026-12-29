@@ -449,13 +449,46 @@ body{
 .profile-header .profile-info{display:none}
 @media(min-width:600px){.dashboard-brand{margin-bottom:14px}}
 
+
+/* v1.5.5: compact racing instrument cluster and upper-right profile */
+header{display:block;padding:12px 2px 13px!important}
+.profile-head-wrap{position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-height:66px;padding:7px 2px 13px!important;margin-bottom:13px!important;border-bottom:1px solid #59636d!important;background:linear-gradient(90deg,transparent,#111a22aa,transparent)!important}
+.dashboard-brand{margin:0 auto!important;gap:0!important}
+.dashboard-brand strong{font-size:clamp(19px,5vw,25px)!important;letter-spacing:.08em!important}
+.dashboard-brand span{font-size:10px!important}
+.dashboard-brand small{position:absolute;left:8px;top:10px;margin:0!important}
+.profile-head-wrap .profile-header{position:absolute!important;right:4px!important;top:1px!important;width:auto!important;flex:0 0 auto!important;align-self:auto!important;padding:0!important;border:0!important;background:transparent!important}
+.profile-header .profile-info{display:none!important}
+.avatar-edit-wrap{width:54px!important;height:54px!important;flex:0 0 54px!important}
+.avatar-edit-wrap .avatar{width:54px!important;height:54px!important;border-radius:50%!important;border:2px solid #aeb9c3!important;box-shadow:0 0 0 3px #25313b,0 0 13px #e13d3d77!important;background:#17232d!important}
+.avatar-pencil{right:-3px!important;bottom:-2px!important;width:21px!important;height:21px!important;border-radius:50%!important;background:#35e27c!important;color:#07140c!important;border:2px solid #14221b!important;font-size:13px!important}
+.instrument-panel{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(132px,1.12fr) minmax(0,1fr)!important;align-items:center!important;gap:7px!important;min-height:250px!important;padding:24px 13px 20px!important;margin:0 0 13px!important;border:1px solid #8c98a3!important;border-radius:24px!important;border-left:3px solid #ef4c54!important;background:linear-gradient(90deg,rgba(5,10,16,.88),rgba(5,10,16,.56) 48%,rgba(5,10,16,.88)),url("fuel-economy-gauge-background.webp") center/100% 100% no-repeat!important;box-shadow:inset 0 1px 0 #ffffff2b,0 8px 22px #0009!important;overflow:hidden}
+.instrument-panel:before{content:"";position:absolute;left:8%;right:8%;top:8px;height:7px;border-radius:9px;background:linear-gradient(90deg,#1edc68 0 12%,#a9e94a 12% 24%,#e4d943 24% 34%,#ed454b 34% 100%);box-shadow:0 0 10px #ef454b77}
+.instrument-side{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:19px;min-width:0}
+.instrument-metric{display:flex;align-items:center;gap:7px;min-width:0}
+.metric-icon{flex:0 0 20px;color:#aebbc6;font-size:19px;text-align:center;text-shadow:0 0 7px #fff4}
+.metric-label{font-size:clamp(8px,1.8vw,10px);line-height:1.25;color:#c2ccd5;text-transform:uppercase;letter-spacing:.035em}
+.instrument-metric strong{display:block;margin-top:3px;font-size:clamp(11px,2.6vw,15px);font-weight:650;color:#f0f3f5;white-space:nowrap}
+.economy-gauge{position:relative;z-index:1;min-width:0;aspect-ratio:1/1;border-radius:50%;border:5px solid #68747e;outline:1px solid #c0c8cf66;background:radial-gradient(circle,#10171e 0 65%,#202b34 66% 72%,#0a1016 73%);box-shadow:0 0 0 4px #161f28,0 0 16px #000,inset 0 0 18px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 3px}
+.economy-gauge:before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px dashed #d94a51;opacity:.8}
+.gauge-title{font-size:clamp(7px,1.7vw,9px);letter-spacing:.05em;color:#d5dce2;white-space:nowrap}
+.economy-gauge .hero-value{font-size:clamp(29px,7vw,43px)!important;font-weight:800!important;line-height:1.05;margin:7px 0 0!important;color:#35e27c!important;text-shadow:0 0 12px #35e27c66!important}
+.gauge-unit{font-size:12px;color:#d4dce3;font-weight:700;margin-top:2px}
+.economy-gauge .hero-note{max-width:100%;font-size:clamp(7px,1.7vw,9px)!important;line-height:1.2;text-align:center;margin-top:7px;color:#8df0ae!important}
+.instrument-panel .add-fill{margin:0!important;width:100%;padding:8px 5px!important;font-size:9px!important;white-space:nowrap}
+.stats{grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0 0 12px!important}
+.stats .stat{min-height:88px!important;padding:12px!important;border-radius:15px!important}
+.stats .stat-value{font-size:clamp(16px,3.6vw,22px)!important}
+@media(max-width:380px){.instrument-panel{grid-template-columns:minmax(0,1fr) minmax(112px,1.05fr) minmax(0,1fr)!important;gap:4px!important;padding-left:8px!important;padding-right:8px!important;min-height:220px!important}.instrument-side{gap:14px}.metric-icon{display:none}.instrument-metric strong{font-size:10px}.gauge-title{font-size:6px}.economy-gauge .hero-value{font-size:27px!important}}
+@media(min-width:600px){.instrument-panel{min-height:280px!important;padding-left:24px!important;padding-right:24px!important}.instrument-side{gap:25px}.metric-label{font-size:11px}.instrument-metric strong{font-size:16px}}
+
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
-      <div class="dashboard-brand" aria-label="Fuel Tracker Toyota Raize"><strong>FUEL TRACKER</strong><span>TOYOTA RAIZE</span><small>v1.5.4</small></div>
+      <div class="dashboard-brand" aria-label="Fuel Tracker Toyota Raize"><strong>FUEL TRACKER</strong><span>TOYOTA RAIZE</span><small>v1.5.5</small></div>
       <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
         <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
@@ -463,15 +496,28 @@ body{
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-top"><div class="hero-label">Latest fuel economy</div><button type="button" class="add-fill" id="startBtn">＋ Add Fill-Up</button></div>
-    <div class="hero-value" id="latestEconomy">— km/L</div>
-    <div class="hero-note" id="economyNote">Calculated after a subsequent full-tank refill</div>
+  <section class="hero instrument-panel" aria-label="Latest fuel economy dashboard">
+    <div class="instrument-side instrument-left">
+      <div class="instrument-metric"><span class="metric-icon">▣</span><div><div class="metric-label">Fuel Cost</div><strong id="latestFuelCost">₱0.00</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon">◢</span><div><div class="metric-label">Total Distance</div><strong id="totalDistance">0.00 km</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon">◉</span><div><div class="metric-label">Odometer</div><strong id="latestOdo">— km</strong></div></div>
+    </div>
+    <div class="economy-gauge">
+      <div class="gauge-title">LATEST FUEL ECONOMY</div>
+      <div class="hero-value" id="latestEconomy">—</div>
+      <div class="gauge-unit">km/L</div>
+      <div class="hero-note" id="economyNote">Awaiting a subsequent full-tank refill</div>
+    </div>
+    <div class="instrument-side instrument-right">
+      <div class="instrument-metric"><span class="metric-icon">▣</span><div><div class="metric-label">Fuel Quantity</div><strong id="latestFuelQuantity">0.00 L</strong></div></div>
+      <div class="instrument-metric"><span class="metric-icon">◉</span><div><div class="metric-label">Fuel Price / L</div><strong id="latestFuelPrice">₱0.00</strong></div></div>
+      <button type="button" class="add-fill" id="startBtn">＋ ADD FUEL</button>
+    </div>
   </section>
 
   <section class="stats">
-    <div class="stat"><div class="stat-label">Latest odometer</div><div class="stat-value" id="latestOdo">— km</div></div>
-    <div class="stat"><div class="expense-head"><div class="stat-label">Total fuel expenses</div><select id="distanceRange" aria-label="Expense and graph date range"><option value="month">This Month</option><option value="year">This Year</option><option value="all" selected>All Time</option></select></div><div class="stat-value" id="monthTotal">₱0.00</div><div class="muted" id="monthCount" style="margin-top:4px">0 refills</div></div>
+    <div class="stat"><div class="stat-label">Average Economy</div><div class="stat-value" id="averageEconomy">— km/L</div></div>
+    <div class="stat"><div class="expense-head"><div class="stat-label">Total Fuel Expenses</div><select id="distanceRange" aria-label="Expense and graph date range"><option value="month">This Month</option><option value="year">This Year</option><option value="all" selected>All Time</option></select></div><div class="stat-value" id="monthTotal">₱0.00</div><div class="muted" id="monthCount" style="margin-top:4px">0 refills</div></div>
   </section>
 
   <div class="section-head"><h2>Distance Between Fill-Ups</h2><span class="muted" id="graphRangeLabel">All Time</span></div>
@@ -571,7 +617,7 @@ body{
 <button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.5.4';
+const APP_VERSION='1.5.5';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -627,8 +673,15 @@ function render(){
   const all=sorted(), last=all[all.length-1];
   $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
   const econ=last?economyFor(last):null;
-  $('latestEconomy').textContent=econ?econ.toFixed(2)+' km/L':'— km/L';
-  $('economyNote').textContent=econ?'Based on the latest full-tank refill':'Calculated after a subsequent full-tank refill';
+  $('latestEconomy').textContent=econ?econ.toFixed(2):'—';
+  $('economyNote').textContent=econ?'GREAT ECONOMY!':'Calculated after a subsequent full-tank refill';
+  const first=all[0], distance=first&&last?Math.max(0,Number(last.odo)-Number(first.odo)):0;
+  $('totalDistance').textContent=first&&last?distance.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+' km':'— km';
+  $('latestFuelCost').textContent=last?money(Number(last.liters)*Number(last.price)):'₱0.00';
+  $('latestFuelQuantity').textContent=last?Number(last.liters).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+' L':'0.00 L';
+  $('latestFuelPrice').textContent=last?money(last.price):'₱0.00';
+  const validEconomies=all.map(economyFor).filter(v=>Number.isFinite(v)&&v>0);
+  $('averageEconomy').textContent=validEconomies.length?(validEconomies.reduce((a,b)=>a+b,0)/validEconomies.length).toFixed(2)+' km/L':'— km/L';
   $('recordCount').textContent=`${entries.length} record${entries.length===1?'':'s'}`;
   renderDistanceChart(all);
   const hist=$('history');
