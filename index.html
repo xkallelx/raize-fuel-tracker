@@ -482,16 +482,35 @@ header{display:block;padding:12px 2px 13px!important}
 @media(max-width:380px){.instrument-panel{grid-template-columns:minmax(0,1fr) minmax(112px,1.05fr) minmax(0,1fr)!important;gap:4px!important;padding-left:8px!important;padding-right:8px!important;min-height:220px!important}.instrument-side{gap:14px}.metric-icon{display:none}.instrument-metric strong{font-size:10px}.gauge-title{font-size:6px}.economy-gauge .hero-value{font-size:27px!important}}
 @media(min-width:600px){.instrument-panel{min-height:280px!important;padding-left:24px!important;padding-right:24px!important}.instrument-side{gap:25px}.metric-label{font-size:11px}.instrument-metric strong{font-size:16px}}
 
+
+/* BETA profile identity panel: framed portrait + vehicle registration details */
+.profile-head-wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:11px!important;min-height:0!important;padding:7px 2px 14px!important;margin-bottom:13px!important}
+.dashboard-brand{position:relative!important;width:100%!important;margin:0 auto!important;padding:2px 0 5px!important}
+.dashboard-brand small{left:0!important;top:0!important;color:#79f0a5!important;border-color:#3c9c66!important;background:#0b2117!important;font-weight:900!important;letter-spacing:.18em!important}
+.profile-head-wrap .profile-header{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;width:100%!important;min-width:0!important;min-height:91px!important;padding:10px 13px!important;border:1px solid #8996a2!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(43,55,66,.96),rgba(9,15,22,.98) 58%,rgba(22,31,39,.98))!important;box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 3px #111a22,0 6px 16px #0008!important;text-align:left!important;cursor:pointer!important;overflow:visible!important}
+.profile-header:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff18;border-radius:12px;pointer-events:none}
+.profile-header .profile-info{display:flex!important;flex:1!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;gap:3px!important}
+.avatar-edit-wrap{position:relative!important;width:68px!important;height:68px!important;flex:0 0 68px!important;padding:3px!important;border-radius:13px!important;background:linear-gradient(135deg,#f0f3f5,#77838e 28%,#e0e5e9 52%,#596570 76%,#d5dce1)!important;box-shadow:0 0 0 2px #111820,0 0 0 3px #9ba7b1,0 4px 10px #0009!important}
+.avatar-edit-wrap .avatar{width:100%!important;height:100%!important;border-radius:9px!important;border:1px solid #26333e!important;box-shadow:inset 0 0 0 1px #ffffff20!important;font-size:25px!important}
+.avatar-edit-wrap .avatar img{border-radius:8px!important}
+.profile-header .profile-name{display:block!important;font-size:clamp(14px,3.5vw,18px)!important;line-height:1.15!important;font-weight:850!important;color:#f1f5f8!important;letter-spacing:.01em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.profile-header .profile-car{display:block!important;margin:0!important;color:#aebdca!important;font-size:clamp(11px,2.8vw,13px)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:.035em!important;text-transform:uppercase!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.profile-plate{display:inline-flex!important;align-self:flex-start!important;max-width:100%!important;margin-top:3px!important;padding:3px 8px!important;border:1px solid #9da9b3!important;border-radius:5px!important;background:linear-gradient(180deg,#e8edf0,#bfc8ce)!important;color:#111a20!important;font-size:10px!important;font-weight:900!important;letter-spacing:.13em!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.profile-open-hint{position:absolute!important;right:12px!important;bottom:7px!important;color:#7ee6a3!important;font-size:8px!important;font-weight:850!important;letter-spacing:.12em!important}
+.avatar-pencil{right:-7px!important;bottom:-6px!important;width:23px!important;height:23px!important;border:2px solid #d3dbe0!important;box-shadow:0 2px 7px #000b!important;z-index:3!important}
+@media(max-width:360px){.profile-open-hint{font-size:7px!important;right:8px!important}.profile-header .profile-name{font-size:13px!important}.profile-header .profile-car{font-size:10px!important}.avatar-edit-wrap{width:60px!important;height:60px!important;flex-basis:60px!important}}
+
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
-      <div class="dashboard-brand" aria-label="Fuel Tracker Toyota Raize"><strong>FUEL TRACKER</strong><span>TOYOTA RAIZE</span><small>v1.5.5</small></div>
-      <div class="profile-header" id="headerProfileBtn" aria-label="Personal profile">
+      <div class="dashboard-brand" aria-label="Fuel Tracker Toyota Raize"><strong>FUEL TRACKER</strong><span>TOYOTA RAIZE</span><small>BETA</small></div>
+      <div class="profile-header" id="headerProfileBtn" role="button" tabindex="0" aria-label="Vehicle and personal profile. Tap to edit">
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">R</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
-        <div class="profile-info"><div class="profile-car" id="profileCarDisplay">Vehicle brand · Model · Plate no.</div><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-tagline">Your refuels, costs and fuel economy.</div></div>
+        <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-car" id="profileCarDisplay">Car brand · Model</div><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
+        <span class="profile-open-hint" aria-hidden="true">EDIT PROFILE ›</span>
       </div>
     </div>
   </header>
@@ -537,7 +556,7 @@ header{display:block;padding:12px 2px 13px!important}
     <div class="update-message" id="updateMessage">A newer version is ready to install.</div>
     <button class="secondary" id="applyUpdateBtn" style="width:100%;background:#70d6a2;color:#092018;border:0">Update Now</button>
   </section>
-  <div class="app-version" id="appVersion">Fuel Tracker · Version 1.5.4</div>
+  <div class="app-version" id="appVersion">Fuel Tracker · BETA</div>
 </div>
 
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -569,7 +588,7 @@ header{display:block;padding:12px 2px 13px!important}
       <button type="button" class="settings-action-btn install" id="installBtn">Install app</button>
     </div>
     <div class="settings-description">Scheduled backups are prepared when the app is open. Your browser requires you to approve or trigger file downloads.</div>
-    <div class="settings-version">Fuel Tracker · Version 1.5.4</div>
+    <div class="settings-version">Fuel Tracker · BETA TEST BUILD</div>
     <div class="settings-footer"><button type="button" class="secondary" id="settingsBackBtn">Back to Home</button><button type="button" class="primary" id="settingsSaveBtn">Save Settings</button></div>
   </div>
 </section>
@@ -617,7 +636,7 @@ header{display:block;padding:12px 2px 13px!important}
 <button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.5.5';
+const APP_VERSION='1.5.6-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -631,7 +650,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
 function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));renderProfile()}
-function renderProfile(){const name=profile.name||'Your name',vehicle=profile.vehicle||'Car brand · Model',plate=profile.plateNumber?` · ${profile.plateNumber}`:' · Plate no.';const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=vehicle+plate;avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
+function renderProfile(){const name=profile.name||'Your name',vehicle=profile.vehicle||'Car brand · Model',plate=profile.plateNumber||'PLATE NO. NOT SET';const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=vehicle;$('profilePlateDisplay').textContent=plate.toUpperCase();avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:esc((name.trim()[0]||'R').toUpperCase())}
 function money(n){return '₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
 function sorted(){return [...entries].sort((a,b)=>new Date(a.date)-new Date(b.date))}
@@ -750,7 +769,7 @@ $('profileForm').onsubmit=async ev=>{
  try{saveProfile();closeProfile()}catch(err){alert('Could not save the profile. The picture may be too large; please choose a smaller image.');}
 };
 function resizeProfilePhoto(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Invalid image'));img.onload=()=>{const max=512,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
-$('quickPhotoBtn').onclick=()=> $('quickPhotoInput').click();
+$('headerProfileBtn').onclick=()=>openAccount();$('headerProfileBtn').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openAccount()}};$('quickPhotoBtn').onclick=ev=>{ev.stopPropagation();$('quickPhotoInput').click()};
 $('quickPhotoInput').addEventListener('change',async()=>{const file=$('quickPhotoInput').files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');$('quickPhotoInput').value='';return}try{profile.photo=await resizeProfilePhoto(file);saveProfile();}catch(err){alert('Could not update the profile picture. Please try another image.')}finally{$('quickPhotoInput').value=''}});
 function createCsvBlob(){
  const cols=['date','station','odometer_km','liters','price_per_liter_php','total_php','fuel_product','refill_type'];
@@ -804,7 +823,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.4',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.5.6-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;

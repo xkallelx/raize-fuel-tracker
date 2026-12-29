@@ -55,3 +55,15 @@ Dashboard background update (v1.5.5-r4)
 - No localStorage keys, saved fuel records, profile data, or backup data are cleared, renamed, or migrated.
 
 Deployment note: upload every file in the ZIP, including both .webp background assets, to the same repository root as index.html.
+
+BETA profile identity update
+- The dashboard now shows a framed profile photo with a metallic surround and a green edit-photo control.
+- The profile identity panel displays the saved display name, vehicle brand/model, and plate number. Missing details use clear placeholders.
+- Tap the profile panel to open Account and edit the profile; the pencil control changes only the photo.
+- The header and footer now identify this as a BETA test build rather than showing a public-facing version number.
+- Internal cache/build identifiers are advanced to refresh installed copies; the visible app branding remains BETA.
+- Existing raizeFuelProfileV1 and raizeFuelEntriesV1 localStorage data and fuel-economy calculations remain unchanged.
+
+Deployment
+- Extract the ZIP and replace all files in the deployed app root, including sw.js and the image assets.
+- Open the app online once so the BETA service worker can install. If an installed copy still shows the old layout, fully close and reopen it while online.
