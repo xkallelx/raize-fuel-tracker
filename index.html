@@ -605,6 +605,15 @@ header{display:block;padding:12px 2px 13px!important}
 :root[data-theme="light"] #fuelForm{background:#fff!important}
 :root[data-theme="light"] #fuelForm :is(h2,label),:root[data-theme="light"] #logForm :is(h2,label){color:#17212a!important}
 :root[data-theme="light"] #fuelForm :is(input,select){background:#f7f9fb!important;color:#17212a!important;border-color:#9aa7b4!important}
+.file-chip{display:block;max-width:100%;margin-top:8px;padding:7px 10px;font-size:12px;text-align:left;overflow-wrap:anywhere;border:1px solid #5b6773;border-radius:8px;background:#101923;color:#f2f5f7}
+.kept-file{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;overflow-wrap:anywhere}.kept-file span{min-width:0}.kept-file button{font-size:11px;padding:6px 10px}
+#logFiles{max-width:100%;font-size:13px}
+#fileOverlay{z-index:45}#fileOverlay .sheet{max-height:92vh;overflow-y:auto}#fileTitle{font-size:15px;overflow-wrap:anywhere;min-width:0}
+#filePreview img{display:block;max-width:100%;margin:0 auto}#filePreview p{font-size:13px;line-height:1.5}
+.file-actions{display:flex;gap:8px;margin-top:14px}.file-actions>*{flex:1;text-align:center;padding:12px 6px;border:1px solid #5b6773;border-radius:10px;background:#101923;color:#fff;font-size:14px;font-weight:800;text-decoration:none}.file-actions>[hidden]{display:none}
+:root[data-theme="light"] .file-chip,:root[data-theme="light"] .file-actions>*{background:#f7f9fb!important;color:#17212a!important;border-color:#9aa7b4!important}
+:root[data-theme="light"] #fileOverlay .sheet{background:#fff!important;color:#17212a!important}
+:root[data-theme="light"] #fileOverlay .sheet-head{background:transparent!important}:root[data-theme="light"] #fileTitle,:root[data-theme="light"] #logForm .kept-file{color:#17212a!important}
   </style>
 </head>
 <body>
@@ -781,17 +790,25 @@ header{display:block;padding:12px 2px 13px!important}
   </form>
 </div>
 
+<div class="overlay" id="fileOverlay">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="fileTitle"></h2><button type="button" class="secondary" id="fileCloseBtn">Close</button></div>
+    <div id="filePreview"></div>
+    <div class="file-actions"><a id="fileOpen" target="_blank" rel="noopener">Open</a><a id="fileDownload">Download</a><button type="button" id="fileShare">Share</button></div>
+  </div>
+</div>
+
 <nav class="bottom-nav" aria-label="Primary navigation">
 <button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.7.1-beta';
+const APP_VERSION='1.8.0-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
-  Shell:['Shell FuelSave Gasoline','Shell V-Power Gasoline','Shell FuelSave Diesel','Shell V-Power Diesel'],
+  Shell:['Shell FuelSave Gasoline','Shell V-Power Gasoline','Shell V-Power Racing','Shell FuelSave Diesel','Shell V-Power Diesel'],
   Caltex:['Caltex Silver with Techron','Caltex Platinum with Techron','Caltex Diesel with Techron','Caltex Power Diesel with Techron'],
-  Petron:['Petron Xtra Advance Gasoline','Petron Blaze 100 Gasoline','Petron Turbo Diesel','Petron Diesel Max']
+  Petron:['Petron Xtra Advance Gasoline','Petron XCS','Petron Blaze 100 Gasoline','Petron Turbo Diesel','Petron Diesel Max']
 };
 let entries=load(), deferredPrompt=null, profile=loadProfile();
 const $=id=>document.getElementById(id);
@@ -899,9 +916,32 @@ function renderLog(){
   $('logBody').innerHTML=top+`<button type="button" class="primary log-add" data-act="add">＋ ${add}</button>`+(list.length?list.map(r=>{
     const due=logTab!=='expense'&&latest.has(r.id)?dueOf(r):'';
     const lines=[r.date&&fmtDay(r.date),r.odo!==''&&r.odo!=null&&Number(r.odo).toLocaleString('en-PH')+' km',logTab==='document'?'Expires '+fmtDay(r.nextDate):(r.nextDate||r.nextKm)&&'Next: '+[fmtDay(r.nextDate),r.nextKm&&Number(r.nextKm).toLocaleString('en-PH')+' km'].filter(Boolean).join(' or '),r.notes].filter(Boolean);
-    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small></div><div class="log-side">${r.amount?`<b>${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):'<p class="stats-empty">Nothing recorded yet for this vehicle.</p>');
+    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small>${(r.files||[]).map(f=>`<button type="button" class="file-chip" data-act="view" data-id="${esc(r.id)}" data-file="${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}</div><div class="log-side">${r.amount?`<b>${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):'<p class="stats-empty">Nothing recorded yet for this vehicle.</p>');
 }
 function openLogbook(tab){logTab=tab||logTab;renderLog();showSubpage('logPage')}
+const FILE_TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+const MAX_FILE=10*1024*1024, MAX_FILES=5;
+let keptFiles=[], savingLog=false, viewUrl='';
+function fileStore(mode,run){return new Promise((done,fail)=>{const open=indexedDB.open('fuelFiles',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('files');open.onerror=()=>fail(open.error);
+  open.onsuccess=()=>{const db=open.result,tx=db.transaction('files',mode),req=run(tx.objectStore('files'));tx.oncomplete=()=>{db.close();done(req?.result)};tx.onabort=tx.onerror=()=>{db.close();fail(tx.error)}}})}
+const deleteFiles=list=>list.length?fileStore('readwrite',s=>{list.forEach(f=>s.delete(f.id))}).catch(()=>{}):Promise.resolve();
+const extOf=name=>name.split('.').pop().toLowerCase();
+function renderKept(){$('logFileList').innerHTML=keptFiles.map(f=>`<div class="kept-file"><span>📎 ${esc(f.name)}</span><button type="button" class="danger" data-remove="${esc(f.id)}">Remove</button></div>`).join('')}
+async function viewFile(meta){
+  let blob;try{blob=await fileStore('readonly',s=>s.get(meta.id))}catch{}
+  if(!blob){alert('This file is no longer on this device.');return}
+  closeFileView();viewUrl=URL.createObjectURL(blob);
+  const image=blob.type.startsWith('image/')&&blob.type!=='image/heic', pdf=blob.type==='application/pdf';
+  $('fileTitle').textContent=meta.name;
+  $('filePreview').innerHTML=image?`<img src="${viewUrl}" alt="${esc(meta.name)}">`:`<p>${pdf?'Tap Open to view this PDF. If nothing opens, use Download.':'This file type opens in another app. Use Download or Share.'}</p>`;
+  $('fileOpen').href=viewUrl;$('fileOpen').hidden=!pdf;
+  $('fileDownload').href=viewUrl;$('fileDownload').download=meta.name;
+  const file=new File([blob],meta.name,{type:blob.type});
+  $('fileShare').hidden=!navigator.canShare?.({files:[file]});$('fileShare').onclick=()=>navigator.share({files:[file]}).catch(()=>{});
+  $('fileOverlay').classList.add('show');
+}
+function closeFileView(){$('fileOverlay').classList.remove('show');$('filePreview').innerHTML='';if(viewUrl)URL.revokeObjectURL(viewUrl);viewUrl=''}
 function openLogForm(r=null){
   logEditId=r?.id||'';
   const f=(id,label,type,value,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" ${extra}>`;
@@ -915,16 +955,40 @@ function openLogForm(r=null){
   // Names used before are listed too, so a repeat service clears the old reminder.
   fillCombo('logTitle',unique([...titles,...logbook.filter(x=>x.type===logTab).map(x=>x.title)]),r?.title||'');
   bindCombo('logTitle');
+  keptFiles=[...(r?.files||[])];
+  if(logTab==='document'){
+    $('logFields').insertAdjacentHTML('beforeend',`<label for="logFiles">Attach files (image, PDF, Word)</label><div id="logFileList"></div><input id="logFiles" type="file" multiple accept="${Object.keys(FILE_TYPES).map(x=>'.'+x).join(',')}"><p class="about-note">Up to ${MAX_FILES} files, 10 MB each. Files stay on this device only and are not in the CSV backup.</p>`);
+    renderKept();
+    $('logFileList').onclick=ev=>{const b=ev.target.closest('[data-remove]');if(b){keptFiles=keptFiles.filter(f=>f.id!==b.dataset.remove);renderKept()}};
+  }
   $('logFormTitle').textContent=(r?'Edit ':'New ')+{service:'service',document:'document',expense:'expense'}[logTab];
   $('logOverlay').classList.add('show');
 }
 function closeLogForm(){$('logOverlay').classList.remove('show')}
-function saveLogForm(ev){
+async function saveLogForm(ev){
   ev.preventDefault();
+  if(savingLog)return;
   const v=id=>$(id)?.value.trim()??'', num=id=>v(id)===''?'':Number(v(id)), old=logbook.find(r=>r.id===logEditId);
   if(!v('logTitle')){alert('Enter a name.');return}
   const r={id:logEditId||crypto.randomUUID(),type:logTab,vehicleId:old?.vehicleId||activeVehicle().id,title:v('logTitle'),date:v('logDate'),odo:num('logOdo'),amount:num('logAmount'),nextDate:v('logNextDate'),nextKm:num('logNextKm'),notes:v('logNotes')};
-  if(commitLog(old?logbook.map(x=>x.id===r.id?r:x):[...logbook,r])){closeLogForm();renderLog();renderDue()}
+  const picked=[...($('logFiles')?.files||[])];
+  if(picked.some(f=>!FILE_TYPES[extOf(f.name)])){alert('Attach only images, PDF or Word files.');return}
+  if(picked.some(f=>f.size>MAX_FILE)){alert('Each file must be 10 MB or smaller.');return}
+  if(keptFiles.length+picked.length>MAX_FILES){alert(`Attach up to ${MAX_FILES} files per record.`);return}
+  // The type is set from the extension so a mislabelled file is never run as a web page.
+  const added=picked.map(f=>({meta:{id:crypto.randomUUID(),name:f.name,size:f.size},blob:new Blob([f],{type:FILE_TYPES[extOf(f.name)]})}));
+  savingLog=true;
+  try{
+    if(added.length){
+      try{await fileStore('readwrite',s=>{added.forEach(a=>s.put(a.blob,a.meta.id))})}catch{alert('Could not save the file: not enough storage. Nothing was changed.');return}
+      navigator.storage?.persist?.().catch(()=>{});
+    }
+    const files=[...keptFiles,...added.map(a=>a.meta)];if(files.length)r.files=files;
+    const latest=logbook.find(x=>x.id===r.id);
+    if(!commitLog(latest?logbook.map(x=>x.id===r.id?r:x):[...logbook,r])){await deleteFiles(added.map(a=>a.meta));return}
+    await deleteFiles((old?.files||[]).filter(f=>!files.some(k=>k.id===f.id)));
+    closeLogForm();renderLog();renderDue();
+  }finally{savingLog=false}
 }
 function render(){
   const all=sorted(), last=all[all.length-1];
@@ -952,9 +1016,9 @@ function localDateValue(d=new Date()){d=new Date(d);d.setMinutes(d.getMinutes()-
 const unique=a=>[...new Set(a.filter(Boolean))];
 const OTHER='__other__';
 function showOther(id,on){const i=$(id);i.hidden=!on;i.required=on}
-function fillCombo(id,list,value){
+function fillCombo(id,list,value,allowOther=true){
   const known=list.includes(value), sel=$(id+'Select');
-  sel.innerHTML='<option value="">Select…</option>'+list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+`<option value="${OTHER}">Other (type it)</option>`;
+  sel.innerHTML='<option value="">Select…</option>'+list.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+(allowOther?`<option value="${OTHER}">Other (type it)</option>`:'');
   sel.value=known?value:value?OTHER:'';
   $(id).value=value;showOther(id,!known&&!!value);
 }
@@ -965,15 +1029,21 @@ function updateSuggestions(station=$('station').value.trim(),fuel=$('fuelType').
   fillCombo('station',unique([...entries.map(e=>e.station),'Shell','Caltex','Petron','BP','Esso','Chevron','TotalEnergies']).filter(x=>x!=='Other'),station);
   fillFuel(station,fuel);
 }
+// Shell, Petron and Caltex list only their own products. Other stations offer past entries plus "Other".
+let editingEntry=null;
 function fillFuel(station,fuel){
-  fillCombo('fuelType',unique([...entries.filter(e=>e.station===station).map(e=>e.fuelType),...(FUEL_PRODUCTS[station]||[]),'Gasoline 91','Gasoline 95','Gasoline 98','Diesel','Premium Diesel']),fuel);
+  const brand=FUEL_PRODUCTS[station];
+  if(!brand){fillCombo('fuelType',unique(entries.filter(e=>e.station===station).map(e=>e.fuelType)),fuel);return}
+  // An older record keeps its saved fuel name while being edited.
+  const list=unique([...brand,editingEntry?.station===station?editingEntry.fuelType:'']);
+  fillCombo('fuelType',list,list.includes(fuel)?fuel:'',false);
 }
 bindCombo('station',()=>fillFuel($('station').value,$('fuelType').value));
 bindCombo('fuelType');
 $('station').addEventListener('change',()=>{if($('fuelTypeSelect').value!==OTHER)fillFuel($('station').value.trim(),$('fuelType').value.trim())});
 function openForm(e=null){
   $('fuelForm').reset();$('editId').value=e?.id||'';$('formTitle').textContent=(e?'Edit fuel entry':'New fuel entry')+(vehicles.list.length>1?' · '+vehicleLabel(activeVehicle()):'');
-  updateSuggestions(e?.station||'',e?.fuelType||'');$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
+  editingEntry=e;updateSuggestions(e?.station||'',e?.fuelType||'');$('odo').value=e?.odo??'';$('liters').value=e?.liters??'';$('price').value=e?.price??'';
   $('refillType').value=e?.refillType||'';$('date').value=e?localDateValue(new Date(e.date)):localDateValue();
   $('overlay').classList.add('show');
 }
@@ -1157,7 +1227,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.7.1-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.8.0-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1191,7 +1261,12 @@ $('bottomLogBtn').onclick=()=>openLogbook();
 $('dueAlert').onclick=()=>openLogbook($('dueAlert').dataset.tab);
 document.querySelectorAll('.log-tabs button').forEach(b=>b.onclick=()=>{logTab=b.dataset.tab;renderLog()});
 $('logBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const r=logbook.find(x=>x.id===b.dataset.id);
- if(b.dataset.act==='add')openLogForm();else if(b.dataset.act==='edit'&&r)openLogForm(r);else if(r&&confirm('Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){renderLog();renderDue()}});
+ if(b.dataset.act==='add')openLogForm();
+ else if(!r)return;
+ else if(b.dataset.act==='view'){const f=r.files.find(f=>f.id===b.dataset.file);if(f)viewFile(f)}
+ else if(b.dataset.act==='edit')openLogForm(r);
+ else if(confirm(r.files?.length?'Delete this record and its attached files?':'Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){deleteFiles(r.files||[]);renderLog();renderDue()}});
+$('fileCloseBtn').onclick=closeFileView;
 $('logForm').onsubmit=saveLogForm;$('logCloseBtn').onclick=$('logCancelBtn').onclick=closeLogForm;
 $('aboutVersion').textContent=APP_VERSION.replace('-beta','');
 $('navAbout').onclick=()=>showSubpage('aboutPage');

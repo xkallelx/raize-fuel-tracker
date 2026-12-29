@@ -115,3 +115,9 @@ BETA r8 update (build 1.7.1-beta)
 - New About page in the menu with the version number.
 - Service-worker cache: vehicle-fuel-tracker-beta-r8. No data changes.
 
+BETA r9 update (build 1.8.0-beta)
+- Shell, Petron and Caltex show only their own fuel products (added Shell V-Power Racing and Petron XCS). Generic grades removed; other stations use "Other (type it)".
+- Documents accept attached images, PDF and Word files (IndexedDB "fuelFiles", 5 files per record, 10 MB each).
+- Attached files are NOT included in the CSV backup.
+- Service-worker cache: vehicle-fuel-tracker-beta-r9.
+
