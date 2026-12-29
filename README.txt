@@ -89,3 +89,9 @@ BETA r4 update (build 1.6.0-beta)
 - New localStorage keys: fuelVehiclesV1, fuelCurrencyV1. Existing keys are unchanged.
 - You may delete icon-192.png, icon-512.png, icon-192-v154.png and icon-512-v154.png from the repository.
 
+BETA r5 update (build 1.6.1-beta)
+- Removed the Distance Between Fill-Ups graph. Fuel history is unchanged.
+- Vehicle picker moved into the profile card; "Add another vehicle" moved to Account.
+- Settings buttons no longer float over the settings list.
+- Service-worker cache: vehicle-fuel-tracker-beta-r5. No data changes.
+

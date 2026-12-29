@@ -532,8 +532,7 @@ header{display:block;padding:12px 2px 13px!important}
   /* Main background: fixed layer (background-attachment:fixed is unreliable on phones) with a light tint only */
 :root:not([data-theme="light"]) body{background:transparent!important}
 :root:not([data-theme="light"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("main-background.webp") center top/cover no-repeat}
-  .vehicle-bar{display:flex;gap:8px;margin:0 0 12px}.vehicle-bar select{flex:1;min-width:0}.vehicle-bar button{white-space:nowrap}
-/* Light mode: solid light page, white cards, dark text. Profile card and gauge stay dark by design. */
+  /* Light mode: solid light page, white cards, dark text. Profile card and gauge stay dark by design. */
 :root[data-theme="light"],:root[data-theme="light"] body{background:#eef2f6!important}
 :root[data-theme="light"]{--text:#17212a;--muted:#4a5866;--line:#c5ced8;--panel:#fff}
 :root[data-theme="light"] body{color:#17212a}
@@ -545,9 +544,14 @@ header{display:block;padding:12px 2px 13px!important}
 :root[data-theme="light"] :is(.chart-axis,.chart-empty){fill:#3f4c59!important}
 :root[data-theme="light"] .chart-value{fill:#17212a}
 :root[data-theme="light"] .chart-grid{stroke:#d5dce3!important}
-:root[data-theme="light"] :is(.economy-head select,.section-head select,.vehicle-bar select,.vehicle-bar button,.settings-control-row select){background:#fff!important;color:#17212a!important;border:1px solid #9aa7b4!important}
+:root[data-theme="light"] :is(.economy-head select,.section-head select,.settings-control-row select){background:#fff!important;color:#17212a!important;border:1px solid #9aa7b4!important}
 :root[data-theme="light"] .details-link,:root[data-theme="light"] .summary-card strong.good{color:#067a3c!important}
 :root[data-theme="light"] .summary-card svg{stroke:#4a5866}:root[data-theme="light"] .summary-card svg .peso{fill:#4a5866;stroke:none}
+/* Vehicle picker in the profile card */
+.profile-header select.profile-car{width:auto!important;max-width:100%!important;min-height:0!important;align-self:flex-start!important;padding:4px 8px!important;font-family:inherit!important;border:1px solid #5b6773!important;border-radius:7px!important;background:#101923!important;text-overflow:ellipsis}
+/* 3. Settings buttons sit at the end of the list, not floating; all subpages scroll clear of the bottom bar */
+.settings-footer{position:static!important;box-shadow:none!important;margin-top:8px}
+.app-subpage .subpage-content{min-height:0;padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
   </style>
 </head>
 <body>
@@ -557,16 +561,11 @@ header{display:block;padding:12px 2px 13px!important}
       <span class="beta-badge">BETA</span>
       <div class="profile-header" id="headerProfileBtn" role="button" tabindex="0" aria-label="Vehicle and personal profile. Tap to edit">
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Profile picture">👤</div><button type="button" class="avatar-pencil" id="quickPhotoBtn" aria-label="Change profile picture" title="Change profile picture">✎</button><input id="quickPhotoInput" type="file" accept="image/*" hidden></div>
-        <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><div class="profile-car" id="profileCarDisplay">Car brand · Model</div><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
+        <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><select class="profile-car" id="vehicleSelect" aria-label="Vehicle to display"></select><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
         <span class="profile-open-hint" aria-hidden="true">EDIT PROFILE ›</span>
       </div>
     </div>
   </header>
-
-  <div class="vehicle-bar">
-    <select id="vehicleSelect" aria-label="Active vehicle"></select>
-    <button type="button" class="secondary" id="addVehicleBtn">＋ Vehicle</button>
-  </div>
 
   <section class="hero instrument-panel" aria-label="Latest fuel economy dashboard">
     <div class="instrument-side instrument-left">
@@ -605,13 +604,6 @@ header{display:block;padding:12px 2px 13px!important}
     <div class="summary-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><div><span>Total Fuel</span><strong id="totalLiters">0.00</strong><em>Liters</em></div></div>
     <div class="summary-card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text class="peso" x="12" y="16.5" text-anchor="middle">₱</text></svg><div><span>Total Spent</span><strong id="totalSpent">₱0.00</strong></div></div>
     <div class="summary-card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v3H9zM9 11h6M9 15h6"/></svg><div><span>Total Entries</span><strong id="totalEntries">0</strong><em>Records</em></div></div>
-  </section>
-
-  <div class="section-head"><h2>Distance Between Fill-Ups</h2><select id="distanceRange" aria-label="Distance graph date range"><option value="month">This Month</option><option value="year">This Year</option><option value="all" selected>All Time</option></select></div>
-  <section class="panel chart-panel">
-    <div class="chart-summary" id="distanceSummary">Add at least two fuel entries to see your distance history.</div>
-    <div class="chart-scroll"><svg id="distanceChart" viewBox="0 0 680 270" role="img" aria-label="Distance travelled between consecutive fuel entries"></svg></div>
-    <div class="chart-foot muted">Each point shows the odometer difference from the previous recorded fill-up, whether full or partial.</div>
   </section>
 
   <details class="history-details" id="historyDetails">
@@ -680,6 +672,7 @@ header{display:block;padding:12px 2px 13px!important}
       <label for="profilePhoto">Profile picture</label><input id="profilePhoto" type="file" accept="image/*">
       <div class="settings-description">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
       <div class="form-actions"><button type="submit" class="primary">Save Account</button></div>
+      <button type="button" class="secondary" id="addVehicleBtn" style="width:100%;margin-top:10px">＋ Add another vehicle</button>
       <button type="button" class="secondary" id="removeVehicleBtn" style="width:100%;margin-top:10px">Remove this vehicle</button>
     </form>
   </div>
@@ -711,7 +704,7 @@ header{display:block;padding:12px 2px 13px!important}
 <button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon">☰</span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.6.0-beta';
+const APP_VERSION='1.6.1-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -725,7 +718,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{ret
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{return {}}}
 function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));renderProfile()}
-function renderProfile(){const name=profile.name||'Your name',v=activeVehicle();const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profileCarDisplay').textContent=v.name||'Car brand · Model';$('profilePlateDisplay').textContent=(v.plate||'PLATE NO. NOT SET').toUpperCase();avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:(profile.name?esc(profile.name.trim()[0].toUpperCase()):'👤');renderVehicles()}
+function renderProfile(){const name=profile.name||'Your name',v=activeVehicle();const avatar=$('profileAvatar');$('profileNameDisplay').textContent=name;$('profilePlateDisplay').textContent=(v.plate||'PLATE NO. NOT SET').toUpperCase();avatar.innerHTML=profile.photo?`<img src="${profile.photo}" alt="Profile picture">`:(profile.name?esc(profile.name.trim()[0].toUpperCase()):'👤');renderVehicles()}
 function money(n){return new Intl.NumberFormat('en-PH',{style:'currency',currency,currencyDisplay:'narrowSymbol'}).format(Number(n))}
 function fmtDate(s){return new Date(s).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'})}
 const VEHICLES_KEY='fuelVehiclesV1', CURRENCY_KEY='fuelCurrencyV1';
@@ -738,7 +731,7 @@ function saveVehicles(){localStorage.setItem(VEHICLES_KEY,JSON.stringify(vehicle
 const vehicleOf=e=>e.vehicleId||'default';
 function activeVehicle(){return vehicles.list.find(v=>v.id===vehicles.active)||vehicles.list[0]}
 function vehicleLabel(v){return v.name||v.plate||'Vehicle '+(vehicles.list.indexOf(v)+1)}
-function renderVehicles(){vehicles.active=activeVehicle().id;$('vehicleSelect').innerHTML=vehicles.list.map(v=>`<option value="${esc(v.id)}">${esc(vehicleLabel(v))}${v.name&&v.plate?' · '+esc(v.plate):''}</option>`).join('');$('vehicleSelect').value=vehicles.active}
+function renderVehicles(){vehicles.active=activeVehicle().id;$('vehicleSelect').innerHTML=vehicles.list.map(v=>`<option value="${esc(v.id)}">${esc(v.name||v.plate||(vehicles.list.length>1?vehicleLabel(v):'Car brand · Model'))}</option>`).join('');$('vehicleSelect').value=vehicles.active}
 function currencySymbol(){return new Intl.NumberFormat('en-PH',{style:'currency',currency,currencyDisplay:'narrowSymbol'}).formatToParts(0).find(p=>p.type==='currency').value}
 function renderCurrency(){const s=currencySymbol();document.querySelectorAll('.cur').forEach(el=>el.textContent=s);const coin=document.querySelector('.peso');coin.textContent=s;coin.style.fontSize=s.length>1?'7px':''}
 function sorted(){const id=activeVehicle().id;return entries.filter(e=>vehicleOf(e)===id).sort((a,b)=>new Date(a.date)-new Date(b.date))}
@@ -791,24 +784,6 @@ function openStats(){
   $('statsBody').innerHTML=rows.length?`<table class="stats-table"><thead><tr><th>Month</th><th>km/L</th><th>Liters</th><th>Spent</th><th>Fills</th></tr></thead><tbody>${rows.map(([k,l])=>{const v=economyOf(l);return `<tr><td>${monthName(k,{month:'short',year:'numeric'})}</td><td>${v?v.toFixed(2):'—'}</td><td>${two(sumLiters(l))}</td><td>${money(sumCost(l))}</td><td>${l.length}</td></tr>`}).join('')}</tbody></table>`+(()=>{const v=all.map(economyFor).filter(Boolean);const lit=sumLiters(all);return `<dl class="stats-facts"><dt>Best full-tank economy</dt><dd>${v.length?Math.max(...v).toFixed(2)+' km/L':'—'}</dd><dt>Lowest full-tank economy</dt><dd>${v.length?Math.min(...v).toFixed(2)+' km/L':'—'}</dd><dt>Average price per liter</dt><dd>${money(sumCost(all)/lit)}</dd></dl>`})():'<p class="stats-empty">No fuel entries yet.</p>';
   showSubpage('statsPage');
 }
-function renderDistanceChart(all){
-  const svg=$('distanceChart'), summary=$('distanceSummary');
-  const range=$('distanceRange')?.value||'all', now=new Date();
-  const points=all.slice(1).map((e,i)=>({date:e.date,km:Number(e.odo)-Number(all[i].odo),from:Number(all[i].odo),to:Number(e.odo)})).filter(p=>{if(!Number.isFinite(p.km)||p.km<=0)return false;const d=new Date(p.date);if(range==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();if(range==='year')return d.getFullYear()===now.getFullYear();return true});
-  if(!points.length){svg.innerHTML='<text x="340" y="135" text-anchor="middle" class="chart-empty">Distance history will appear after your second entry.</text>';summary.textContent=all.length<2?'No distance intervals available yet.':'No distance intervals in this period.';return}
-  const W=680,H=270,L=48,R=16,T=18,B=48,plotW=W-L-R,plotH=H-T-B;
-  const max=Math.max(...points.map(p=>p.km));
-  const step=Math.max(50,Math.ceil((max*1.12)/4/50)*50), yMax=step*4;
-  const x=i=>points.length===1?L+plotW/2:L+i*plotW/(points.length-1), y=v=>T+plotH-(v/yMax)*plotH;
-  let s='<defs><linearGradient id="distanceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5bd32"/><stop offset="1" stop-color="#f5bd32" stop-opacity="0"/></linearGradient></defs>';
-  for(let n=0;n<=4;n++){const val=n*step, yy=y(val);s+=`<line class="chart-grid" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text class="chart-axis" x="${L-8}" y="${yy+4}" text-anchor="end">${val}</text>`}
-  const coords=points.map((p,i)=>[x(i),y(p.km)]), line=coords.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
-  s+=`<path class="chart-area" d="${line} L ${coords[coords.length-1][0]},${T+plotH} L ${coords[0][0]},${T+plotH} Z"/><path class="chart-line" d="${line}"/>`;
-  coords.forEach((p,i)=>{const d=new Date(points[i].date),label=d.toLocaleDateString('en-PH',{day:'numeric',month:'short'});s+=`<circle class="chart-dot" cx="${p[0]}" cy="${p[1]}" r="5"><title>${label}: ${points[i].km.toLocaleString('en-PH')} km (${points[i].from.toLocaleString('en-PH')} to ${points[i].to.toLocaleString('en-PH')} km)</title></circle>`;if(points.length<=10||i===0||i===points.length-1||i%Math.ceil(points.length/8)===0)s+=`<text class="chart-axis" x="${p[0]}" y="${H-20}" text-anchor="middle">${label}</text>`});
-  svg.innerHTML=s;
-  const avg=points.reduce((a,p)=>a+p.km,0)/points.length;
-  summary.textContent=`${points.length} distance interval${points.length===1?'':'s'} · Average ${avg.toFixed(0)} km · Longest ${max.toLocaleString('en-PH')} km`;
-}
 function render(){
   const all=sorted(), last=all[all.length-1];
   $('latestOdo').textContent=last?Number(last.odo).toLocaleString('en-PH')+' km':'— km';
@@ -822,7 +797,6 @@ function render(){
   $('latestFuelPrice').textContent=money(last?last.price:0);
   renderEconomy(all);
   $('recordCount').textContent=`${all.length} record${all.length===1?'':'s'}`;
-  renderDistanceChart(all);
   const hist=$('history');
   if(!all.length){hist.innerHTML='<div class="empty">No fuel entries yet.<br>Tap “Start fuel entry” to record your first refill.</div>';return}
   hist.innerHTML=all.slice().reverse().map(e=>{
@@ -865,7 +839,7 @@ function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop
 function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(page=>{page.classList.remove('open');page.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
 function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage')}
 let addingVehicle=false;
-function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Update your display name and the selected vehicle.';$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
+function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Update your display name and the selected vehicle.';$('addVehicleBtn').textContent=addingVehicle?'Cancel new vehicle':'＋ Add another vehicle';$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
 
 $('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps','_blank','noopener');
 
@@ -1009,7 +983,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.6.0-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.6.1-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1033,7 +1007,6 @@ applyUpdateBtn.onclick=()=>{
  applyUpdateBtn.disabled=true;applyUpdateBtn.textContent='Installing update…';
  waiting.postMessage({type:'SKIP_WAITING'});
 };
-$('distanceRange').addEventListener('change',()=>{renderDistanceChart(sorted())});
 $('economyRange').addEventListener('change',render);
 $('qaAdd').onclick=()=>openForm();
 $('qaHistory').onclick=()=>{const d=$('historyDetails');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -1045,7 +1018,9 @@ $('currencySelect').innerHTML=CURRENCIES.map(c=>`<option>${c}</option>`).join(''
 $('currencySelect').value=currency;
 $('currencySelect').addEventListener('change',()=>{currency=$('currencySelect').value;localStorage.setItem(CURRENCY_KEY,currency);renderCurrency();render()});
 $('vehicleSelect').addEventListener('change',()=>{vehicles.active=$('vehicleSelect').value;saveVehicles();renderProfile();render()});
-$('addVehicleBtn').onclick=()=>openAccount(true);
+$('addVehicleBtn').onclick=()=>openAccount(!addingVehicle);
+// The picker sits inside the tappable profile card; keep its taps and keys from opening Account.
+for(const type of ['click','keydown'])$('vehicleSelect').addEventListener(type,ev=>ev.stopPropagation());
 $('removeVehicleBtn').onclick=()=>{const v=activeVehicle();if(entries.some(e=>vehicleOf(e)===v.id)){alert('This vehicle has fuel records. Delete those records first.');return}if(!confirm('Remove '+vehicleLabel(v)+'?'))return;vehicles.list=vehicles.list.filter(x=>x.id!==v.id);vehicles.active=vehicles.list[0].id;saveVehicles();renderProfile();render();returnHome()};
 $('importBtn').onclick=()=>$('importInput').click();
 $('importInput').addEventListener('change',async()=>{const f=$('importInput').files[0];if(!f)return;try{importCsv(await f.text())}catch(err){alert('Could not read that file.')}finally{$('importInput').value=''}});
