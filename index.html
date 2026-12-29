@@ -614,6 +614,10 @@ header{display:block;padding:12px 2px 13px!important}
 :root[data-theme="light"] .file-chip,:root[data-theme="light"] .file-actions>*{background:#f7f9fb!important;color:#17212a!important;border-color:#9aa7b4!important}
 :root[data-theme="light"] #fileOverlay .sheet{background:#fff!important;color:#17212a!important}
 :root[data-theme="light"] #fileOverlay .sheet-head{background:transparent!important}:root[data-theme="light"] #fileTitle,:root[data-theme="light"] #logForm .kept-file{color:#17212a!important}
+.log-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.log-tabs button{font-size:clamp(9px,2.6vw,12px);padding:10px 0}
+.log-period{display:block;width:100%;margin:0 0 12px;padding:10px;border-radius:9px;border:1px solid #5b6773;background:#101923;color:#f2f5f7;font-size:14px}
+.log-totals .grand{border-top:1px solid var(--line);padding-top:8px;font-weight:900}
+:root[data-theme="light"] .log-period{background:#fff;color:#17212a;border-color:#9aa7b4}
   </style>
 </head>
 <body>
@@ -724,7 +728,7 @@ header{display:block;padding:12px 2px 13px!important}
 <section class="app-subpage" id="logPage" aria-label="Logbook" aria-hidden="true">
   <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg>Logbook</span><button type="button" class="subpage-menu" id="logPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content">
-    <div class="log-tabs" role="tablist"><button type="button" role="tab" data-tab="service">Service</button><button type="button" role="tab" data-tab="document">Documents</button><button type="button" role="tab" data-tab="expense">Expenses</button></div>
+    <div class="log-tabs" role="tablist"><button type="button" role="tab" data-tab="service">Service</button><button type="button" role="tab" data-tab="document">Documents</button><button type="button" role="tab" data-tab="expense">Expenses</button><button type="button" role="tab" data-tab="trip">Trips</button></div>
     <div id="logBody"></div>
   </div>
 </section>
@@ -802,7 +806,7 @@ header{display:block;padding:12px 2px 13px!important}
 <button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.8.0-beta';
+const APP_VERSION='1.9.0-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -886,14 +890,14 @@ function openStats(){
   showSubpage('statsPage');
 }
 // Logbook: service, documents and other expenses, per vehicle.
-const LOG_KEY='fuelLogbookV1', LOG_TYPES=['service','document','expense'];
+const LOG_KEY='fuelLogbookV1', LOG_TYPES=['service','document','expense','trip'];
 let logbook=loadLog(), logTab='service', logEditId='';
 function loadLog(){try{const l=JSON.parse(localStorage.getItem(LOG_KEY));return Array.isArray(l)?l:[]}catch{return []}}
 function commitLog(next){try{localStorage.setItem(LOG_KEY,JSON.stringify(next))}catch(err){alert('Could not save: browser storage is full.');return false}logbook=next;return true}
 const today=()=>localDateValue().slice(0,10);
 const fmtDay=d=>d?new Date(d+'T00:00').toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
 const logOf=type=>logbook.filter(r=>r.type===type&&vehicleOf(r)===activeVehicle().id);
-const currentOdo=()=>Math.max(0,...sorted().map(e=>Number(e.odo)),...logOf('service').map(r=>Number(r.odo)||0));
+const currentOdo=()=>Math.max(0,...sorted().map(e=>Number(e.odo)),...logOf('service').map(r=>Number(r.odo)||0),...logOf('trip').map(r=>Number(r.odo)||0));
 // Due soon: within 30 days or 500 km.
 function dueOf(r){
   const days=r.nextDate?Math.round((new Date(r.nextDate+'T00:00')-new Date(today()+'T00:00'))/86400000):null;
@@ -906,17 +910,48 @@ function dueOf(r){
 function latestByTitle(type){const m=new Map();logOf(type).sort((a,b)=>String(a.date||a.nextDate).localeCompare(String(b.date||b.nextDate))||(a.odo||0)-(b.odo||0)).forEach(r=>m.set(r.title.trim().toLowerCase(),r));return new Set([...m.values()].map(r=>r.id))}
 function dueItems(){return ['service','document'].flatMap(t=>{const ids=latestByTitle(t);return logOf(t).filter(r=>ids.has(r.id)&&['overdue','soon'].includes(dueOf(r)))})}
 function renderDue(){const list=dueItems(),el=$('dueAlert');el.hidden=!list.length;if(!list.length)return;const over=list.some(r=>dueOf(r)==='overdue');el.className='due-alert'+(over?' overdue':'');el.textContent='⚠ '+list.map(r=>`${r.title}: ${dueOf(r)==='overdue'?'overdue':'due soon'}`).join(' · ')+' ›';el.dataset.tab=list[0].type}
+// Period filter for Expenses and Trips: last N months, a calendar year, or everything.
+let logPeriod='12';
+const localDay=date=>localDateValue(new Date(date)).slice(0,10);
+function inPeriod(day){
+  if(logPeriod==='all')return true;
+  day=String(day||'');
+  if(logPeriod.startsWith('y'))return day.startsWith(logPeriod.slice(1));
+  const k=monthKey(new Date(day+'T00:00')), now=monthKey(new Date());
+  return k<=now&&k>now-Number(logPeriod);
+}
+function periodSelect(){
+  const years=unique([today(),...sorted().map(e=>localDay(e.date)),...logbook.filter(r=>vehicleOf(r)===activeVehicle().id&&r.type!=='document').map(r=>r.date)].map(d=>String(d||'').slice(0,4))).sort().reverse();
+  if(logPeriod.startsWith('y')&&!years.includes(logPeriod.slice(1)))logPeriod='12';
+  const options=[['3','Last 3 months'],['6','Last 6 months'],['12','Last 12 months'],...years.map(y=>['y'+y,'Year '+y]),['all','All time']];
+  return `<select id="logPeriod" class="log-period" aria-label="Period">${options.map(([v,t])=>`<option value="${v}"${v===logPeriod?' selected':''}>${t}</option>`).join('')}</select>`;
+}
+function tripEstimate(km,day){
+  const economy=economyOf(sorted()), fills=sorted(), before=fills.filter(e=>localDay(e.date)<=day), price=Number((before.at(-1)||fills.at(-1))?.price);
+  if(!economy||!price)return {estLiters:'',amount:''};
+  const liters=km/economy;return {estLiters:Math.round(liters*100)/100,amount:Math.round(liters*price*100)/100};
+}
 function renderLog(){
   document.querySelectorAll('.log-tabs button').forEach(b=>{const on=b.dataset.tab===logTab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
-  const list=logOf(logTab).sort((a,b)=>String(b.date||b.nextDate).localeCompare(String(a.date||a.nextDate))), latest=latestByTitle(logTab);
-  const total=(t,y)=>logOf(t).filter(r=>!y||String(r.date).startsWith(y)).reduce((s,r)=>s+(Number(r.amount)||0),0);
-  const y=today().slice(0,4), add={service:'Add service',document:'Add document',expense:'Add expense'}[logTab];
+  const filtered=['expense','trip'].includes(logTab), period=filtered?periodSelect():'';
+  const list=logOf(logTab).filter(r=>!filtered||inPeriod(r.date)).sort((a,b)=>String(b.date||b.nextDate).localeCompare(String(a.date||a.nextDate))), latest=latestByTitle(logTab);
+  const total=(t,key='amount')=>logOf(t).filter(r=>inPeriod(r.date)).reduce((s,r)=>s+(Number(r[key])||0),0);
+  const add={service:'Add service',document:'Add document',expense:'Add expense',trip:'Add trip'}[logTab];
   let top=`<p class="log-vehicle">${esc(vehicleLabel(activeVehicle()))}</p>`;
-  if(logTab==='expense')top+=`<div class="sec-card log-totals"><span>Other expenses ${y}</span><strong>${money(total('expense',y))}</strong><span>Service costs ${y}</span><strong>${money(total('service',y))}</strong><span>Fuel ${y}</span><strong>${money(sumCost(sorted().filter(e=>new Date(e.date).getFullYear()===Number(y))))}</strong></div>`;
+  top+=period;
+  if(logTab==='expense'){
+    const fuel=sumCost(sorted().filter(e=>inPeriod(localDay(e.date)))), other=total('expense'), service=total('service');
+    top+=`<div class="sec-card log-totals"><span>Other expenses</span><strong>${money(other)}</strong><span>Service costs</span><strong>${money(service)}</strong><span>Fuel</span><strong>${money(fuel)}</strong><span class="grand">Total</span><strong class="grand">${money(other+service+fuel)}</strong></div>`;
+  }
+  if(logTab==='trip'){
+    const km=list.reduce((s,r)=>s+(r.odo-r.odoStart),0);
+    top+=`<div class="sec-card log-totals"><span>Trips</span><strong>${list.length}</strong><span>Distance</span><strong>${km.toLocaleString('en-PH')} km</strong><span>Est. fuel cost</span><strong>${money(total('trip'))}</strong></div>`;
+  }
   $('logBody').innerHTML=top+`<button type="button" class="primary log-add" data-act="add">＋ ${add}</button>`+(list.length?list.map(r=>{
-    const due=logTab!=='expense'&&latest.has(r.id)?dueOf(r):'';
+    const due=!filtered&&latest.has(r.id)?dueOf(r):'';
     const lines=[r.date&&fmtDay(r.date),r.odo!==''&&r.odo!=null&&Number(r.odo).toLocaleString('en-PH')+' km',logTab==='document'?'Expires '+fmtDay(r.nextDate):(r.nextDate||r.nextKm)&&'Next: '+[fmtDay(r.nextDate),r.nextKm&&Number(r.nextKm).toLocaleString('en-PH')+' km'].filter(Boolean).join(' or '),r.notes].filter(Boolean);
-    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small>${(r.files||[]).map(f=>`<button type="button" class="file-chip" data-act="view" data-id="${esc(r.id)}" data-file="${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}</div><div class="log-side">${r.amount?`<b>${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):'<p class="stats-empty">Nothing recorded yet for this vehicle.</p>');
+    if(r.type==='trip')lines.splice(0,lines.length,...[fmtDay(r.date),r.from+' → '+r.to,(r.odo-r.odoStart).toLocaleString('en-PH')+' km',r.estLiters!==''&&`Est. ${r.estLiters} L of fuel`,r.notes].filter(Boolean));
+    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small>${(r.files||[]).map(f=>`<button type="button" class="file-chip" data-act="view" data-id="${esc(r.id)}" data-file="${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}</div><div class="log-side">${r.amount?`<b>${r.type==='trip'?'≈ ':''}${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):`<p class="stats-empty">${filtered&&logOf(logTab).length?'No records in this period.':'Nothing recorded yet for this vehicle.'}</p>`);
 }
 function openLogbook(tab){logTab=tab||logTab;renderLog();showSubpage('logPage')}
 const FILE_TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
@@ -945,12 +980,13 @@ function closeFileView(){$('fileOverlay').classList.remove('show');$('filePrevie
 function openLogForm(r=null){
   logEditId=r?.id||'';
   const f=(id,label,type,value,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" ${extra}>`;
-  const titles={service:['Change oil','Tire rotation','Brake service','Battery','Tune-up'],document:['Registration','Insurance','Driver license','Emission test'],expense:['Parking','Toll','Repair','Car wash','Accessories','Fines']}[logTab];
-  const label={service:'Service done',document:'Document',expense:'Category'}[logTab];
+  const titles={trip:['Work','Business','Personal','Errand','Out of town'],service:['Change oil','Tire rotation','Brake service','Battery','Tune-up'],document:['Registration','Insurance','Driver license','Emission test'],expense:['Parking','Toll','Repair','Car wash','Accessories','Fines']}[logTab];
+  const label={service:'Service done',document:'Document',expense:'Category',trip:'Purpose'}[logTab];
   let html=`<label for="logTitleSelect">${label}</label><select id="logTitleSelect" required></select><input id="logTitle" class="other-input" type="text" maxlength="60" placeholder="Type the name" aria-label="${label}, other" autocomplete="off" hidden>`;
   if(logTab==='service')html+=f('logDate','Date done','date',r?.date??today(),'required')+f('logOdo','Odometer (km)','number',r?.odo??(currentOdo()||''),'min="0" step="1"')+f('logAmount','Cost (optional)','number',r?.amount,'min="0" step="0.01"')+f('logNextDate','Next due date (optional)','date',r?.nextDate)+f('logNextKm','Next due at km (optional)','number',r?.nextKm,'min="0" step="1"');
   if(logTab==='document')html+=f('logNextDate','Expiry date','date',r?.nextDate,'required');
   if(logTab==='expense')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logAmount','Amount','number',r?.amount,'min="0.01" step="0.01" required');
+  if(logTab==='trip')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logFrom','From','text',r?.from,'maxlength="80" required')+f('logTo','To','text',r?.to,'maxlength="80" required')+f('logOdoStart','Start odometer (km)','number',r?.odoStart??(currentOdo()||''),'min="0" step="1" required')+f('logOdo','End odometer (km)','number',r?.odo,'min="0" step="1" required');
   $('logFields').innerHTML=html+f('logNotes','Notes (optional)','text',r?.notes,'maxlength="200"');
   // Names used before are listed too, so a repeat service clears the old reminder.
   fillCombo('logTitle',unique([...titles,...logbook.filter(x=>x.type===logTab).map(x=>x.title)]),r?.title||'');
@@ -961,7 +997,7 @@ function openLogForm(r=null){
     renderKept();
     $('logFileList').onclick=ev=>{const b=ev.target.closest('[data-remove]');if(b){keptFiles=keptFiles.filter(f=>f.id!==b.dataset.remove);renderKept()}};
   }
-  $('logFormTitle').textContent=(r?'Edit ':'New ')+{service:'service',document:'document',expense:'expense'}[logTab];
+  $('logFormTitle').textContent=(r?'Edit ':'New ')+logTab;
   $('logOverlay').classList.add('show');
 }
 function closeLogForm(){$('logOverlay').classList.remove('show')}
@@ -971,6 +1007,12 @@ async function saveLogForm(ev){
   const v=id=>$(id)?.value.trim()??'', num=id=>v(id)===''?'':Number(v(id)), old=logbook.find(r=>r.id===logEditId);
   if(!v('logTitle')){alert('Enter a name.');return}
   const r={id:logEditId||crypto.randomUUID(),type:logTab,vehicleId:old?.vehicleId||activeVehicle().id,title:v('logTitle'),date:v('logDate'),odo:num('logOdo'),amount:num('logAmount'),nextDate:v('logNextDate'),nextKm:num('logNextKm'),notes:v('logNotes')};
+  if(logTab==='trip'){
+    r.from=v('logFrom');r.to=v('logTo');r.odoStart=num('logOdoStart');
+    if(!r.from||!r.to){alert('Enter where the trip started and ended.');return}
+    if(!(r.odo>r.odoStart)){alert('End odometer must be higher than start odometer.');return}
+    Object.assign(r,tripEstimate(r.odo-r.odoStart,r.date));
+  }
   const picked=[...($('logFiles')?.files||[])];
   if(picked.some(f=>!FILE_TYPES[extOf(f.name)])){alert('Attach only images, PDF or Word files.');return}
   if(picked.some(f=>f.size>MAX_FILE)){alert('Each file must be 10 MB or smaller.');return}
@@ -1101,13 +1143,13 @@ function resizeProfilePhoto(file){return new Promise((resolve,reject)=>{const re
 const safeText=v=>{const s=String(v??'');return /^[=+\-@]/.test(s)?"'"+s:s};
 const plainText=v=>String(v??'').replace(/^'(?=[=+\-@])/,'').trim();
 function createCsvBlob(){
- const cols=['date','station','odometer_km','liters','price_per_liter','total','fuel_product','refill_type','currency','vehicle_id','vehicle','plate','record_type','title','next_date','next_km','notes','amount'];
+ const cols=['date','station','odometer_km','liters','price_per_liter','total','fuel_product','refill_type','currency','vehicle_id','vehicle','plate','record_type','title','next_date','next_km','notes','amount','trip_from','trip_to','odo_start','est_liters'];
  const quote=c=>'"'+String(c??'').replace(/"/g,'""')+'"';
  const car=r=>{const v=vehicles.list.find(x=>x.id===vehicleOf(r))||{name:'',plate:''};return [currency,vehicleOf(r),safeText(v.name),safeText(v.plate)]};
  const all=[...entries].sort((a,b)=>new Date(a.date)-new Date(b.date));
  const rows=[cols.join(','),
   ...all.map(e=>[e.date,safeText(e.station),e.odo,e.liters,e.price,(e.liters*e.price).toFixed(2),safeText(e.fuelType),e.refillType,...car(e),'fuel','','','','',''].map(quote).join(',')),
-  ...logbook.map(r=>[r.date,'',r.odo,'','','','','',...car(r),r.type,safeText(r.title),r.nextDate,r.nextKm,safeText(r.notes),r.amount].map(quote).join(','))];
+  ...logbook.map(r=>[r.date,'',r.odo,'','','','','',...car(r),r.type,safeText(r.title),r.nextDate,r.nextKm,safeText(r.notes),r.amount,safeText(r.from),safeText(r.to),r.odoStart,r.estLiters].map(quote).join(','))];
  return new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
 }
 function parseCsv(text){
@@ -1129,7 +1171,7 @@ function importCsv(text){
  if(!['date','odometer_km','liters'].every(k=>names.includes(k))||!names.some(k=>k.startsWith('price_per_liter'))){alert('This is not a fuel log CSV exported by this app.');return}
  const list=vehicles.list.map(v=>({...v})), map=new Map(), seen=new Set(entries.map(entryKey)), added=[];
  let duplicates=0,invalid=0,fileCurrency='';
- const addedLog=[], logKey=r=>[r.type,vehicleOf(r),r.date,r.title.toLowerCase(),r.amount,r.odo,r.nextDate,r.nextKm].join('|'), seenLog=new Set(logbook.map(logKey));
+ const addedLog=[], logKey=r=>[r.type,vehicleOf(r),r.date,r.title.toLowerCase(),r.amount,r.odo,r.nextDate,r.nextKm,r.from,r.to,r.odoStart].join('|'), seenLog=new Set(logbook.map(logKey));
  const same=(a,b)=>(a||'').toLowerCase()===(b||'').toLowerCase();
  const fits=(v,n,p)=>(!v.name||!n||same(v.name,n))&&(!v.plate||!p||same(v.plate,p));
  function vehicleFor(r){
@@ -1148,6 +1190,10 @@ function importCsv(text){
   if(type&&type!=='fuel'){
    const x={id:crypto.randomUUID(),type,title:plainText(col(r,'title')),date:col(r,'date'),odo:optional(col(r,'odometer_km')),amount:optional(col(r,'amount')),nextDate:col(r,'next_date'),nextKm:optional(col(r,'next_km')),notes:plainText(col(r,'notes'))};
    if(!LOG_TYPES.includes(type)||!x.title||!isDay(x.date)||!isDay(x.nextDate)||[x.odo,x.amount,x.nextKm].some(n=>n!==''&&!(n>=0))){invalid++;continue}
+   if(type==='trip'){
+    Object.assign(x,{from:plainText(col(r,'trip_from')),to:plainText(col(r,'trip_to')),odoStart:optional(col(r,'odo_start')),estLiters:optional(col(r,'est_liters'))});
+    if(!x.from||!x.to||x.odoStart===''||!(x.odoStart>=0)||!(x.odo>x.odoStart)||!(x.estLiters===''||x.estLiters>=0)){invalid++;continue}
+   }
    x.vehicleId=vehicleFor(r);
    if(seenLog.has(logKey(x))){duplicates++;continue}
    seenLog.add(logKey(x));addedLog.push(x);fileCurrency=fileCurrency||col(r,'currency');continue
@@ -1227,7 +1273,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.8.0-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.9.0-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1267,6 +1313,7 @@ $('logBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]
  else if(b.dataset.act==='edit')openLogForm(r);
  else if(confirm(r.files?.length?'Delete this record and its attached files?':'Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){deleteFiles(r.files||[]);renderLog();renderDue()}});
 $('fileCloseBtn').onclick=closeFileView;
+$('logBody').addEventListener('change',ev=>{if(ev.target.id==='logPeriod'){logPeriod=ev.target.value;renderLog()}});
 $('logForm').onsubmit=saveLogForm;$('logCloseBtn').onclick=$('logCancelBtn').onclick=closeLogForm;
 $('aboutVersion').textContent=APP_VERSION.replace('-beta','');
 $('navAbout').onclick=()=>showSubpage('aboutPage');

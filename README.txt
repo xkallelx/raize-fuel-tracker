@@ -121,3 +121,9 @@ BETA r9 update (build 1.8.0-beta)
 - Attached files are NOT included in the CSV backup.
 - Service-worker cache: vehicle-fuel-tracker-beta-r9.
 
+BETA r10 update (build 1.9.0-beta)
+- Logbook: period filter on Expenses (last 3/6/12 months, year, all time; default last 12 months), with a grand total.
+- Logbook: Trips tab (manual entry, odometer based; fuel cost is an estimate and is not added to expenses). No GPS.
+- CSV backup and import include trips.
+- Service-worker cache: vehicle-fuel-tracker-beta-r10.
+
