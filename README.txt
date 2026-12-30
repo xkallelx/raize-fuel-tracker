@@ -133,3 +133,8 @@ BETA r11 update (build 1.10.0-beta)
 - Routes are stored on the device only; the CSV keeps trip totals but not the route line.
 - Service worker no longer intercepts third-party requests. Cache: vehicle-fuel-tracker-beta-r11.
 
+BETA r12 update (build 1.11.0-beta)
+- Stopping a GPS recording saves the trip immediately; add purpose and places later with Edit.
+- KML export of a route: automatic download on stop (can be unticked) and "Download KML" on each GPS trip.
+- Service-worker cache: vehicle-fuel-tracker-beta-r12.
+

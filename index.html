@@ -624,6 +624,8 @@ header{display:block;padding:12px 2px 13px!important}
 #mapTitle{font-size:15px;min-width:0;overflow-wrap:anywhere}.route-canvas{height:52vh;border-radius:10px;overflow:hidden;background:#dfe4e8;color:#111}
 :root[data-theme="light"] :is(#trackOverlay,#mapOverlay) .sheet{background:#fff!important;color:#17212a!important}
 :root[data-theme="light"] :is(#trackOverlay,#mapOverlay) :is(.sheet-head,h2){background:transparent!important;color:#17212a!important}
+.auto-kml{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px}.auto-kml input{width:18px!important;height:18px;margin:0;flex:none}
+.file-chip+.file-chip{margin-top:6px}.log-item .file-chip{width:fit-content}
   </style>
 <link rel="stylesheet" href="./leaflet.css">
 <script src="./leaflet.js"></script>
@@ -817,6 +819,7 @@ header{display:block;padding:12px 2px 13px!important}
     <p class="about-note" id="trackStatus" role="status"></p>
     <div class="track-grid"><div><strong id="trackKm">0.00</strong><span>km</span></div><div><strong id="trackTime">0 s</strong><span>time</span></div><div><strong id="trackSpeed">—</strong><span>km/h now</span></div><div><strong id="trackMax">0</strong><span>km/h max</span></div></div>
     <p class="about-note">Locking the screen or switching apps leaves gaps. Mount the phone and do not operate it while driving.</p>
+    <label class="auto-kml"><input type="checkbox" id="autoKml"> Download a KML file when I stop</label>
     <div class="form-actions"><button type="button" class="secondary" id="trackDiscardBtn">Discard</button><button type="button" class="primary" id="trackStopBtn">Stop and save</button></div>
   </div>
 </div>
@@ -825,7 +828,7 @@ header{display:block;padding:12px 2px 13px!important}
   <div class="sheet">
     <div class="sheet-head"><h2 id="mapTitle"></h2><button type="button" class="secondary" id="mapCloseBtn">Close</button></div>
     <div id="routeMap"></div>
-    <div class="file-actions"><a id="googleLink" target="_blank" rel="noopener">Start and end in Google Maps</a></div>
+    <div class="file-actions"><button type="button" id="mapKmlBtn">Download KML</button><a id="googleLink" target="_blank" rel="noopener">Start and end in Google Maps</a></div>
     <p class="about-note">Google Maps shows its own suggested road, not your recorded route.</p>
   </div>
 </div>
@@ -834,7 +837,7 @@ header{display:block;padding:12px 2px 13px!important}
 <button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
 
 <script>
-const APP_VERSION='1.10.0-beta';
+const APP_VERSION='1.11.0-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -978,8 +981,8 @@ function renderLog(){
   $('logBody').innerHTML=top+(logTab==='trip'?`<button type="button" class="primary log-add" data-act="record">${readDraft()?'● Resume GPS trip':'● Record trip (GPS)'}</button>`:'')+`<button type="button" class="primary log-add" data-act="add">＋ ${add}</button>`+(list.length?list.map(r=>{
     const due=!filtered&&latest.has(r.id)?dueOf(r):'';
     const lines=[r.date&&fmtDay(r.date),r.odo!==''&&r.odo!=null&&Number(r.odo).toLocaleString('en-PH')+' km',logTab==='document'?'Expires '+fmtDay(r.nextDate):(r.nextDate||r.nextKm)&&'Next: '+[fmtDay(r.nextDate),r.nextKm&&Number(r.nextKm).toLocaleString('en-PH')+' km'].filter(Boolean).join(' or '),r.notes].filter(Boolean);
-    if(r.type==='trip')lines.splice(0,lines.length,...[fmtDay(r.date),r.from+' → '+r.to,tripKm(r).toLocaleString('en-PH')+' km'+(r.gps?' (GPS)':''),r.gps&&`${fmtTime(r.duration)} · avg ${avgKmh(r.km,r.duration)} km/h · max ${r.maxKmh} km/h`,r.gaps>0&&`${r.gaps} signal gap(s): distance is approximate`,r.estLiters!==''&&`Est. ${r.estLiters} L of fuel`,r.notes].filter(Boolean));
-    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small>${r.route?`<button type="button" class="file-chip" data-act="route" data-id="${esc(r.id)}">View route</button>`:''}${(r.files||[]).map(f=>`<button type="button" class="file-chip" data-act="view" data-id="${esc(r.id)}" data-file="${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}</div><div class="log-side">${r.amount?`<b>${r.type==='trip'?'≈ ':''}${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):`<p class="stats-empty">${filtered&&logOf(logTab).length?'No records in this period.':'Nothing recorded yet for this vehicle.'}</p>`);
+    if(r.type==='trip')lines.splice(0,lines.length,...[fmtDay(r.date),r.from||r.to?(r.from||'?')+' → '+(r.to||'?'):'Tap Edit to add the places',tripKm(r).toLocaleString('en-PH')+' km'+(r.gps?' (GPS)':''),r.gps&&`${fmtTime(r.duration)} · avg ${avgKmh(r.km,r.duration)} km/h · max ${r.maxKmh} km/h`,r.gaps>0&&`${r.gaps} signal gap(s): distance is approximate`,r.estLiters!==''&&`Est. ${r.estLiters} L of fuel`,r.notes].filter(Boolean));
+    return `<div class="sec-card log-item"><div><strong>${esc(r.title)}</strong>${due?`<em class="due-${due}">${{overdue:'Overdue',soon:'Due soon',ok:'OK'}[due]}</em>`:''}<small>${lines.map(esc).join('<br>')}</small>${r.route?`<button type="button" class="file-chip" data-act="route" data-id="${esc(r.id)}">View route</button><button type="button" class="file-chip" data-act="kml" data-id="${esc(r.id)}">Download KML</button>`:''}${(r.files||[]).map(f=>`<button type="button" class="file-chip" data-act="view" data-id="${esc(r.id)}" data-file="${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}</div><div class="log-side">${r.amount?`<b>${r.type==='trip'?'≈ ':''}${money(r.amount)}</b>`:''}<button type="button" class="secondary" data-act="edit" data-id="${esc(r.id)}">Edit</button><button type="button" class="danger" data-act="delete" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):`<p class="stats-empty">${filtered&&logOf(logTab).length?'No records in this period.':'Nothing recorded yet for this vehicle.'}</p>`);
 }
 function openLogbook(tab){logTab=tab||logTab;renderLog();showSubpage('logPage')}
 const FILE_TYPES={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
@@ -1048,14 +1051,48 @@ function startTracking(){
   ticker=setInterval(renderTrack,1000);keepAwake();renderTripAlert();
 }
 function stopWatching(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(ticker);wakeLock?.release?.().catch(()=>{});wakeLock=null;$('trackOverlay').classList.remove('show')}
-function finishTracking(){
-  if(!rec)return;
+// Stop saves the trip at once; purpose and places can be added later with Edit.
+let savingTrip=false;
+async function finishTracking(){
+  if(!rec||savingTrip)return;
   if(rec.km<0.1){if(confirm('Less than 100 m recorded, too short to save. Discard it?')){stopWatching();clearDraft();renderLog()}return}
-  // Duration runs to the last recorded movement, so resuming or stopping late does not inflate it.
-  const duration=Math.round((rec.points.at(-1)[2]-rec.start)/1000);
-  saveDraft();stopWatching();renderTripAlert();
-  logTab='trip';openLogbook('trip');
-  openLogForm(null,{start:rec.start,vehicleId:rec.vehicleId,km:Math.round(rec.km*100)/100,duration,maxKmh:Math.round(rec.max),gaps:rec.gaps,points:rec.points});
+  savingTrip=true;
+  try{
+    const points=rec.points;
+    if(vehicles.list.some(v=>v.id===rec.vehicleId)&&vehicles.active!==rec.vehicleId){vehicles.active=rec.vehicleId;saveVehicles();renderProfile();render()}
+    // Duration runs to the last recorded movement, so resuming or stopping late does not inflate it.
+    const km=Math.round(rec.km*100)/100, duration=Math.round((points.at(-1)[2]-rec.start)/1000), date=localDay(rec.start);
+    const r={id:crypto.randomUUID(),type:'trip',vehicleId:activeVehicle().id,title:'Trip',date,odo:'',odoStart:'',from:'',to:'',notes:'',nextDate:'',nextKm:'',gps:true,km,duration,maxKmh:Math.round(rec.max),gaps:rec.gaps,route:true,...tripEstimate(km,date)};
+    saveDraft();
+    // Start the download before any await: phones only allow it directly from the tap.
+    if($('autoKml').checked)downloadKml(r,points);
+    stopWatching();
+    let stored=true;try{await fileStore('readwrite',s=>s.put(points,'route:'+r.id))}catch{stored=false}
+    if(!stored||!commitLog([...logbook,r])){if(stored)await deleteFiles([{id:'route:'+r.id}]);if(!stored)alert('Could not save the trip: not enough storage. The recording is kept; resume it to try again.');renderTripAlert();return}
+    clearDraft();logPeriod='12';openLogbook('trip');renderDue();
+  }finally{savingTrip=false}
+}
+const xml=s=>String(s).replace(/[<>&'"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]));
+function buildKml(r,points){
+  const name=[r.title,r.date,r.from&&r.to?`${r.from} to ${r.to}`:''].filter(Boolean).join(' - ');
+  const coord=p=>`${p[1]},${p[0]},0`;
+  const pin=(label,p)=>`<Placemark><name>${label}</name><Point><coordinates>${coord(p)}</coordinates></Point></Placemark>`;
+  // One line per signal segment (nothing is drawn across a gap), at most 2,000 points each.
+  const lines=[];segmentsOf(points).forEach(seg=>{for(let i=0;i<seg.length-1;i+=1999)lines.push(seg.slice(i,i+2000))});
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${xml(name)}</name><description>${r.km} km, ${fmtTime(r.duration)}, max ${r.maxKmh} km/h</description><Style id="route"><LineStyle><color>ff2c23e3</color><width>4</width></LineStyle></Style>`
+    +lines.map((seg,i)=>`<Placemark><name>Route${lines.length>1?' part '+(i+1):''}</name><styleUrl>#route</styleUrl><LineString><tessellate>1</tessellate><coordinates>${seg.map(([lat,lon])=>`${lon},${lat},0`).join(' ')}</coordinates></LineString></Placemark>`).join('')
+    +pin('Start',points[0])+pin('End',points.at(-1))+'</Document></kml>';
+}
+function downloadKml(r,points){
+  const time=new Date(points[0][2]), two=n=>String(n).padStart(2,'0');
+  const a=document.createElement('a'), url=URL.createObjectURL(new Blob([buildKml(r,points)],{type:'application/vnd.google-earth.kml+xml'}));
+  a.href=url;a.download=`trip-${r.date}-${two(time.getHours())}${two(time.getMinutes())}.kml`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function exportKml(r){
+  let points;try{points=await fileStore('readonly',s=>s.get('route:'+r.id))}catch{}
+  if(!points?.length){alert('The route for this trip is not on this device.');return}
+  downloadKml(r,points);
 }
 function discardTracking(){if(confirm('Discard this trip? The route will be lost.')){stopWatching();clearDraft();renderLog()}}
 document.addEventListener('visibilitychange',()=>{if(watchId===null)return;if(document.visibilityState==='visible')keepAwake();else saveDraft()});
@@ -1068,7 +1105,8 @@ async function viewRoute(r){
   let points;try{points=await fileStore('readonly',s=>s.get('route:'+r.id))}catch{}
   if(!points?.length){alert('The route for this trip is not on this device.');return}
   const segments=segmentsOf(points), first=points[0], last=points.at(-1);
-  $('mapTitle').textContent=`${r.from} → ${r.to}`;
+  $('mapTitle').textContent=r.from&&r.to?`${r.from} → ${r.to}`:r.title;
+  $('mapKmlBtn').onclick=()=>downloadKml(r,points);
   $('googleLink').href=`https://www.google.com/maps/dir/?api=1&origin=${first[0]},${first[1]}&destination=${last[0]},${last[1]}&travelmode=driving`;
   closeRoute();$('mapOverlay').classList.add('show');
   const box=document.createElement('div');box.className='route-canvas';$('routeMap').append(box);
@@ -1086,9 +1124,8 @@ async function viewRoute(r){
 }
 function closeRoute(){$('mapOverlay').classList.remove('show');leafletMap?.remove();leafletMap=null;$('routeMap').innerHTML=''}
 
-let formGps=null;
-function openLogForm(r=null,gps=null){
-  formGps=gps;const isGps=!!(gps||r?.gps);
+function openLogForm(r=null){
+  const isGps=!!r?.gps;
   logEditId=r?.id||'';
   const f=(id,label,type,value,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value??'')}" ${extra}>`;
   const titles={trip:['Work','Business','Personal','Errand','Out of town'],service:['Change oil','Tire rotation','Brake service','Battery','Tune-up'],document:['Registration','Insurance','Driver license','Emission test'],expense:['Parking','Toll','Repair','Car wash','Accessories','Fines']}[logTab];
@@ -1097,7 +1134,7 @@ function openLogForm(r=null,gps=null){
   if(logTab==='service')html+=f('logDate','Date done','date',r?.date??today(),'required')+f('logOdo','Odometer (km)','number',r?.odo??(currentOdo()||''),'min="0" step="1"')+f('logAmount','Cost (optional)','number',r?.amount,'min="0" step="0.01"')+f('logNextDate','Next due date (optional)','date',r?.nextDate)+f('logNextKm','Next due at km (optional)','number',r?.nextKm,'min="0" step="1"');
   if(logTab==='document')html+=f('logNextDate','Expiry date','date',r?.nextDate,'required');
   if(logTab==='expense')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logAmount','Amount','number',r?.amount,'min="0.01" step="0.01" required');
-  if(logTab==='trip')html+=f('logDate','Date','date',r?.date??(gps?localDay(gps.start):today()),'required')+f('logFrom','From','text',r?.from,'maxlength="80" required')+f('logTo','To','text',r?.to,'maxlength="80" required')+(isGps?`<p class="about-note">GPS: ${(gps||r).km} km in ${fmtTime((gps||r).duration)}</p>`:f('logOdoStart','Start odometer (km)','number',r?.odoStart??(currentOdo()||''),'min="0" step="1" required')+f('logOdo','End odometer (km)','number',r?.odo,'min="0" step="1" required'));
+  if(logTab==='trip')html+=f('logDate','Date','date',r?.date??today(),'required')+f('logFrom','From','text',r?.from,'maxlength="80"'+(isGps?'':' required'))+f('logTo','To','text',r?.to,'maxlength="80"'+(isGps?'':' required'))+(isGps?`<p class="about-note">GPS: ${r.km} km in ${fmtTime(r.duration)}</p>`:f('logOdoStart','Start odometer (km)','number',r?.odoStart??(currentOdo()||''),'min="0" step="1" required')+f('logOdo','End odometer (km)','number',r?.odo,'min="0" step="1" required'));
   $('logFields').innerHTML=html+f('logNotes','Notes (optional)','text',r?.notes,'maxlength="200"');
   // Names used before are listed too, so a repeat service clears the old reminder.
   fillCombo('logTitle',unique([...titles,...logbook.filter(x=>x.type===logTab).map(x=>x.title)]),r?.title||'');
@@ -1117,15 +1154,13 @@ async function saveLogForm(ev){
   if(savingLog)return;
   const v=id=>$(id)?.value.trim()??'', num=id=>v(id)===''?'':Number(v(id)), old=logbook.find(r=>r.id===logEditId);
   if(!v('logTitle')){alert('Enter a name.');return}
-  const r={id:logEditId||crypto.randomUUID(),type:logTab,vehicleId:old?.vehicleId||(vehicles.list.some(x=>x.id===formGps?.vehicleId)?formGps.vehicleId:activeVehicle().id),title:v('logTitle'),date:v('logDate'),odo:num('logOdo'),amount:num('logAmount'),nextDate:v('logNextDate'),nextKm:num('logNextKm'),notes:v('logNotes')};
+  const r={id:logEditId||crypto.randomUUID(),type:logTab,vehicleId:old?.vehicleId||activeVehicle().id,title:v('logTitle'),date:v('logDate'),odo:num('logOdo'),amount:num('logAmount'),nextDate:v('logNextDate'),nextKm:num('logNextKm'),notes:v('logNotes')};
   if(logTab==='trip'){
     r.from=v('logFrom');r.to=v('logTo');r.odoStart=num('logOdoStart');
-    if(!r.from||!r.to){alert('Enter where the trip started and ended.');return}
-    const g=formGps||(old?.gps?old:null);
-    if(g){Object.assign(r,{gps:true,km:g.km,duration:g.duration,maxKmh:g.maxKmh,gaps:g.gaps,route:!!(formGps||old.route)})}
+    if(old?.gps){const {gps,km,duration,maxKmh,gaps,route}=old;Object.assign(r,{gps,km,duration,maxKmh,gaps,route})}
+    else if(!r.from||!r.to){alert('Enter where the trip started and ended.');return}
     else if(!(r.odo>r.odoStart)){alert('End odometer must be higher than start odometer.');return}
     Object.assign(r,tripEstimate(tripKm(r),r.date));
-    if(formGps){try{await fileStore('readwrite',s=>s.put(formGps.points,'route:'+r.id))}catch{alert('Could not save the route: not enough storage. The trip was kept, try again.');return}}
   }
   const picked=[...($('logFiles')?.files||[])];
   if(picked.some(f=>!FILE_TYPES[extOf(f.name)])){alert('Attach only images, PDF or Word files.');return}
@@ -1143,7 +1178,6 @@ async function saveLogForm(ev){
     const latest=logbook.find(x=>x.id===r.id);
     if(!commitLog(latest?logbook.map(x=>x.id===r.id?r:x):[...logbook,r])){await deleteFiles(added.map(a=>a.meta));return}
     await deleteFiles((old?.files||[]).filter(f=>!files.some(k=>k.id===f.id)));
-    if(formGps){clearDraft();formGps=null}
     closeLogForm();renderLog();renderDue();renderTripAlert();
   }finally{savingLog=false}
 }
@@ -1309,7 +1343,7 @@ function importCsv(text){
     Object.assign(x,{from:plainText(col(r,'trip_from')),to:plainText(col(r,'trip_to')),odoStart:optional(col(r,'odo_start')),estLiters:optional(col(r,'est_liters'))});
     const manual=x.odoStart!==''&&x.odoStart>=0&&x.odo>x.odoStart;
     if(col(r,'gps_km')!=='')Object.assign(x,{gps:true,km:Number(col(r,'gps_km')),duration:Number(col(r,'duration_s'))||0,maxKmh:Number(col(r,'max_kmh'))||0,gaps:Number(col(r,'gps_gaps'))||0,route:false});
-    if(!x.from||!x.to||!(x.gps?x.km>0:manual)||!(x.estLiters===''||x.estLiters>=0)){invalid++;continue}
+    if(!(x.gps?x.km>0:x.from&&x.to&&manual)||!(x.estLiters===''||x.estLiters>=0)){invalid++;continue}
    }
    x.vehicleId=vehicleFor(r);
    if(seenLog.has(logKey(x))){duplicates++;continue}
@@ -1390,7 +1424,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.10.0-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.11.0-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1428,10 +1462,13 @@ $('logBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]
  else if(b.dataset.act==='record')startTracking();
  else if(!r)return;
  else if(b.dataset.act==='route')viewRoute(r);
+ else if(b.dataset.act==='kml')exportKml(r);
  else if(b.dataset.act==='view'){const f=r.files.find(f=>f.id===b.dataset.file);if(f)viewFile(f)}
  else if(b.dataset.act==='edit')openLogForm(r);
  else if(confirm(r.files?.length?'Delete this record and its attached files?':'Delete this record?')&&commitLog(logbook.filter(x=>x.id!==r.id))){deleteFiles([...(r.files||[]),...(r.route?[{id:'route:'+r.id}]:[])]);renderLog();renderDue()}});
 $('fileCloseBtn').onclick=closeFileView;
+$('autoKml').checked=localStorage.getItem('fuelTripKmlV1')!=='0';
+$('autoKml').onchange=()=>localStorage.setItem('fuelTripKmlV1',$('autoKml').checked?'1':'0');
 $('trackStopBtn').onclick=finishTracking;$('trackDiscardBtn').onclick=discardTracking;$('mapCloseBtn').onclick=closeRoute;
 $('tripAlert').onclick=()=>{openLogbook('trip');startTracking()};renderTripAlert();
 $('logBody').addEventListener('change',ev=>{if(ev.target.id==='logPeriod'){logPeriod=ev.target.value;renderLog()}});
