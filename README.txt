@@ -139,8 +139,30 @@ BETA r12 update (build 1.11.0-beta)
 - Service-worker cache: vehicle-fuel-tracker-beta-r12.
 
 
-BETA r13 update (build 1.12.0-beta)
+BETA r14 update (build 1.13.0-beta)
 - Fuel Economy graph: one point per full-tank fill-up (was one per month).
 - Version number shown beside BETA on the dashboard.
-- My Garage: app and website shortcuts, stored under fuelGarageV1 (not part of the CSV backup).
-- Service-worker cache: vehicle-fuel-tracker-beta-r13.
+- Bottom "Account" button and Account page are now "My Garage", with a card for each vehicle.
+- Menu button moved to the top right of the dashboard.
+- Service-worker cache: vehicle-fuel-tracker-beta-r14.
+
+BETA r15 update (build 1.14.0-beta)
+- "My Garage" (bottom bar) opens a page with four cards: Home, Accounts, Settings, About.
+- Side menu and dashboard header are back to the previous layout.
+- Service-worker cache: vehicle-fuel-tracker-beta-r15.
+
+BETA r16 update (build 1.15.0-beta)
+- My Garage shows due reminders, documents and service history for the selected vehicle.
+- Side menu removed; use My Garage and the bottom bar.
+- Service-worker cache: vehicle-fuel-tracker-beta-r16.
+
+BETA r17 update (build 1.16.0-beta)
+- My Garage: "Emergency & vehicle info" card (per vehicle, in the CSV backup) replaces the Home card.
+- Phone Back button closes the open form or page.
+- Odometer warning; "missed a fill-up" option leaves that km/L out.
+- Economy note compares with your average. Removed duplicate export button, Units row and Settings footer; Install app moved to About.
+- Service-worker cache: vehicle-fuel-tracker-beta-r17.
+
+BETA r18 update (build 1.17.0-beta)
+- Dashboard: "Export CSV" shortcut replaced with "Record Trip" (opens Logbook > Trips). CSV export stays in Settings.
+- Service-worker cache: vehicle-fuel-tracker-beta-r18.
