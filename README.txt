@@ -138,3 +138,9 @@ BETA r12 update (build 1.11.0-beta)
 - KML export of a route: automatic download on stop (can be unticked) and "Download KML" on each GPS trip.
 - Service-worker cache: vehicle-fuel-tracker-beta-r12.
 
+
+BETA r13 update (build 1.12.0-beta)
+- Fuel Economy graph: one point per full-tank fill-up (was one per month).
+- Version number shown beside BETA on the dashboard.
+- My Garage: app and website shortcuts, stored under fuelGarageV1 (not part of the CSV backup).
+- Service-worker cache: vehicle-fuel-tracker-beta-r13.
