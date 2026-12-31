@@ -139,8 +139,9 @@ BETA r12 update (build 1.11.0-beta)
 - Service-worker cache: vehicle-fuel-tracker-beta-r12.
 
 
-BETA r13 update (build 1.12.0-beta)
+BETA r14 update (build 1.13.0-beta)
 - Fuel Economy graph: one point per full-tank fill-up (was one per month).
 - Version number shown beside BETA on the dashboard.
-- My Garage: app and website shortcuts, stored under fuelGarageV1 (not part of the CSV backup).
-- Service-worker cache: vehicle-fuel-tracker-beta-r13.
+- Bottom "Account" button and Account page are now "My Garage", with a card for each vehicle.
+- Menu button moved to the top right of the dashboard.
+- Service-worker cache: vehicle-fuel-tracker-beta-r14.

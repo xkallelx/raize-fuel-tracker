@@ -626,40 +626,22 @@ header{display:block;padding:12px 2px 13px!important}
 :root[data-theme="light"] :is(#trackOverlay,#mapOverlay) :is(.sheet-head,h2){background:transparent!important;color:#17212a!important}
 .auto-kml{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px}.auto-kml input{width:18px!important;height:18px;margin:0;flex:none}
 .file-chip+.file-chip{margin-top:6px}.log-item .file-chip{width:fit-content}
-/* My Garage */
-.garage-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
-.garage-cats button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;text-align:left;border:1px solid #5b6773;border-radius:14px;background:linear-gradient(145deg,#1b242d,#0b1016);color:#f2f5f7;box-shadow:inset 0 1px 0 #ffffff1f,0 5px 14px #0006}
-.garage-cats button.active{border-color:#ff5a5a;background:#3a1a20}
-.garage-cats svg,.g-logo svg{width:28px;height:28px;fill:none;stroke:#ff5a5a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.garage-cats strong{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.garage-cats small{font-size:11px;line-height:1.4;color:#9fabb6}
-.garage-heading{margin:14px 2px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff6b6b}
+.head-row{display:flex;justify-content:space-between;align-items:center;align-self:stretch;width:100%}
+.head-row #menuBtn.home-menu{display:flex!important;margin:0;flex-direction:column;justify-content:center;gap:4px;width:36px;height:30px;padding:0 8px;border:1px solid #5b6773;border-radius:9px;background:#101923}
+.home-menu span{display:block;height:2px;background:#fff}
+.garage-heading{margin:8px 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff6b6b}
 .garage-add{display:block;width:100%;margin:0 0 10px;padding:12px;border-radius:10px;border:1px dashed #ff5a5a;background:transparent;color:inherit;font-weight:800}
-.g-card{margin-bottom:10px;border:1px solid #5b6773;border-radius:14px;background:linear-gradient(145deg,#1b242d,#0b1016);color:#f2f5f7;overflow:hidden}
+.g-card{margin-bottom:10px;border:1px solid #5b6773;border-radius:14px;background:linear-gradient(145deg,#1b242d,#0b1016);color:#f2f5f7;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff1f,0 5px 14px #0006}
+.g-card.active{border-color:#ff5a5a;background:#3a1a20}
 .g-launch{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;background:transparent;color:inherit;text-align:left}
 .g-logo{flex:0 0 46px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:11px;border:1px solid #5b6773;overflow:hidden}
-.g-logo img{width:100%;height:100%;object-fit:contain}
+.g-logo img{width:100%;height:100%;object-fit:cover}.g-logo svg{width:30px;height:30px;fill:none;stroke:#ff5a5a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .g-text{min-width:0;flex:1;overflow-wrap:anywhere}.g-text strong{display:block;font-size:15px}.g-text small{display:block;margin-top:3px;font-size:11px;line-height:1.4;color:#9fabb6}
-.g-tools{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #5b677366}
-.g-tools button{padding:9px 0;border:0;background:transparent;color:inherit;font-size:12px;font-weight:800}
-.g-tools button:disabled{opacity:.3}.g-tools .g-fav.on{color:#ffcc4d}
-.g-empty{font-size:13px;color:var(--muted);text-align:center;padding:18px 0}
-#garageOverlay,#launchOverlay{z-index:46}#garageOverlay .sheet,#launchOverlay .sheet{max-height:92vh;overflow-y:auto}
-#garageForm label{display:block;margin-top:10px}#garageForm input,#garageForm select{width:100%;box-sizing:border-box}
-#launchTitle{min-width:0;overflow-wrap:anywhere}
-.g-preview{display:flex;align-items:center;gap:10px;margin-top:8px}.g-preview[hidden],.g-error[hidden],.g-delete[hidden]{display:none!important}.g-preview img{width:46px;height:46px;object-fit:contain}
-.g-error{margin:10px 0 0;font-size:13px;color:#ff8080}.g-delete{display:block;width:100%;margin-top:10px}
-.launch-actions a{display:block;margin-top:10px;padding:13px;text-align:center;border-radius:10px;border:1px solid #5b6773;background:#101923;color:#fff;font-weight:800;text-decoration:none}
-:root[data-theme="light"] :is(.garage-cats button,.g-card){background:#fff;color:#17212a;border-color:#c5ced8;box-shadow:0 2px 8px #1724331a}
-:root[data-theme="light"] .garage-cats button.active{background:#fde4e4;border-color:#d93a3a}
-:root[data-theme="light"] :is(.garage-cats small,.g-text small){color:#4d5b68}
+:root[data-theme="light"] .g-card{background:#fff;color:#17212a;border-color:#c5ced8;box-shadow:0 2px 8px #1724331a}
+:root[data-theme="light"] .g-card.active{background:#fde4e4;border-color:#d93a3a}
+:root[data-theme="light"] .g-text small{color:#4d5b68}
 :root[data-theme="light"] .garage-heading{color:#b42323}
-:root[data-theme="light"] :is(#garageOverlay,#launchOverlay) .sheet{background:#fff!important;color:#17212a!important}
-:root[data-theme="light"] :is(#garageOverlay,#launchOverlay) :is(.sheet-head,h2,label){background:transparent!important;color:#17212a!important}
-:root[data-theme="light"] #garageForm :is(input,select){background:#f7f9fb!important;color:#17212a!important;border-color:#9aa7b4!important}
-:root[data-theme="light"] .launch-actions a{background:#f7f9fb;color:#17212a;border-color:#9aa7b4}
-:root[data-theme="light"] .g-error{color:#b42323}
-:root[data-theme="light"] .g-tools .g-fav.on{color:#a86400}
+:root[data-theme="light"] .head-row #menuBtn.home-menu{background:#fff;border-color:#c5ced8}:root[data-theme="light"] .home-menu span{background:#17212a}
   </style>
 <link rel="stylesheet" href="./leaflet.css">
 <script src="./leaflet.js"></script>
@@ -668,7 +650,7 @@ header{display:block;padding:12px 2px 13px!important}
 <div class="wrap">
   <header>
     <div class="profile-head-wrap">
-      <span class="beta-badge" id="betaVersion">BETA</span>
+      <div class="head-row"><span class="beta-badge" id="betaVersion">BETA</span><button type="button" class="home-menu" id="menuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
       <div class="profile-header" id="headerProfileBtn">
         <div class="avatar-edit-wrap"><div class="avatar" id="profileAvatar" aria-label="Vehicle picture"></div></div>
         <div class="profile-info"><div class="profile-name" id="profileNameDisplay">Your name</div><select class="profile-car" id="vehicleSelect" aria-label="Vehicle to display"></select><div class="profile-plate" id="profilePlateDisplay">PLATE NO. NOT SET</div></div>
@@ -735,8 +717,7 @@ header{display:block;padding:12px 2px 13px!important}
   <div class="drawer-head"><strong>Fuel Tracker</strong><button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button></div>
   <nav class="drawer-nav">
     <button type="button" class="drawer-item active" id="navHome"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button>
-    <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button>
-    <button type="button" class="drawer-item" id="navGarage"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM7 21v-6l1.500-3h7l1.500 3v6M7 15h10M9 18h.01M15 18h.01"/></svg></span><span>My Garage</span></button>
+    <button type="button" class="drawer-item" id="navAccount"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM7 21v-6l1.500-3h7l1.500 3v6M7 15h10M9 18h.01M15 18h.01"/></svg></span><span>My Garage</span></button>
     <button type="button" class="drawer-item" id="navSettings"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.100 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span>Settings</span></button>
     <button type="button" class="drawer-item" id="navAbout"><span class="drawer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><span>About</span></button>
   </nav>
@@ -779,17 +760,6 @@ header{display:block;padding:12px 2px 13px!important}
   </div>
 </section>
 
-<section class="app-subpage" id="garagePage" aria-label="My Garage" aria-hidden="true">
-  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM7 21v-6l1.500-3h7l1.500 3v6M7 15h10M9 18h.01M15 18h.01"/></svg>My Garage</span><button type="button" class="subpage-menu" id="garagePageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
-  <div class="subpage-content account-page-content">
-    <div class="garage-cats" id="garageCats"></div>
-    <h3 class="garage-heading" id="garageHeading">My Applications</h3>
-    <button type="button" class="garage-add" id="garageAddBtn">＋ Add application</button>
-    <div id="garageList"></div>
-    <p class="about-note">Shortcuts stay on this device. They are not included in the CSV backup.</p>
-  </div>
-</section>
-
 <section class="app-subpage" id="aboutPage" aria-label="About" aria-hidden="true">
   <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>About</span><button type="button" class="subpage-menu" id="aboutPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content account-page-content">
@@ -802,22 +772,24 @@ header{display:block;padding:12px 2px 13px!important}
   </div>
 </section>
 
-<section class="app-subpage" id="accountPage" aria-label="Account" aria-hidden="true">
-  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Account</span><button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
+<section class="app-subpage" id="accountPage" aria-label="My Garage" aria-hidden="true">
+  <div class="subpage-topbar"><button type="button" class="subpage-back" aria-label="Back to Home">‹</button><span class="subpage-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM7 21v-6l1.500-3h7l1.500 3v6M7 15h10M9 18h.01M15 18h.01"/></svg>My Garage</span><button type="button" class="subpage-menu" id="accountPageMenuBtn" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div>
   <div class="subpage-content account-page-content">
     <form id="profileForm">
-      <div class="account-intro" id="accountIntro">Update your display name and the selected vehicle.</div>
+      <h3 class="garage-heading">My Vehicles</h3>
+      <button type="button" class="garage-add" id="addVehicleBtn">＋ Add vehicle</button>
+      <div id="vehicleCards"></div>
+      <div class="account-intro" id="accountIntro"></div>
       <div class="sec-card"><h3>Driver</h3>
-      <label for="accountName">Account / display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
+      <label for="accountName">Display name</label><input id="accountName" type="text" maxlength="40" placeholder="e.g. Dion">
       </div>
-      <div class="sec-card"><h3>Selected vehicle</h3>
+      <div class="sec-card"><h3 id="vehicleFormTitle">Selected vehicle</h3>
       <label for="vehicleDetails">Vehicle brand and model</label><input id="vehicleDetails" type="text" maxlength="80" placeholder="e.g. Toyota Corolla, Honda City, Yamaha NMAX">
       <label for="plateNumber">Plate number (optional)</label><input id="plateNumber" type="text" maxlength="20" placeholder="e.g. ABC 1234">
       <label for="profilePhoto">Vehicle picture (for this vehicle only)</label><input id="profilePhoto" type="file" accept="image/*">
       <div class="settings-description">Choose a photo from your device. It will be resized and stored locally in this browser.</div>
       </div>
-      <div class="form-actions"><button type="submit" class="primary">Save Account</button></div>
-      <button type="button" class="secondary" id="addVehicleBtn" style="width:100%;margin-top:10px">＋ Add another vehicle</button>
+      <div class="form-actions"><button type="submit" class="primary">Save</button></div>
       <button type="button" class="secondary" id="removeVehicleBtn" style="width:100%;margin-top:10px">Remove this vehicle</button>
     </form>
   </div>
@@ -879,37 +851,11 @@ header{display:block;padding:12px 2px 13px!important}
   </div>
 </div>
 
-<div class="overlay" id="garageOverlay">
-  <form class="sheet" id="garageForm" novalidate>
-    <div class="sheet-head"><h2 id="garageFormTitle">Add application</h2><button type="button" class="secondary" data-close>Close</button></div>
-    <label for="gName">Application name</label><input id="gName" maxlength="40" autocomplete="off">
-    <label for="gCat">Category</label><select id="gCat"></select>
-    <label for="gIcon">Icon</label><select id="gIcon"></select>
-    <label for="gImage">Or upload your own icon</label><input id="gImage" type="file" accept="image/*">
-    <div class="g-preview" id="gPreview" hidden><img alt="Current icon"><button type="button" class="secondary" id="gImageRemove">Remove picture</button></div>
-    <label for="gWeb">Website</label><input id="gWeb" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://">
-    <label for="gPlay">Play Store link (optional)</label><input id="gPlay" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://play.google.com/store/apps/details?id=…">
-    <label for="gLink">App deep link (optional)</label><input id="gLink" autocomplete="off" autocapitalize="off" placeholder="Only if the app publishes one">
-    <label for="gDesc">Description (optional)</label><input id="gDesc" maxlength="120" autocomplete="off">
-    <p class="g-error" id="gError" role="alert" hidden></p>
-    <div class="form-actions"><button type="submit" class="primary">Save</button></div>
-    <button type="button" class="danger g-delete" id="gDelete">Delete shortcut</button>
-  </form>
-</div>
-
-<div class="overlay" id="launchOverlay">
-  <div class="sheet" role="dialog" aria-labelledby="launchTitle">
-    <div class="sheet-head"><h2 id="launchTitle"></h2><button type="button" class="secondary" data-close>Close</button></div>
-    <div class="launch-actions" id="launchActions"></div>
-    <p class="about-note" id="launchNote"></p>
-  </div>
-</div>
-
 <nav class="bottom-nav" aria-label="Primary navigation">
-<button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="menuBtn" aria-label="Open Account menu"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span>Account</span></button></nav>
+<button type="button" id="bottomHomeBtn" aria-label="Go to Home"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg></span><span>Home</span></button><button type="button" id="bottomMapsBtn" aria-label="Find gas stations in Google Maps"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Stations</span></button><button type="button" id="bottomAddBtn" aria-label="Add fuel" class="nav-add"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 7h6v4H6zM14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><span>Add Fuel</span></button><button type="button" id="bottomLogBtn" aria-label="Service, documents and expenses"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h13M8 7h7M8 11h7"/></svg></span><span>Logbook</span></button><button type="button" id="bottomGarageBtn" aria-label="Open My Garage"><span class="bottom-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM7 21v-6l1.500-3h7l1.500 3v6M7 15h10M9 18h.01M15 18h.01"/></svg></span><span>My Garage</span></button></nav>
 
 <script>
-const APP_VERSION='1.12.0-beta';
+const APP_VERSION='1.13.0-beta';
 const KEY='raizeFuelEntriesV1';
 const PROFILE_KEY='raizeFuelProfileV1';
 const FUEL_PRODUCTS={
@@ -1327,17 +1273,17 @@ window.deleteEntry=id=>{if(confirm('Delete this fuel entry?')){entries=entries.f
 function openDrawer(){$('navDrawer').classList.add('open');$('drawerBackdrop').classList.add('show');$('navDrawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeDrawer(){$('navDrawer').classList.remove('open');$('drawerBackdrop').classList.remove('show');$('navDrawer').setAttribute('aria-hidden','true');document.body.style.overflow=document.querySelector('.app-subpage.open')?'hidden':''}
 function closeSubpages(){document.querySelectorAll('.app-subpage.open').forEach(page=>{page.classList.remove('open');page.setAttribute('aria-hidden','true')});document.body.style.overflow=''}
-function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage');$('navAbout').classList.toggle('active',id==='aboutPage');$('navGarage').classList.toggle('active',id==='garagePage')}
+function showSubpage(id){closeDrawer();document.querySelectorAll('.app-subpage').forEach(page=>{const active=page.id===id;page.classList.toggle('open',active);page.setAttribute('aria-hidden',String(!active))});document.body.style.overflow='hidden';$('navHome').classList.toggle('active',id==='home');$('navAccount').classList.toggle('active',id==='accountPage');$('navSettings').classList.toggle('active',id==='settingsPage');$('navAbout').classList.toggle('active',id==='aboutPage')}
 let addingVehicle=false;
-function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Update your display name and the selected vehicle.';$('addVehicleBtn').textContent=addingVehicle?'Cancel new vehicle':'＋ Add another vehicle';$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
+function openAccount(adding=false){addingVehicle=adding===true;const v=activeVehicle();$('accountName').value=profile.name||'';$('vehicleDetails').value=addingVehicle?'':v.name;$('plateNumber').value=addingVehicle?'':v.plate;$('profilePhoto').value='';$('accountIntro').textContent=addingVehicle?'Enter the new vehicle, then save.':'Tap a vehicle to show it on the dashboard and edit it below.';$('addVehicleBtn').textContent=addingVehicle?'Cancel new vehicle':'＋ Add vehicle';$('vehicleFormTitle').textContent=addingVehicle?'New vehicle':'Selected vehicle';renderVehicleCards();$('removeVehicleBtn').style.display=!addingVehicle&&vehicles.list.length>1?'block':'none';showSubpage('accountPage')}
 
 $('bottomMapsBtn').onclick=()=>window.open('https://www.google.com/maps/search/?api=1&query=gas+station','_blank','noopener');
 
 $('bottomHomeBtn').onclick=returnHome;$('menuBtn').onclick=openDrawer;$('settingsPageMenuBtn').onclick=openDrawer;$('accountPageMenuBtn').onclick=openDrawer;$('drawerCloseBtn').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
-$('navHome').onclick=()=>{$('navAbout').classList.remove('active');$('navGarage').classList.remove('active');closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
+$('navHome').onclick=()=>{$('navAbout').classList.remove('active');closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active')};
 $('navAccount').onclick=()=>openAccount();
 $('navSettings').onclick=()=>{showSubpage('settingsPage')};
-function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active');$('navAbout').classList.remove('active');$('navGarage').classList.remove('active')}
+function returnHome(){closeDrawer();closeSubpages();window.scrollTo({top:0,behavior:'smooth'});$('navHome').classList.add('active');$('navAccount').classList.remove('active');$('navSettings').classList.remove('active');$('navAbout').classList.remove('active')}
 $('settingsBackBtn').onclick=returnHome;
 $('settingsSaveBtn').onclick=()=>{const selectedTheme=$('themeSelect').value;localStorage.setItem(THEME_KEY,selectedTheme);applyTheme(selectedTheme);backupSettings.schedule=$('backupSchedule').value;saveBackupSettings();renderBackupStatus();returnHome()};
 $('manualBackupBtn').addEventListener('click',()=>{if(entries.length||logbook.length){backupSettings.lastBackupAt=Date.now();saveBackupSettings()}});
@@ -1496,7 +1442,7 @@ if('serviceWorker'in navigator){
  window.addEventListener('load',async()=>{
   try{
    // A versioned script URL and updateViaCache:none avoid stale HTTP-cached worker scripts.
-   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.12.0-beta',{updateViaCache:'none'});
+   swRegistration=await navigator.serviceWorker.register('./sw.js?v=1.13.0-beta',{updateViaCache:'none'});
    if(swRegistration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable();
    swRegistration.addEventListener('updatefound',()=>{
     const worker=swRegistration.installing;
@@ -1548,119 +1494,6 @@ $('logForm').onsubmit=saveLogForm;$('logCloseBtn').onclick=$('logCancelBtn').onc
 $('aboutVersion').textContent=APP_VERSION.replace('-beta','');
 $('navAbout').onclick=()=>showSubpage('aboutPage');
 $('aboutPageMenuBtn').onclick=openDrawer;
-
-$('betaVersion').textContent='BETA '+APP_VERSION.replace('-beta','');
-
-// My Garage: app and website shortcuts, under their own storage key. No other data is read or changed here.
-const GARAGE_KEY='fuelGarageV1';
-const GARAGE_CATS={fuel:['Fuel & Rewards','Loyalty and station apps'],toll:['Toll & Mobility','Toll, RFID and travel apps'],service:['Vehicle Services','Maintenance, insurance, registration'],custom:['Custom Apps','Your own apps and websites']};
-const GARAGE_ICONS={fuel:['Fuel pump','M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 7h6M15 11h2a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0V9l-3-3'],toll:['Road','M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3'],service:['Wrench','M14.500 6a4 4 0 0 0 5 5L11 19.500a2.100 2.100 0 0 1-3-3L16.500 8M14.500 6a4 4 0 0 1 4-3l-2.500 2.500 2.500 2.500L21 5.500'],custom:['Apps','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],shield:['Insurance','M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z'],doc:['Registration','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'],link:['Website','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18']};
-const PLAY='https://play.google.com/store/apps/details?id=';
-// Suggestions only: shown until the first change, then saved like any other entry and never re-added.
-const GARAGE_SEED=[
-  {id:'seed-shell',name:'Shell Asia',category:'fuel',web:'https://www.shell.com.ph/shell-go-plus/every-journey-has-a-plus-with-shell-go-plus.html',play:PLAY+'com.shell.sitibv.shellgoplusindia'},
-  {id:'seed-petron',name:'Petron Value Card',category:'fuel',web:'https://www.petron.com/petron-value-card/',play:PLAY+'com.petron.loyalty'},
-  {id:'seed-mpt',name:'MPT DriveHub',category:'toll',web:'https://www.mptdrivehub.com.ph/',play:PLAY+'com.outsystemsenterprise.mptc.DriveHubProd'}];
-let garageBroken=false, garageFilter='', garageImage='';
-function loadGarage(){
-  const raw=localStorage.getItem(GARAGE_KEY);
-  if(raw===null)return GARAGE_SEED.map(x=>({...x}));
-  try{const d=JSON.parse(raw);if(!Array.isArray(d.apps))throw 0;return d.apps.filter(a=>a&&a.id&&a.name)}catch{garageBroken=true;return []}
-}
-let garage=loadGarage();
-function saveGarage(next){
-  if(garageBroken){alert('Saved shortcuts could not be read, so they were left untouched.');return false}
-  try{localStorage.setItem(GARAGE_KEY,JSON.stringify({v:1,apps:next}))}catch{alert('Could not save: storage is full. Try a smaller icon.');return false}
-  garage=next;renderGarage();return true;
-}
-// Each returns '' for empty input and null for input that is not allowed.
-function cleanWeb(v){
-  v=String(v||'').trim();if(!v)return '';
-  if(/\s/.test(v))return null;
-  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)||/^[^/:]+:\d+(\/|$)/.test(v))v='https://'+v;
-  try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&(u.hostname.includes('.')||u.hostname==='localhost')?u.href:null}catch{return null}
-}
-function cleanPlay(v){const u=cleanWeb(v);if(!u)return u;return new URL(u).hostname==='play.google.com'?u:null}
-function cleanLink(v){
-  v=String(v||'').trim();if(!v)return '';
-  if(/\s/.test(v)||!/^[a-z][a-z0-9+.-]+:./i.test(v)||/^(javascript|data|file|vbscript|blob|about|content|chrome):/i.test(v))return null;
-  return v;
-}
-// On Android, give the deep link a fallback page in case no app handles it (Chrome intent URL).
-function launchHref(link,fallback){
-  if(!link||!fallback||!/android/i.test(navigator.userAgent)||/^https?:/i.test(link))return link;
-  const extra='S.browser_fallback_url='+encodeURIComponent(fallback)+';';
-  if(/^intent:/i.test(link))return link.includes('S.browser_fallback_url=')?link:link.replace(/end;?$/,extra+'end');
-  const m=link.match(/^([a-z][a-z0-9+.-]*):\/\/([^#]*)$/i);
-  return m?`intent://${m[2]}#Intent;scheme=${m[1]};${extra}end`:link;
-}
-function destinations(a){
-  const web=cleanWeb(a.web)||'', play=cleanPlay(a.play)||'', link=cleanLink(a.link)||'';
-  return [link&&['Open app',launchHref(link,web||play)],play&&['Get it on Google Play',play],web&&['Open website',web]].filter(Boolean);
-}
-function destAnchor(label,href){const a=document.createElement('a');a.textContent=label;a.href=href;if(/^https?:/i.test(href)){a.target='_blank';a.rel='noopener noreferrer'}return a}
-function launchApp(a){
-  const list=destinations(a);
-  if(!list.length){openGarageForm(a);return}
-  if(list.length===1){const x=destAnchor(...list[0]);document.body.appendChild(x);x.click();x.remove();return}
-  $('launchTitle').textContent=a.name;
-  $('launchActions').replaceChildren(...list.map(d=>destAnchor(...d)));
-  $('launchNote').textContent=cleanPlay(a.play)?'A web app cannot tell whether an app is installed. If it is, tap “Open” on its Google Play page.':'';
-  $('launchOverlay').classList.add('show');
-}
-const garageSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${(GARAGE_ICONS[k]||GARAGE_ICONS.custom)[1]}"/></svg>`;
-const garageCat=a=>GARAGE_CATS[a.category]?a.category:'custom';
-// Favourites first; otherwise the saved order.
-const garageView=()=>garage.filter(a=>!garageFilter||garageCat(a)===garageFilter).sort((a,b)=>!!b.fav-!!a.fav);
-function renderGarage(){
-  $('garageCats').innerHTML=Object.entries(GARAGE_CATS).map(([k,[name,sub]])=>{const n=garage.filter(a=>garageCat(a)===k).length;return `<button type="button" data-cat="${k}" class="${garageFilter===k?'active':''}" aria-pressed="${garageFilter===k}">${garageSvg(k)}<strong>${name}</strong><small>${sub} · ${n}</small></button>`}).join('');
-  $('garageHeading').textContent=garageFilter?'My Applications · '+GARAGE_CATS[garageFilter][0]:'My Applications';
-  const view=garageView();
-  $('garageList').innerHTML=view.length?view.map((a,i)=>{
-    const img=/^data:image\/(png|jpeg|webp);base64,/.test(a.image||'')?`<img src="${esc(a.image)}" alt="">`:garageSvg(a.icon||garageCat(a));
-    const canUp=i>0&&!!view[i-1].fav===!!a.fav, canDown=i<view.length-1&&!!view[i+1].fav===!!a.fav;
-    return `<div class="g-card" data-id="${esc(a.id)}"><button type="button" class="g-launch" data-g="open"><span class="g-logo">${img}</span><span class="g-text"><strong>${esc(a.name)}</strong><small>${esc(GARAGE_CATS[garageCat(a)][0])}${a.desc?'<br>'+esc(a.desc):''}</small></span></button><div class="g-tools"><button type="button" class="g-fav${a.fav?' on':''}" data-g="fav" aria-pressed="${!!a.fav}" aria-label="Favorite">${a.fav?'★':'☆'}</button><button type="button" data-g="up" aria-label="Move up" ${canUp?'':'disabled'}>↑</button><button type="button" data-g="down" aria-label="Move down" ${canDown?'':'disabled'}>↓</button><button type="button" data-g="edit">Edit</button></div></div>`}).join(''):`<p class="g-empty">${garageBroken?'Saved shortcuts could not be read. They have not been changed.':'No applications here yet.'}</p>`;
-}
-function showGarageImage(){$('gPreview').hidden=!garageImage;if(garageImage)$('gPreview').querySelector('img').src=garageImage}
-let garageEditId='';
-function openGarageForm(a=null){
-  $('garageForm').reset();garageEditId=a?.id||'';garageImage=a?.image||'';showGarageImage();
-  $('garageFormTitle').textContent=a?'Edit application':'Add application';
-  $('gCat').innerHTML=Object.entries(GARAGE_CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-  $('gIcon').innerHTML='<option value="">Match the category</option>'+Object.entries(GARAGE_ICONS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-  $('gCat').value=a?garageCat(a):garageFilter||'custom';$('gIcon').value=a?.icon||'';
-  for(const [id,k] of [['gName','name'],['gWeb','web'],['gPlay','play'],['gLink','link'],['gDesc','desc']])$(id).value=a?.[k]||'';
-  $('gError').hidden=true;$('gDelete').hidden=!a;
-  $('garageOverlay').classList.add('show');
-}
-const closeGarage=()=>{$('garageOverlay').classList.remove('show');$('launchOverlay').classList.remove('show')};
-function squareIcon(file){return new Promise((done,fail)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=128/Math.max(img.width,img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(128-w)/2,(128-h)/2,w,h);URL.revokeObjectURL(url);done(c.toDataURL('image/png'))};img.onerror=()=>{URL.revokeObjectURL(url);fail()};img.src=url})}
-$('gImage').onchange=async()=>{const f=$('gImage').files[0];if(!f)return;try{garageImage=await squareIcon(f);showGarageImage()}catch{$('gImage').value='';alert('Could not read that picture. Try a PNG or JPG.')}};
-$('gImageRemove').onclick=()=>{garageImage='';$('gImage').value='';showGarageImage()};
-$('garageForm').onsubmit=ev=>{
-  ev.preventDefault();
-  const name=$('gName').value.trim(), web=cleanWeb($('gWeb').value), play=cleanPlay($('gPlay').value), link=cleanLink($('gLink').value);
-  const error=!name?'Enter a name.':web===null?'Website must be a valid http or https address.':play===null?'Play Store link must be a play.google.com address.':link===null?'That app link is not allowed. Use a form like appname:// or https://.':!web&&!play&&!link?'Enter at least one link.':'';
-  if(error){$('gError').textContent=error;$('gError').hidden=false;return}
-  const old=garage.find(a=>a.id===garageEditId);
-  const item={id:old?.id||crypto.randomUUID(),name,category:$('gCat').value,icon:$('gIcon').value,image:garageImage,web,play,link,desc:$('gDesc').value.trim(),fav:!!old?.fav};
-  if(saveGarage(old?garage.map(a=>a===old?item:a):[...garage,item])){closeGarage();if(garageFilter&&garageFilter!==item.category){garageFilter='';renderGarage()}}
-};
-$('gDelete').onclick=()=>{const a=garage.find(x=>x.id===garageEditId);if(a&&confirm(`Delete the “${a.name}” shortcut?`)&&saveGarage(garage.filter(x=>x!==a)))closeGarage()};
-$('garageCats').onclick=ev=>{const b=ev.target.closest('[data-cat]');if(!b)return;garageFilter=garageFilter===b.dataset.cat?'':b.dataset.cat;renderGarage()};
-$('garageList').onclick=ev=>{
-  const b=ev.target.closest('[data-g]');if(!b)return;
-  const view=garageView(), a=view.find(x=>x.id===b.closest('.g-card').dataset.id), act=b.dataset.g;
-  if(act==='open')launchApp(a);
-  else if(act==='edit')openGarageForm(a);
-  else if(act==='fav')saveGarage(garage.map(x=>x===a?{...a,fav:!a.fav}:x));
-  else{const other=view[view.indexOf(a)+(act==='up'?-1:1)];if(!other)return;const next=[...garage],i=next.indexOf(a),j=next.indexOf(other);[next[i],next[j]]=[next[j],next[i]];saveGarage(next)}
-};
-$('garageAddBtn').onclick=()=>openGarageForm();
-document.querySelectorAll('#garageOverlay [data-close],#launchOverlay [data-close]').forEach(b=>b.onclick=closeGarage);
-$('launchActions').onclick=ev=>{if(ev.target.closest('a'))setTimeout(closeGarage,0)};
-$('navGarage').onclick=()=>{garageFilter='';renderGarage();showSubpage('garagePage')};
-$('garagePageMenuBtn').onclick=openDrawer;
 document.querySelectorAll('.subpage-back').forEach(b=>b.onclick=returnHome);
 $('statsPageMenuBtn').onclick=$('logPageMenuBtn').onclick=openDrawer;
 window.addEventListener('resize',()=>renderEconomy(sorted()));
@@ -1668,7 +1501,15 @@ $('currencySelect').innerHTML=CURRENCIES.map(c=>`<option>${c}</option>`).join(''
 $('currencySelect').value=currency;
 $('currencySelect').addEventListener('change',()=>{currency=$('currencySelect').value;localStorage.setItem(CURRENCY_KEY,currency);renderCurrency();render()});
 $('vehicleSelect').addEventListener('change',()=>{vehicles.active=$('vehicleSelect').value;saveVehicles();renderProfile();render()});
-$('addVehicleBtn').onclick=()=>openAccount(!addingVehicle);
+$('addVehicleBtn').onclick=()=>{const name=$('accountName').value;openAccount(!addingVehicle);$('accountName').value=name;if(addingVehicle){$('vehicleFormTitle').scrollIntoView({block:'center'});$('vehicleDetails').focus()}};
+function renderVehicleCards(){
+  $('vehicleCards').innerHTML=vehicles.list.map(v=>{
+    const on=!addingVehicle&&v.id===activeVehicle().id, photo=photoOf(v), n=[...entries,...logbook].filter(e=>vehicleOf(e)===v.id).length;
+    return `<div class="g-card${on?' active':''}"><button type="button" class="g-launch" data-vehicle="${esc(v.id)}" aria-pressed="${on}"><span class="g-logo">${photo?`<img src="${esc(photo)}" alt="">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-5l2-5.5A2 2 0 0 1 6.9 5h10.2a2 2 0 0 1 1.9 1.5L21 12v5h-2.5M3 17h2.5m3 0h7M3 12h18"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>'}</span><span class="g-text"><strong>${esc(vehicleLabel(v))}</strong><small>${esc(v.plate||'Plate not set')} · ${n} record${n===1?'':'s'}${on?'<br>Showing on dashboard':''}</small></span></button></div>`}).join('');
+}
+$('vehicleCards').onclick=ev=>{const b=ev.target.closest('[data-vehicle]');if(!b)return;const name=$('accountName').value;vehicles.active=b.dataset.vehicle;saveVehicles();renderProfile();render();openAccount();$('accountName').value=name};
+$('bottomGarageBtn').onclick=()=>openAccount();
+$('betaVersion').textContent='BETA '+APP_VERSION.replace('-beta','');
 $('removeVehicleBtn').onclick=()=>{const v=activeVehicle();if([...entries,...logbook].some(e=>vehicleOf(e)===v.id)){alert('This vehicle has fuel or logbook records. Delete those records first.');return}if(!confirm('Remove '+vehicleLabel(v)+'?'))return;vehicles.list=vehicles.list.filter(x=>x.id!==v.id);vehicles.active=vehicles.list[0].id;saveVehicles();renderProfile();render();returnHome()};
 $('importBtn').onclick=()=>$('importInput').click();
 $('importInput').addEventListener('change',async()=>{const f=$('importInput').files[0];if(!f)return;try{importCsv(await f.text())}catch(err){alert('Could not read that file.')}finally{$('importInput').value=''}});

@@ -1,4 +1,4 @@
-const CACHE='vehicle-fuel-tracker-beta-r13';
+const CACHE='vehicle-fuel-tracker-beta-r14';
 const ASSETS=['./','./index.html','./leaflet.js','./leaflet.css','./manifest.webmanifest','./icon-192-v160.png','./icon-512-v160.png','./main-background.webp','./fuel-economy-gauge-background.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
